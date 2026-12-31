@@ -2,15 +2,15 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Category, Marque, TypeVehicule, Vehicle } from "@/lib/types";
+import type { Category, Marque, Country, City } from "@/lib/types";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 import { getBrandLogo } from "@/lib/brandLogos";
 import Image from "next/image";
 import { getAdminCategories } from "@/lib/adminCategoriesApi";
 import { getPublicMarques } from "@/lib/marquesApi";
-import { fetchTypeVehicules } from "@/lib/vehiclesApi";
 import { createAdminVehicle, type AdminVehiclePayload } from "@/lib/adminVehiclesApi";
 import { playConfirmationSound, prepareConfirmationSound } from "@/lib/playSound";
+import { fetchCountries, fetchCitiesByCountry } from "@/lib/locationApi";
 
 function AdminVehicleForm({
   categories,
@@ -26,7 +26,6 @@ function AdminVehicleForm({
   error: string | null;
 }) {
   const [marques, setMarques] = useState<Marque[]>([]);
-  const [typeVehicules, setTypeVehicules] = useState<TypeVehicule[]>([]);
   const [marque, setMarque] = useState(initial?.marque ?? "");
   const [model, setModel] = useState(initial?.model ?? "");
   const [year, setYear] = useState<number>(initial?.year ?? new Date().getFullYear());
@@ -34,22 +33,35 @@ function AdminVehicleForm({
   const [km, setKm] = useState<number>(initial?.km ?? 0);
   const [pricePerDay, setPricePerDay] = useState<number>(initial?.pricePerDay ?? 0);
   const [fuelType, setFuelType] = useState(initial?.fuelType ?? "");
+  const [transmission, setTransmission] = useState(initial?.transmission ?? "");
   const [categoryId, setCategoryId] = useState<number>(initial?.category_id ?? 0);
-  const [typeVehiculeId, setTypeVehiculeId] = useState<number | null>(initial?.type_vehicule_id ?? null);
   const [occupants, setOccupants] = useState(initial?.Occupants ?? "");
   const [deviceId, setDeviceId] = useState(initial?.device_id ?? "");
   const [airConditioner, setAirConditioner] = useState(initial?.air_conditioner ?? false);
   const [gps, setGps] = useState(initial?.gps ?? false);
   const [order, setOrder] = useState<number>(initial?.order ?? 0);
   const [imagesFiles, setImagesFiles] = useState<File[]>([]);
+  const [countries, setCountries] = useState<Country[]>([]);
+  const [currentCities, setCurrentCities] = useState<City[]>([]);
+  const [currentCountryId, setCurrentCountryId] = useState<number | null>(initial?.current_country_id ?? null);
+  const [currentCityId, setCurrentCityId] = useState<number | null>(initial?.current_city_id ?? null);
   const { t } = useI18n();
 
   const categoryOptions = useMemo(() => categories.slice().sort((a, b) => a.id - b.id), [categories]);
 
   useEffect(() => {
     getPublicMarques().then(setMarques).catch(() => {});
-    fetchTypeVehicules().then(setTypeVehicules).catch(() => {});
+    fetchCountries().then(setCountries).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (currentCountryId) {
+      fetchCitiesByCountry(currentCountryId).then(setCurrentCities).catch(() => setCurrentCities([]));
+    } else {
+      setCurrentCities([]);
+    }
+    setCurrentCityId(null);
+  }, [currentCountryId]);
 
   const canSubmit = Boolean(
     marque.trim() &&
@@ -80,13 +92,15 @@ function AdminVehicleForm({
             km,
             pricePerDay,
             fuelType: fuelType.trim(),
+            transmission: transmission || undefined,
             category_id: categoryId,
-            type_vehicule_id: typeVehiculeId,
             Occupants: occupants.trim(),
             device_id: deviceId.trim() || undefined,
             air_conditioner: airConditioner,
             gps: gps,
             order: order,
+            current_country_id: currentCountryId,
+            current_city_id: currentCityId,
             images: undefined,
           },
           imagesFiles
@@ -99,14 +113,14 @@ function AdminVehicleForm({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div className="flex items-center gap-3">
         <label className="flex flex-col gap-2 flex-1">
-          <span className="font-bold">Marque</span>
+          <span className="font-bold">{t("admin.brand")}</span>
           <select
             className="border-2 border-black p-2"
             value={marque}
             onChange={(e) => setMarque(e.target.value)}
             required
           >
-            <option value="">-- Sélectionner une marque --</option>
+            <option value="">{t("admin.select_brand")}</option>
             {marques.map((m) => (
               <option key={m.id} value={m.name}>{m.name}</option>
             ))}
@@ -124,7 +138,7 @@ function AdminVehicleForm({
       </div>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Modèle</span>
+          <span className="font-bold">{t("admin.model")}</span>
           <input
             className="border-2 border-black p-2"
             value={model}
@@ -134,7 +148,7 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Année</span>
+          <span className="font-bold">{t("admin.year")}</span>
           <input
             className="border-2 border-black p-2"
             type="number"
@@ -146,7 +160,7 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Immatriculation</span>
+          <span className="font-bold">{t("admin.registration")}</span>
           <input
             className="border-2 border-black p-2"
             value={registration}
@@ -156,7 +170,7 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Km</span>
+          <span className="font-bold">{t("admin.km")}</span>
           <input
             className="border-2 border-black p-2"
             type="number"
@@ -169,7 +183,7 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Prix / jour</span>
+          <span className="font-bold">{t("admin.price_per_day_short")}</span>
           <input
             className="border-2 border-black p-2"
             type="number"
@@ -182,7 +196,7 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Carburant</span>
+          <span className="font-bold">{t("admin.fuel")}</span>
           <input
             className="border-2 border-black p-2"
             value={fuelType}
@@ -193,7 +207,20 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Catégorie</span>
+          <span className="font-bold">{t("transmission")}</span>
+          <select
+            className="border-2 border-black p-2 bg-white"
+            value={transmission}
+            onChange={(e) => setTransmission(e.target.value)}
+          >
+            <option value="">--</option>
+            <option value="Automatic">Automatic</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </label>
+
+        <label className="flex flex-col gap-2">
+          <span className="font-bold">{t("admin.category")}</span>
           <select
             className="border-2 border-black p-2 bg-white"
             value={categoryId || ""}
@@ -201,7 +228,7 @@ function AdminVehicleForm({
             required
           >
             <option value="" disabled>
-              Sélectionner une catégorie
+              {t("admin.select_category")}
             </option>
             {categoryOptions.map((c) => (
               <option key={c.id} value={c.id}>
@@ -212,23 +239,7 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Type de véhicule</span>
-          <select
-            className="border-2 border-black p-2 bg-white"
-            value={typeVehiculeId ?? ""}
-            onChange={(e) => setTypeVehiculeId(e.target.value ? Number(e.target.value) : null)}
-          >
-            <option value="">-- Aucun type --</option>
-            {typeVehicules.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="flex flex-col gap-2">
-          <span className="font-bold">Places</span>
+          <span className="font-bold">{t("admin.seats")}</span>
           <input
             className="border-2 border-black p-2"
             value={occupants}
@@ -239,7 +250,7 @@ function AdminVehicleForm({
         </label>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">ID du dispositif GPS <span className="text-gray-400 font-normal">(optionnel)</span></span>
+          <span className="font-bold">{t("admin.gps_device")}</span>
           <input
             className="border-2 border-black p-2"
             value={deviceId}
@@ -256,7 +267,7 @@ function AdminVehicleForm({
               onChange={(e) => setAirConditioner(e.target.checked)}
               className="w-5 h-5"
             />
-            <span className="font-bold">Climatisation</span>
+            <span className="font-bold">{t("admin.air_conditioning")}</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -265,12 +276,12 @@ function AdminVehicleForm({
               onChange={(e) => setGps(e.target.checked)}
               className="w-5 h-5"
             />
-            <span className="font-bold">GPS</span>
+            <span className="font-bold">{t("admin.gps_checkbox")}</span>
           </label>
         </div>
 
         <label className="flex flex-col gap-2">
-          <span className="font-bold">Ordre d'affichage</span>
+          <span className="font-bold">{t("admin.display_order")}</span>
           <input
             className="border-2 border-black p-2"
             type="number"
@@ -281,8 +292,39 @@ function AdminVehicleForm({
           />
         </label>
 
+        {/* Current Country */}
+        <label className="flex flex-col gap-2">
+          <span className="font-bold">{t("admin.current_country")}</span>
+          <select
+            className="border-2 border-black p-2 bg-white"
+            value={currentCountryId ?? ""}
+            onChange={(e) => setCurrentCountryId(e.target.value ? Number(e.target.value) : null)}
+          >
+            <option value="">{t("admin.select_country")}</option>
+            {countries.map((c) => (
+              <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </select>
+        </label>
+
+        {/* Current City */}
+        <label className="flex flex-col gap-2">
+          <span className="font-bold">{t("admin.current_city")}</span>
+          <select
+            className="border-2 border-black p-2 bg-white"
+            value={currentCityId ?? ""}
+            onChange={(e) => setCurrentCityId(e.target.value ? Number(e.target.value) : null)}
+            disabled={!currentCountryId}
+          >
+            <option value="">{t("admin.select_city")}</option>
+            {currentCities.map((c) => (
+              <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </select>
+        </label>
+
         <div className="flex flex-col gap-2">
-          <span className="font-bold">Images (optionnel)</span>
+          <span className="font-bold">{t("admin.images_optional")}</span>
           <input
             className="bg-white"
             type="file"
@@ -293,7 +335,7 @@ function AdminVehicleForm({
               setImagesFiles(list);
             }}
           />
-          <span className="text-xs font-bold">Vous pouvez télécharger plusieurs images.</span>
+          <span className="text-xs font-bold">{t("admin.images_hint_new")}</span>
         </div>
       </div>
 
@@ -368,7 +410,7 @@ export default function AdminVehicleNewPage() {
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="font-black text-3xl">{t("admin.create_vehicle")}</h1>
-          <div className="font-bold text-sm mt-1">Nouveau véhicule</div>
+          <div className="font-bold text-sm mt-1">{t("admin.new_vehicle")}</div>
         </div>
       </div>
 

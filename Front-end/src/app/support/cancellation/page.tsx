@@ -33,7 +33,7 @@ export default function CancellationPage() {
 
   return (
     <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#395886] via-[#2b4c7e] to-[#1d3560]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
@@ -48,12 +48,12 @@ export default function CancellationPage() {
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                 <X className="w-5 h-5 text-white" />
               </div>
-              <span className="text-white/60 text-sm font-bold uppercase tracking-[0.2em]">{t("footer.cancellation")}</span>
+              <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("footer.cancellation")}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-[#FF7B00] tracking-tight leading-tight">
               {t("footer.cancellation")}
             </h1>
-            <p className="text-white/70 text-base font-semibold mt-3 max-w-xl">
+            <p className="text-[#FF7B00] text-base font-semibold mt-3 max-w-xl">
               {t("faq.a6")}
             </p>
           </motion.div>
@@ -73,7 +73,7 @@ export default function CancellationPage() {
               key={key}
               variants={cardVariants}
               whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="group bg-white dark:bg-[#0f1729]/90 rounded-2xl p-6 md:p-8 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 hover:border-[#638ECB]/30 dark:hover:border-[#f39c12]/20 transition-all duration-500 hover:shadow-xl"
+              className="group bg-white dark:bg-[#0f1729]/90 rounded-2xl p-6 md:p-8 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 hover:border-[#638ECB]/30 dark:hover:border-[#F39C12]/20 transition-all duration-500 hover:shadow-xl"
             >
               <div className={`absolute top-0 left-6 right-6 h-1.5 rounded-full bg-gradient-to-r ${gradient} opacity-0 group-hover:opacity-100 transition-all duration-500 scale-x-0 group-hover:scale-x-100 origin-left`} />
               <div className="flex items-start gap-5 relative z-10">
@@ -83,7 +83,7 @@ export default function CancellationPage() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h2 className="text-xl font-bold text-[#1d3560] dark:text-[#D5DEEF] mb-2 flex items-center gap-2">
-                    <ChevronRight className="w-4 h-4 text-[#d08a1b] dark:text-[#f39c12] shrink-0 group-hover:translate-x-1 transition-transform duration-300" />
+                    <ChevronRight className="w-4 h-4 text-[#d08a1b] dark:text-[#F39C12] shrink-0 group-hover:translate-x-1 transition-transform duration-300" />
                     {t(`cancellation.${key}_title`)}
                   </h2>
                   <p className="text-gray-600 dark:text-[#94A3B8] text-[15px] leading-relaxed">
@@ -104,7 +104,7 @@ export default function CancellationPage() {
           <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/60 dark:bg-[#0f1729]/60 border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 text-xs text-[#638ECB]/60 dark:text-[#94A3B8]/60">
             <Shield className="w-3.5 h-3.5" />
             {t("faq.more_help")}
-            <a href="/contact" className="text-[#f39c12] hover:underline font-bold ml-1">
+            <a href="/contact" className="text-[#F39C12] hover:underline font-bold ml-1">
               {t("faq.contact_link")}
             </a>
           </div>

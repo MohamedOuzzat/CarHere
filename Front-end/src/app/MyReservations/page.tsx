@@ -26,6 +26,8 @@ interface Reservation {
   total_price: number;
   pickup_date: string;
   dropoff_date: string;
+  date_heure_depart?: string | null;
+  date_heure_retour?: string | null;
   pickup_location?: string;
   dropoff_location?: string;
   vehicle?: {
@@ -50,6 +52,8 @@ interface RawItem {
   pickup_date?: string;
   end_date?: string;
   dropoff_date?: string;
+  date_heure_depart?: string | null;
+  date_heure_retour?: string | null;
   vehicle?: {
     id: number;
     marque?: string;
@@ -102,7 +106,7 @@ function ParticlesComponent() {
       {data.map((d) => (
         <motion.div
           key={d.id}
-          className="absolute rounded-full bg-white/10 dark:bg-[#f39c12]/10"
+          className="absolute rounded-full bg-white/10 dark:bg-[#F39C12]/10"
           style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.size, height: d.size }}
           animate={{ y: [0, -30, 0], opacity: [0.3, 0.8, 0.3] }}
           transition={{ duration: d.duration, repeat: Infinity, delay: d.delay, ease: "easeInOut" }}
@@ -320,8 +324,10 @@ const ReservationCard = memo(function ReservationCard({
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#395886] dark:text-[#D5DEEF]">
                 <Calendar className="w-3.5 h-3.5 text-[#638ECB] dark:text-[#94A3B8]" />
                 <span>{formatDateStr(res.pickup_date)}</span>
+                {res.date_heure_depart && <span className="text-[#638ECB] dark:text-[#94A3B8]">{new Date(res.date_heure_depart).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}
                 <ArrowRight className="w-3 h-3 text-[#638ECB]/40 dark:text-[#94A3B8]/40" />
                 <span>{formatDateStr(res.dropoff_date)}</span>
+                {res.date_heure_retour && <span className="text-[#638ECB] dark:text-[#94A3B8]">{new Date(res.date_heure_retour).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}
               </div>
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#395886] dark:text-[#D5DEEF]">
                 <DollarSign className="w-3.5 h-3.5 text-[#638ECB] dark:text-[#94A3B8]" />
@@ -342,7 +348,7 @@ const ReservationCard = memo(function ReservationCard({
             <>
                 <ShimmerButton
                   onClick={() => onShowDetails(res)}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f39c12] to-[#e08e0b] dark:from-amber-500 dark:to-amber-700 text-white text-xs font-extrabold tracking-wider shadow-md shadow-[#f39c12]/20 hover:shadow-lg hover:shadow-[#f39c12]/30 transition-all"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F39C12] to-[#e08e0b] dark:from-amber-500 dark:to-amber-700 text-white text-xs font-extrabold tracking-wider shadow-md shadow-[#F39C12]/20 hover:shadow-lg hover:shadow-[#F39C12]/30 transition-all"
               >
                 {t("reservations.details_button")}
               </ShimmerButton>
@@ -361,7 +367,7 @@ const ReservationCard = memo(function ReservationCard({
             <>
               <ShimmerButton
                 onClick={() => onBookAgain(res.vehicle?.id ?? res.id)}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#f39c12] to-[#e08e0b] dark:from-amber-500 dark:to-amber-700 text-white text-xs font-extrabold tracking-wider shadow-md shadow-[#f39c12]/20 hover:shadow-lg hover:shadow-[#f39c12]/30 transition-all"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F39C12] to-[#e08e0b] dark:from-amber-500 dark:to-amber-700 text-white text-xs font-extrabold tracking-wider shadow-md shadow-[#F39C12]/20 hover:shadow-lg hover:shadow-[#F39C12]/30 transition-all"
               >
                 {t("reservations.rebook_button")}
               </ShimmerButton>
@@ -425,7 +431,7 @@ const FilterDropdown = memo(function FilterDropdown({ filter, onChange }: { filt
                 onClick={() => { onChange(opt); setOpen(false); }}
                 className={`text-left px-4 py-2.5 rounded-lg text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/40 focus-visible:ring-inset ${
                   filter === opt
-                    ? "bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#f39c12] dark:to-[#d68910] text-white dark:text-[#0f1729] shadow-md"
+                    ? "bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#F39C12] dark:to-[#d68910] text-white dark:text-[#0f1729] shadow-md"
                     : "text-[#395886] dark:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/60"
                 }`}
               >
@@ -529,6 +535,8 @@ export default function BookingHistoryPage() {
         total_price: item.TotalPrice ?? item.total_price ?? 0,
         pickup_date: item.start_date ?? item.pickup_date ?? "",
         dropoff_date: item.end_date ?? item.dropoff_date ?? "",
+        date_heure_depart: item.date_heure_depart ?? null,
+        date_heure_retour: item.date_heure_retour ?? null,
         pickup_location: t("reservations.agency_pickup"),
         dropoff_location: t("reservations.agency_return"),
         vehicle: item.vehicle ? {
@@ -647,7 +655,7 @@ export default function BookingHistoryPage() {
     <RequireClient>
       <main className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
         {/* Premium Header */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#395886] via-[#2b4c7e] to-[#1d3560]">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
           <Particles />
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" aria-hidden="true" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" aria-hidden="true" />
@@ -663,12 +671,12 @@ export default function BookingHistoryPage() {
                 <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                   <Car className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-white/60 text-sm font-bold uppercase tracking-[0.2em]">{t("reservations.dashboard")}</span>
+                <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("reservations.dashboard")}</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+              <h1 className="text-4xl md:text-5xl font-black text-[#FF7B00] tracking-tight leading-tight">
                 {t("reservations.title")}
               </h1>
-              <p className="text-white/70 text-base font-semibold mt-2 max-w-xl">
+              <p className="text-[#FF7B00] text-base font-semibold mt-2 max-w-xl">
                 {t("reservations.subtitle")}
               </p>
             </motion.div>
@@ -755,7 +763,7 @@ export default function BookingHistoryPage() {
             <div className="flex items-center justify-center py-20" role="status" aria-label={t("reservations.loading")}>
               <div className="relative">
                 <div className="w-10 h-10 border-3 border-[#D5DEEF] dark:border-[#1e293b] rounded-full" />
-                <div className="absolute inset-0 w-10 h-10 border-3 border-transparent border-t-[#638ECB] dark:border-t-[#f39c12] rounded-full animate-spin" />
+                <div className="absolute inset-0 w-10 h-10 border-3 border-transparent border-t-[#638ECB] dark:border-t-[#F39C12] rounded-full animate-spin" />
               </div>
               <span className="ml-4 text-sm font-extrabold text-[#638ECB] dark:text-[#94A3B8]">{t("reservations.loading")}</span>
             </div>

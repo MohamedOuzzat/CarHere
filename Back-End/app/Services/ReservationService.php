@@ -21,23 +21,42 @@ class ReservationService
     public function myReservetion(){
         $data = Reservation::with(['vehicle', 'vehicle.pictures'])
                            ->where('user_id', auth()->id())
+                           ->orderBy('created_at', 'desc')
                            ->get();
         foreach ($data as $reservation) {
             if (now() > $reservation->end_date && $reservation->status !== 'Terminée') {
                 $reservation->update([
                     'status' => 'Terminée'
                 ]);
+                // Update vehicle's current location to reservation's return location
+                $vehicle = $reservation->vehicle;
+                if ($vehicle && !empty($reservation->return_country_id)) {
+                    $vehicleUpdate = ['current_country_id' => $reservation->return_country_id];
+                    if (!empty($reservation->return_city_id)) {
+                        $vehicleUpdate['current_city_id'] = $reservation->return_city_id;
+                    }
+                    $vehicle->update($vehicleUpdate);
+                }
             }
         }
         return $data;
     }
     public function getAllReservition(){
-        $reservations = Reservation::with('user','vehicle', 'vehicle.pictures', 'pictures')->get();
+        $reservations = Reservation::with(['user','vehicle', 'vehicle.pictures', 'pictures', 'departCountry', 'departCity', 'returnCountry', 'returnCity'])->orderBy('created_at', 'desc')->get();
         foreach($reservations as $reservation){
             if(now() > $reservation->end_date && $reservation->status !== 'Terminée'){
                 $reservation->update([
                     'status'=>'Terminée'
                 ]);
+                // Update vehicle's current location to reservation's return location
+                $vehicle = $reservation->vehicle;
+                if ($vehicle && !empty($reservation->return_country_id)) {
+                    $vehicleUpdate = ['current_country_id' => $reservation->return_country_id];
+                    if (!empty($reservation->return_city_id)) {
+                        $vehicleUpdate['current_city_id'] = $reservation->return_city_id;
+                    }
+                    $vehicle->update($vehicleUpdate);
+                }
             }
         }
         return $reservations;
@@ -104,7 +123,22 @@ class ReservationService
         $extraPricePerDay = Extra::whereIn('id', $extraIds)->sum('price_per_day');
     }
 
-    $total = $days * ($vehicle->pricePerDay + $extraPricePerDay);
+    // Calculate protection cost
+    $protectionLevel = $data['protection_level'] ?? 'basic';
+    $protectionPricePerDay = 0;
+    $pct = ($vehicle->protection_price_percentage ?? 0) / 100;
+    if ($protectionLevel === 'gold') {
+        $protectionPricePerDay = 150 + (150 * $pct);
+    } elseif ($protectionLevel === 'platinum') {
+        $protectionPricePerDay = 300 + (300 * $pct);
+    }
+
+    $total = $days * ($vehicle->pricePerDay + $extraPricePerDay + $protectionPricePerDay);
+
+    // Add return location supplement if provided
+    $returnLocationSupplement = !empty($data['return_location_supplement']) ? (float) $data['return_location_supplement'] : 0;
+    $total += $returnLocationSupplement;
+
     $kmIncluded = $days * 200;
 
     // Handle client info - create/update client record
@@ -168,6 +202,15 @@ class ReservationService
         $Reservation->departureConditions()->sync($conditionData);
     }
 
+    // Auto-update vehicle's current location from reservation's return location
+    if (!empty($data['return_country_id'])) {
+        $vehicleUpdate = ['current_country_id' => $data['return_country_id']];
+        if (!empty($data['return_city_id'])) {
+            $vehicleUpdate['current_city_id'] = $data['return_city_id'];
+        }
+        $vehicle->update($vehicleUpdate);
+    }
+
     return $Reservation;
 }
 
@@ -187,6 +230,16 @@ public function finalizeReservation($id, $kmDriven)
         'km_overage_charge' => $overageCharge,
         'TotalPrice'        => $reservation->TotalPrice + $overageCharge,
     ]);
+
+    // Update vehicle's current location to reservation's return location
+    $vehicle = $reservation->vehicle;
+    if ($vehicle && !empty($reservation->return_country_id)) {
+        $vehicleUpdate = ['current_country_id' => $reservation->return_country_id];
+        if (!empty($reservation->return_city_id)) {
+            $vehicleUpdate['current_city_id'] = $reservation->return_city_id;
+        }
+        $vehicle->update($vehicleUpdate);
+    }
 
     return $reservation;
 }
@@ -278,7 +331,7 @@ public function finalizeReservation($id, $kmDriven)
 
 
 
-        $reservation = $query->get();
+        $reservation = $query->orderBy('created_at', 'desc')->get();
 
         return $reservation;
 
@@ -310,7 +363,7 @@ public function finalizeReservation($id, $kmDriven)
 
 
 
-        $reservation = $query->get();
+        $reservation = $query->orderBy('created_at', 'desc')->get();
 
         return $reservation;
 

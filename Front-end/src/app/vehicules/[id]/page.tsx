@@ -10,11 +10,11 @@ import BackButton from "@/components/BackButton";
 import ReservationFlowModal from "@/components/ReservationFlowModal";
 import { motion } from "framer-motion";
 import { Calendar } from "@/components/ui/calendar";
-import TimePickerField from "@/components/TimePickerField";
+import ScrollTimePicker from "@/components/ScrollTimePicker";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { API_BASE_URL } from "@/lib/config";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
-import { formatDate } from "@/lib/dateUtils";
+import { formatDate, toLocalDateString } from "@/lib/dateUtils";
 import { useClientMetadata } from "@/hooks/useClientMetadata";
 import { JsonLd } from "@/components/JsonLd";
 import { vehicleLD, breadcrumbLD } from "@/lib/json-ld";
@@ -35,6 +35,11 @@ type Vehicle = {
   air_conditioner?: boolean;
   gps?: boolean;
   pictures?: { id: number; path: string }[];
+  current_country_id?: number | null;
+  current_city_id?: number | null;
+  location_type?: string | null;
+  currentCountry?: { id: number; name: string };
+  currentCity?: { id: number; name: string };
   created_at?: string;
 };
 
@@ -52,6 +57,7 @@ export default function VehicleDetailPage() {
   // Reservation
   const [reserveStartDate, setReserveStartDate] = useState<Date>();
   const [reserveEndDate, setReserveEndDate] = useState<Date>();
+  const [openDatePopover, setOpenDatePopover] = useState<string | null>(null);
   const [reserveStartTime, setReserveStartTime] = useState("10:00");
 
   useEffect(() => {
@@ -302,7 +308,13 @@ export default function VehicleDetailPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>{t("vehicle.available_in")}</span>
+              <span>
+                {vehicle.currentCountry?.name && vehicle.currentCity?.name
+                  ? `${t("vehicles.available_badge")} ${vehicle.currentCity.name}, ${vehicle.currentCountry.name}`
+                  : vehicle.currentCountry?.name
+                    ? `${t("vehicles.available_badge")} ${vehicle.currentCountry.name}`
+                    : t("vehicle.available_in")}
+              </span>
             </motion.div>
 
             {/* GRID */}
@@ -386,7 +398,7 @@ export default function VehicleDetailPage() {
                 <div className="mb-6">
                   <label className="block mb-3 text-[14px] font-bold text-gray-700 dark:text-[#D5DEEF]">{t("vehicle.pickup_date")}</label>
                   <div className="flex gap-2">
-                    <Popover>
+                    <Popover open={openDatePopover === "pickup"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "pickup" : null)}>
                       <PopoverTrigger className="flex-1 h-[62px] rounded-[18px] border border-[#d9dee6] dark:border-[#1e293b] px-5 text-[16px] outline-none focus:border-[#16386b] transition text-left flex items-center gap-3 bg-white dark:bg-[#0f1729] dark:text-[#D5DEEF]">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="text-gray-400 shrink-0">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -396,9 +408,11 @@ export default function VehicleDetailPage() {
                       <PopoverContent className="w-[310px] p-0 overflow-hidden bg-white dark:bg-[#0f1729] z-[200]" align="start">
                         <div className="w-[310px] min-h-[350px] flex justify-center bg-white dark:bg-[#1e293b] rounded-md">
                           <Calendar
+                            size="lg"
                             mode="single"
+                            className="pickup-calendar"
                             selected={reserveStartDate}
-                            onSelect={(d: Date | undefined) => d && setReserveStartDate(d)}
+                            onSelect={(d: Date | undefined) => { if (d) { setReserveStartDate(d); setOpenDatePopover(null); } }}
                             disabled={[
                               { before: new Date() },
                               (date: Date) =>
@@ -410,7 +424,7 @@ export default function VehicleDetailPage() {
                         </div>
                       </PopoverContent>
                     </Popover>
-                    <TimePickerField
+                    <ScrollTimePicker
                       value={reserveStartTime}
                       onChange={setReserveStartTime}
                     />
@@ -421,19 +435,21 @@ export default function VehicleDetailPage() {
                 <div className="mb-6">
                   <label className="block mb-3 text-[14px] font-bold text-gray-700 dark:text-[#D5DEEF]">{t("vehicle.dropoff_date")}</label>
                   <div className="flex gap-2">
-                    <Popover>
-                      <PopoverTrigger className="flex-1 h-[62px] rounded-[18px] border border-[#d9dee6] dark:border-[#1e293b] px-5 text-[16px] outline-none focus:border-[#16386b] transition text-left flex items-center gap-3 bg-white dark:bg-[#0f1729] dark:text-[#D5DEEF]">
+                    <Popover open={openDatePopover === "dropoff"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "dropoff" : null)}>
+                      <PopoverTrigger disabled={!reserveStartDate} className={`flex-1 h-[62px] rounded-[18px] border border-[#d9dee6] dark:border-[#1e293b] px-5 text-[16px] outline-none transition text-left flex items-center gap-3 bg-white dark:bg-[#0f1729] dark:text-[#D5DEEF] ${!reserveStartDate ? "opacity-50 cursor-not-allowed" : "focus:border-[#16386b]"}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="text-gray-400 shrink-0">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <span className="truncate">{reserveEndDate ? formatDate(reserveEndDate.toISOString()) : <span className="text-gray-400">{t("vehicle.choose_date")}</span>}</span>
+                        <span className="truncate">{reserveEndDate ? formatDate(reserveEndDate.toISOString()) : <span className="text-gray-400">{!reserveStartDate ? t("vehicle.select_pickup_first") : t("vehicle.choose_date")}</span>}</span>
                       </PopoverTrigger>
                       <PopoverContent className="w-[310px] p-0 overflow-hidden bg-white dark:bg-[#0f1729] z-[200]" align="start">
                         <div className="w-[310px] min-h-[350px] flex justify-center bg-white dark:bg-[#1e293b] rounded-md">
                           <Calendar
+                            size="lg"
                             mode="single"
+                            defaultMonth={reserveStartDate}
                             selected={reserveEndDate}
-                            onSelect={(d: Date | undefined) => d && setReserveEndDate(d)}
+                            onSelect={(d: Date | undefined) => { if (d) { setReserveEndDate(d); setOpenDatePopover(null); } }}
                             disabled={[
                               { before: minDropoffDate },
                               (date: Date) =>
@@ -633,10 +649,10 @@ export default function VehicleDetailPage() {
         <ReservationFlowModal
           vehicleId={vehicle.id}
           vehicleName={`${vehicle.marque} ${vehicle.model}`}
-          startDate={reserveStartDate.toISOString().split("T")[0]}
-          endDate={reserveEndDate.toISOString().split("T")[0]}
-          startDateTime={`${reserveStartDate.toISOString().split("T")[0]}T${reserveStartTime}:00`}
-          endDateTime={`${reserveEndDate.toISOString().split("T")[0]}T12:00:00`}
+          startDate={toLocalDateString(reserveStartDate)}
+          endDate={toLocalDateString(reserveEndDate)}
+          startDateTime={`${toLocalDateString(reserveStartDate)}T${reserveStartTime}:00`}
+          endDateTime={`${toLocalDateString(reserveEndDate)}T12:00:00`}
           defaultChoice={reservationChoice}
           onClose={(choice) => {
             if (choice) setReservationChoice(choice);

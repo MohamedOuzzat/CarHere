@@ -7,6 +7,24 @@
   display: none;
 }
 
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -14,6 +32,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
   --font-heading: var(--font-headings);
+  --font-bebas: var(--font-bebas);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -508,7 +527,7 @@ html { scroll-behavior: smooth; }
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, #D5DEEF, #638ECB, #f39c12, #D5DEEF);
+  background: linear-gradient(135deg, #D5DEEF, #638ECB, #F39C12, #D5DEEF);
   background-size: 300% 300%;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -521,7 +540,7 @@ html { scroll-behavior: smooth; }
   animation: border-shimmer 3s ease infinite;
 }
 .dark .gradient-border-card::before {
-  background: linear-gradient(135deg, #1e293b, #638ECB, #f39c12, #1e293b);
+  background: linear-gradient(135deg, #1e293b, #638ECB, #F39C12, #1e293b);
 }
 
 /* ── Reduced motion global override ── */
@@ -531,5 +550,164 @@ html { scroll-behavior: smooth; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ── iOS / Safari fallback for backdrop-filter ── */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .backdrop-blur-xl { background-color: rgba(0,0,0,0.85) !important; }
+  .backdrop-blur-md { background-color: rgba(0,0,0,0.7) !important; }
+  .backdrop-blur-sm { background-color: rgba(0,0,0,0.6) !important; }
+  .backdrop-blur-\[2px\] { background-color: rgba(0,0,0,0.6) !important; }
+}
+
+/* ── Mobile responsive (< 768px) ── */
+@media (max-width: 767px) {
+
+  /* General mobile polish */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ── Header logo ── */
+  header > div {
+    height: 60px;
+  }
+  header img[alt="CARFORFAR logo"] {
+    max-height: 34px;
+    width: auto;
+    max-width: 130px;
+    object-fit: contain;
+  }
+
+  /* ── Burger menu logo ── */
+  .fixed.inset-0.top-16 img[alt="CARFORFAR"] {
+    max-width: 180px;
+    max-height: 70px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* ── Hero search filter: compact ── */
+  .hero-search-form {
+    padding: 0.75rem !important;
+    max-width: 100%;
+  }
+
+  /* All inputs: 48px height, full width, border-box */
+  .hero-search-form input[type="time"],
+  .hero-search-form input[type="number"] {
+    height: 48px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Dropdown triggers: 48px */
+  .hero-search-form [data-slot="popover-trigger"] > div {
+    height: 48px;
+    min-height: 48px;
+    box-sizing: border-box;
+  }
+
+  /* Date+Time rows: stack on mobile */
+  .hero-search-form .date-time-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Date+Time composites: full width on mobile */
+  .hero-search-form .date-time-composite {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+
+  /* Hide time inputs and separator on mobile — show dates only */
+  .hero-search-form .date-time-composite input[type="time"] {
+    display: none !important;
+  }
+  .hero-search-form .date-time-composite > .w-px {
+    display: none !important;
+  }
+
+  /* Date popover triggers: full width inside composite */
+  .hero-search-form .date-time-composite [data-slot="popover-trigger"] {
+    width: 100%;
+    min-height: 48px;
+    height: 48px;
+    box-sizing: border-box;
+  }
+
+  /* Date popover trigger inner span: ensure text visible */
+  .hero-search-form .date-time-composite [data-slot="popover-trigger"] > span {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Search button: 50px, full width */
+  .hero-search-form .search-button {
+    width: 100%;
+    height: 50px;
+    min-height: 50px;
+    box-sizing: border-box;
+  }
+
+  /* Price inputs: 50% each */
+  .hero-search-form .price-inputs {
+    gap: 8px;
+  }
+  .hero-search-form .price-inputs > div {
+    width: 50%;
+    flex: none;
+    min-width: 0;
+  }
+
+  /* Category chips: wrap */
+  .hero-search-form .category-chips {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* ── Brands mobile marquee animation ── */
+@keyframes mobileMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.mobile-brands-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+  gap: 24px;
+  animation: mobileMarquee 20s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-brands-track {
+    animation: none;
   }
 }

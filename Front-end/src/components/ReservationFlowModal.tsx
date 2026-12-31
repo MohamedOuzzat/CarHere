@@ -9,8 +9,9 @@ import { makeReservation } from "@/lib/reservationsApi";
 import { getExtras } from "@/lib/extrasApi";
 import { getClientInfo, saveClientInfo } from "@/lib/clientApi";
 import { saveReservationProgress, loadReservationProgress, clearReservationProgress } from "@/lib/reservationStorage";
-import type { Extra, Country, City } from "@/lib/types";
-import { fetchCountries, fetchCitiesByCountry } from "@/lib/locationApi";
+import type { Extra, Country, City, Vehicle, CityLocation } from "@/lib/types";
+import { fetchCountries, fetchCitiesByCountry, fetchCityLocations } from "@/lib/locationApi";
+import { getVehicleById } from "@/lib/vehiclesApi";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { Upload, CheckCircle, X, User, Users, FileText, IdCard, Package, Shield, ChevronLeft } from "lucide-react";
@@ -46,9 +47,9 @@ type Step =
   | "oneDriverUpload"
   | "twoDrivers"
   | "extras"
+  | "protection"
   | "clientInfo"
   | "secondDriverInfo"
-  | "caution"
   | "reserving"
   | "reservationError"
   | "done";
@@ -211,7 +212,7 @@ export default function ReservationFlowModal({
         return saved.step as Step;
       }
     }
-    return defaultChoice ? "location" : "choose";
+    return "choose";
   });
   const [error, setError] = useState<string | null>(null);
 
@@ -251,6 +252,15 @@ export default function ReservationFlowModal({
   const [returnCountryId, setReturnCountryId] = useState<number | null>(null);
   const [returnCities, setReturnCities] = useState<City[]>([]);
   const [returnCityId, setReturnCityId] = useState<number | null>(null);
+  const [departLocationType, setDepartLocationType] = useState("");
+  const [returnLocationType, setReturnLocationType] = useState("");
+  const [returnLocations, setReturnLocations] = useState<CityLocation[]>([]);
+  const [selectedReturnLocationId, setSelectedReturnLocationId] = useState<number | null>(null);
+  const [returnLocationName, setReturnLocationName] = useState("");
+  const [returnLocationSupplement, setReturnLocationSupplement] = useState(0);
+  const [showSupplementPopup, setShowSupplementPopup] = useState(false);
+  const [vehicleData, setVehicleData] = useState<Vehicle | null>(null);
+  const [pendingDepartCityId, setPendingDepartCityId] = useState<number | null>(null);
 
   // Client info
   const [existingClient, setExistingClient] = useState<boolean | null>(null);
@@ -274,15 +284,12 @@ export default function ReservationFlowModal({
   const [sdDateDelivrance, setSdDateDelivrance] = useState("");
   const [sdDateExpiration, setSdDateExpiration] = useState("");
 
-  // Caution
-  const [cautionMontant, setCautionMontant] = useState("");
-  const [cautionMode, setCautionMode] = useState("");
+  // Protection level
+  const [protectionLevel, setProtectionLevel] = useState<"basic" | "gold" | "platinum">("basic");
 
   // Validation errors (real-time)
   const [clientErrors, setClientErrors] = useState<FieldErrors>({});
   const [sdErrors, setSdErrors] = useState<FieldErrors>({});
-  const [cautionError, setCautionError] = useState("");
-  const [cautionModeError, setCautionModeError] = useState("");
   const [docErrors, setDocErrors] = useState<string[]>([]);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
@@ -295,6 +302,11 @@ export default function ReservationFlowModal({
       if (saved.departCityId) setDepartCityId(saved.departCityId);
       if (saved.returnCountryId) setReturnCountryId(saved.returnCountryId);
       if (saved.returnCityId) setReturnCityId(saved.returnCityId);
+      if (saved.departLocationType) setDepartLocationType(saved.departLocationType);
+      if (saved.returnLocationType) setReturnLocationType(saved.returnLocationType);
+      if (saved.returnLocationName) setReturnLocationName(saved.returnLocationName);
+      if (saved.returnLocationSupplement) setReturnLocationSupplement(saved.returnLocationSupplement);
+      if (saved.selectedReturnLocationId) setSelectedReturnLocationId(saved.selectedReturnLocationId);
       setClientNom(saved.clientNom || "");
       setClientDateNaissance(toDateInputValue(saved.clientDateNaissance || ""));
       setClientCin(saved.clientCin || "");
@@ -312,8 +324,18 @@ export default function ReservationFlowModal({
       setSdNumeroPermi(saved.sdNumeroPermi || "");
       setSdDateDelivrance(toDateInputValue(saved.sdDateDelivrance || ""));
       setSdDateExpiration(toDateInputValue(saved.sdDateExpiration || ""));
-      setCautionMontant(saved.cautionMontant || "");
-      setCautionMode(saved.cautionMode || "");
+      if (saved.protectionLevel) setProtectionLevel(saved.protectionLevel);
+    } else {
+      try {
+        const raw = localStorage.getItem("homeReturnLocation");
+        if (raw) {
+          const info = JSON.parse(raw);
+          if (info.returnCountryId) setReturnCountryId(info.returnCountryId);
+          if (info.returnCityId) setReturnCityId(info.returnCityId);
+          if (info.returnLocationType) setReturnLocationType(info.returnLocationType);
+          localStorage.removeItem("homeReturnLocation");
+        }
+      } catch {}
     }
   }, []);
 
@@ -336,7 +358,11 @@ export default function ReservationFlowModal({
       driver2Name,
       sdNom, sdDateNaissance, sdCin, sdAdresse,
       sdTelephone, sdNumeroPermi, sdDateDelivrance, sdDateExpiration,
-      cautionMontant, cautionMode,
+      protectionLevel,
+      departLocationType,      returnLocationType,
+      returnLocationName,
+      returnLocationSupplement,
+      selectedReturnLocationId,
     });
   }, [step]);
 
@@ -351,7 +377,12 @@ export default function ReservationFlowModal({
     driver2Name,
     sdNom, sdDateNaissance, sdCin, sdAdresse,
     sdTelephone, sdNumeroPermi, sdDateDelivrance, sdDateExpiration,
-    cautionMontant, cautionMode,
+    protectionLevel,
+    departLocationType,
+    returnLocationType,
+    returnLocationName,
+    returnLocationSupplement,
+    selectedReturnLocationId,
   };
 
   useEffect(() => {
@@ -564,13 +595,41 @@ export default function ReservationFlowModal({
     fetchCountries().then(setCountries).catch(() => {});
   }, []);
 
+  // Fetch vehicle data to auto-fill departure location
+  useEffect(() => {
+    let cancelled = false;
+    getVehicleById(vehicleId).then(vehicle => {
+      if (cancelled) return;
+      setVehicleData(vehicle);
+      if (vehicle.current_country_id) {
+        setDepartCountryId(vehicle.current_country_id);
+        if (vehicle.current_city_id) {
+          setPendingDepartCityId(vehicle.current_city_id);
+        }
+      }
+      if (vehicle.location_type) {
+        setDepartLocationType(vehicle.location_type);
+      }
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [vehicleId]);
+
   useEffect(() => {
     if (departCountryId) {
-      fetchCitiesByCountry(departCountryId).then(setDepartCities).catch(() => setDepartCities([]));
+      fetchCitiesByCountry(departCountryId).then(cities => {
+        setDepartCities(cities);
+        // Auto-select from pending if cities just loaded
+        if (pendingDepartCityId !== null && cities.some(c => c.id === pendingDepartCityId)) {
+          setDepartCityId(pendingDepartCityId);
+          setPendingDepartCityId(null);
+        }
+      }).catch(() => setDepartCities([]));
     } else {
       setDepartCities([]);
     }
-    setDepartCityId(null);
+    if (!pendingDepartCityId) {
+      setDepartCityId(null);
+    }
   }, [departCountryId]);
 
   useEffect(() => {
@@ -580,7 +639,22 @@ export default function ReservationFlowModal({
       setReturnCities([]);
     }
     setReturnCityId(null);
+    setReturnLocations([]);
+    setSelectedReturnLocationId(null);
+    setReturnLocationName("");
+    setReturnLocationSupplement(0);
   }, [returnCountryId]);
+
+  useEffect(() => {
+    if (returnCityId) {
+      fetchCityLocations(returnCityId).then(setReturnLocations).catch(() => setReturnLocations([]));
+    } else {
+      setReturnLocations([]);
+    }
+    setSelectedReturnLocationId(null);
+    setReturnLocationName("");
+    setReturnLocationSupplement(0);
+  }, [returnCityId]);
 
   useEffect(() => {
     if (step === "extras") {
@@ -713,12 +787,15 @@ export default function ReservationFlowModal({
   }
 
   function handleExtrasNext() {
+    setStep("protection");
+  }
+
+  function handleProtectionNext() {
     if (existingClient) {
-      // Already has client info, skip to second driver or caution
       if (savedChoice === "two") {
         setStep("secondDriverInfo");
       } else {
-        setStep("caution");
+        handleProceedToReservation();
       }
     } else {
       setStep("clientInfo");
@@ -729,12 +806,12 @@ export default function ReservationFlowModal({
     if (savedChoice === "two") {
       setStep("secondDriverInfo");
     } else {
-      setStep("caution");
+      handleProceedToReservation();
     }
   }
 
   function handleSecondDriverNext() {
-    setStep("caution");
+    handleProceedToReservation();
   }
 
   function validateSecondDriver(): boolean {
@@ -748,6 +825,11 @@ export default function ReservationFlowModal({
   }
 
   function handleLocationNext() {
+    if (returnCityId && returnLocations.length > 0 && !selectedReturnLocationId) {
+      setError("Veuillez sélectionner un lieu de retour.");
+      return;
+    }
+    setError(null);
     const el = document.getElementById("reserve-flow-scroll");
     if (el) el.scrollTop = 0;
     if (savedChoice === "one") {
@@ -804,14 +886,6 @@ export default function ReservationFlowModal({
       }
     }
 
-    // Caution
-    if (cautionMontant.trim()) {
-      extra.caution_montant = parseFloat(cautionMontant);
-    }
-    if (cautionMode) {
-      extra.caution_mode = cautionMode;
-    }
-
     const formData = new FormData();
     formData.set("start_date", startDate);
     formData.set("end_date", endDate);
@@ -821,6 +895,13 @@ export default function ReservationFlowModal({
     if (departCityId) formData.set("depart_city_id", String(departCityId));
     if (returnCountryId) formData.set("return_country_id", String(returnCountryId));
     if (returnCityId) formData.set("return_city_id", String(returnCityId));
+    if (departLocationType) formData.set("depart_location_type", departLocationType);
+    if (returnLocationType) formData.set("return_location_type", returnLocationType);
+    if (returnLocationName) formData.set("return_location_name", returnLocationName);
+    if (returnLocationSupplement > 0) formData.set("return_location_supplement", String(returnLocationSupplement));
+
+    // Protection level
+    formData.set("protection_level", protectionLevel);
 
     if (selectedExtraIds.length > 0) {
       for (const id of selectedExtraIds) {
@@ -918,29 +999,30 @@ export default function ReservationFlowModal({
             {step === "location" && (
               <motion.div key="location" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
                 <p className="text-sm text-[#395886] font-semibold text-center">Lieu de prise en charge et de retour</p>
-                <div className="border border-[#D5DEEF] rounded-xl p-4 space-y-3">
+                <div className="border border-[#D5DEEF] bg-[#F0F3FA]/50 rounded-xl p-4 space-y-2">
                   <h4 className="text-[11px] font-bold text-[#395886] uppercase tracking-wider">Prise en charge</h4>
-                  <select
-                    value={departCountryId ?? ""}
-                    onChange={(e) => setDepartCountryId(e.target.value ? Number(e.target.value) : null)}
-                    className="w-full h-[42px] bg-white border border-[#D5DEEF] rounded-xl px-3 outline-none text-[14px] text-[#395886]"
-                  >
-                    <option value="">Sélectionnez un pays</option>
-                    {countries.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
-                    ))}
-                  </select>
-                  <select
-                    value={departCityId ?? ""}
-                    onChange={(e) => setDepartCityId(e.target.value ? Number(e.target.value) : null)}
-                    disabled={!departCountryId}
-                    className="w-full h-[42px] bg-white border border-[#D5DEEF] rounded-xl px-3 outline-none text-[14px] text-[#395886] disabled:opacity-50"
-                  >
-                    <option value="">Sélectionnez une ville</option>
-                    {departCities.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
-                    ))}
-                  </select>
+                  <div className="text-sm text-[#395886]">
+                    <span className="font-semibold">Pays : </span>
+                    {(() => {
+                      const c = countries.find(c => c.id === departCountryId);
+                      return c ? c.name : "—";
+                    })()}
+                  </div>
+                  <div className="text-sm text-[#395886]">
+                    <span className="font-semibold">Ville : </span>
+                    {(() => {
+                      const c = departCities.find(c => c.id === departCityId);
+                      return c ? c.name : "—";
+                    })()}
+                  </div>
+                  <div className="text-sm text-[#395886]">
+                    <span className="font-semibold">{t("reserve_modal.pickup_location_type")} : </span>
+                    {departLocationType === "airport"
+                      ? t("reserve_modal.location_airport")
+                      : departLocationType === "citycenter"
+                        ? t("reserve_modal.location_citycenter")
+                        : "—"}
+                  </div>
                 </div>
                 <div className="border border-[#D5DEEF] rounded-xl p-4 space-y-3">
                   <h4 className="text-[11px] font-bold text-[#395886] uppercase tracking-wider">Retour</h4>
@@ -966,6 +1048,47 @@ export default function ReservationFlowModal({
                     ))}
                   </select>
                 </div>
+                {returnCityId && returnLocations.length === 0 && (
+                  <div className="border border-[#D5DEEF] rounded-xl p-4">
+                    <p className="text-sm text-[#638ECB] text-center">Aucun lieu de retour disponible pour cette ville. Le type de lieu par défaut sera utilisé.</p>
+                  </div>
+                )}
+                {returnCityId && returnLocations.length > 0 && (
+                  <div className="border border-[#D5DEEF] rounded-xl p-4 space-y-3">
+                    <h4 className="text-[11px] font-bold text-[#395886] uppercase tracking-wider">{t("reserve_modal.return_location_type")}</h4>
+                    {returnLocations.map((loc) => (
+                      <button
+                        key={loc.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedReturnLocationId(loc.id);
+                          setReturnLocationType(loc.type);
+                          setReturnLocationName(loc.name);
+                          setReturnLocationSupplement(Number(loc.price) || 0);
+                          setShowSupplementPopup(true);
+                        }}
+                        className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-sm transition-all ${
+                          selectedReturnLocationId === loc.id
+                            ? "border-[#F39C12] bg-[#F39C12]/10 text-[#395886] font-bold"
+                            : "border-[#D5DEEF] bg-white text-[#395886] hover:bg-[#F0F3FA]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          {loc.type === "airport" ? (
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0011.5 2 1.5 1.5 0 0010 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                          ) : (
+                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+                          )}
+                          {loc.name}
+                        </span>
+                        <span className="text-[11px] font-bold text-[#638ECB]">
+                          {loc.type === "airport" ? "Aéroport" : "Centre-ville"}
+                          {Number(loc.price) > 0 && ` +${Number(loc.price)} DH`}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <button
                   onClick={handleLocationNext}
                   className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
@@ -1192,6 +1315,141 @@ export default function ReservationFlowModal({
               </motion.div>
             )}
 
+            {step === "protection" && (
+              <motion.div key="protection" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
+                <div className="text-center">
+                  <Shield className="w-8 h-8 text-[#395886] mx-auto mb-2" />
+                  <p className="text-sm text-[#395886] font-semibold">Compare Protection Levels</p>
+                  <p className="text-[10px] text-[#638ECB] font-semibold">Choose the coverage that fits your needs</p>
+                </div>
+                {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
+                {(() => {
+                  const v = vehicleData;
+                  const pct = (v?.protection_price_percentage ?? 0) / 100;
+                  const basicPerDay = 0;
+                  const goldPerDay = Math.round(150 + 150 * pct);
+                  const platinumPerDay = Math.round(300 + 300 * pct);
+                  const days = Math.max(1, new Date(endDate).getTime() > 0 && new Date(startDate).getTime() > 0
+                    ? Math.ceil((new Date(endDate).getTime() - new Date(startDate).getTime()) / (1000 * 60 * 60 * 24))
+                    : 1);
+
+                  const tiers = [
+                    {
+                      id: "basic" as const,
+                      name: "Basic Protection",
+                      badge: "Included",
+                      price: basicPerDay > 0 ? `${basicPerDay} DH / day` : "Included",
+                      pricePerDay: basicPerDay,
+                      priceTotal: basicPerDay * days,
+                      deposit: "15,000 DH",
+                      gradient: "from-slate-500 to-slate-700",
+                      features: [
+                        "Third-Party Liability",
+                        "Basic Theft Protection",
+                        "Basic Collision Damage",
+                        "Standard 24/7 Towing",
+                      ],
+                    },
+                    {
+                      id: "gold" as const,
+                      name: "Gold Protection",
+                      badge: "Recommended",
+                      price: `${goldPerDay} DH / day`,
+                      pricePerDay: goldPerDay,
+                      priceTotal: goldPerDay * days,
+                      deposit: "5,000 DH",
+                      gradient: "from-[#F39C12] to-amber-600",
+                      features: [
+                        "All Basic benefits",
+                        "Deductible reduced by 65%",
+                        "Glass & Windshield Coverage",
+                        "Tire & Rim Protection",
+                        "Key Replacement",
+                      ],
+                    },
+                    {
+                      id: "platinum" as const,
+                      name: "Platinum Zero-Deductible",
+                      badge: "Premium",
+                      price: `${platinumPerDay} DH / day`,
+                      pricePerDay: platinumPerDay,
+                      priceTotal: platinumPerDay * days,
+                      deposit: "0 DH",
+                      gradient: "from-indigo-600 to-violet-700",
+                      features: [
+                        "All Gold benefits",
+                        "Zero Deductible",
+                        "Full Theft & Vandalism",
+                        "Personal Accident Insurance",
+                        "Replacement Vehicle",
+                      ],
+                    },
+                  ];
+
+                  return (
+                    <div className="flex flex-col gap-3">
+                      {tiers.map((tier) => {
+                        const selected = protectionLevel === tier.id;
+                        return (
+                          <button
+                            key={tier.id}
+                            type="button"
+                            onClick={() => setProtectionLevel(tier.id)}
+                            className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
+                              selected ? "border-[#395886] bg-[#F0F3FA] shadow-md" : "border-[#D5DEEF] hover:border-[#638ECB]"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+                                  selected ? "bg-[#395886] border-[#395886]" : "border-[#D5DEEF]"
+                                }`}>
+                                  {selected && <div className="w-2 h-2 rounded-full bg-white" />}
+                                </div>
+                                <span className="font-bold text-[#395886] text-sm">{tier.name}</span>
+                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full text-white bg-gradient-to-r ${tier.gradient}`}>
+                                  {tier.badge}
+                                </span>
+                              </div>
+                              <div className="text-right">
+                                <div className="font-extrabold text-[#395886] text-sm">{tier.price}</div>
+                                {tier.pricePerDay > 0 && (
+                                  <div className="text-[10px] text-[#638ECB] font-semibold">
+                                    +{tier.priceTotal} DH total ({days}j)
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            <div className="flex flex-wrap gap-1 mt-2">
+                              {tier.features.map((f, i) => (
+                                <span key={i} className="text-[10px] text-[#638ECB] bg-[#F0F3FA] px-2 py-0.5 rounded-full font-semibold">
+                                  {f}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="text-[10px] text-[#638ECB] font-semibold mt-2">
+                              Security Deposit (Caution): {tier.deposit}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
+                <div className="flex gap-2 mt-2">
+                  <button onClick={() => setStep("extras")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA] transition-all">
+                    <ChevronLeft className="w-4 h-4" /> Retour
+                  </button>
+                  <button
+                    onClick={handleProtectionNext}
+                    className="flex-1 h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
+                  >
+                    Continuer
+                  </button>
+                </div>
+              </motion.div>
+            )}
+
             {step === "clientInfo" && (
               <motion.div key="clientInfo" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
                 <div className="text-center">
@@ -1215,7 +1473,7 @@ export default function ReservationFlowModal({
                   <InputField label="Date d'expiration" type="date" value={clientDateExpiration} onChange={(v) => handleClientChange("dateExpiration", v, setClientDateExpiration)} required error={clientErrors["dateExpiration"] && (clientDateExpiration || touched["client_dateExpiration"]) ? clientErrors["dateExpiration"] : ""} />
                 </div>
                 <div className="flex gap-2 mt-2">
-                  <button onClick={() => setStep("extras")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA] transition-all">
+                  <button onClick={() => setStep("protection")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA] transition-all">
                     <ChevronLeft className="w-4 h-4" /> Retour
                   </button>
                   <button
@@ -1266,115 +1524,6 @@ export default function ReservationFlowModal({
               </motion.div>
             )}
 
-            {step === "caution" && (
-              <motion.div key="caution" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
-                <div className="text-center">
-                  <Shield className="w-8 h-8 text-[#395886] mx-auto mb-2" />
-                  <p className="text-sm text-[#395886] font-semibold">Caution</p>
-                </div>
-                {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
-                <div className="flex flex-col gap-1">
-                  <label className="text-[10px] font-bold text-[#638ECB] uppercase tracking-wider">
-                    Montant de la caution (DH)<span className="text-rose-500 ml-0.5">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    value={cautionMontant}
-                    onChange={(e) => {
-                      const raw = e.target.value;
-                      const sanitized = raw.replace(/\D/g, "");
-                      setCautionMontant(sanitized);
-                      setTouched((p) => ({ ...p, caution_montant: true }));
-                      if (!sanitized) {
-                        setCautionError("Le montant de la caution est requis");
-                      } else if (parseFloat(sanitized) <= 0) {
-                        setCautionError("Doit être un montant supérieur à 0");
-                      } else {
-                        setCautionError("");
-                      }
-                    }}
-                    className={`w-full rounded-lg border bg-white h-10 px-3 text-[13px] text-[#395886] focus:outline-none focus:ring-2 transition-all ${
-                      cautionError && (cautionMontant || touched["caution_montant"])
-                        ? "border-rose-300 focus:ring-rose-300/40"
-                        : "border-[#D5DEEF] focus:ring-[#638ECB]/40"
-                    }`}
-                    placeholder="Ex: 5000"
-                  />
-                  {cautionError && (cautionMontant || touched["caution_montant"]) && (
-                    <p className="text-[10px] font-semibold text-rose-500 mt-0.5">{cautionError}</p>
-                  )}
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] font-bold text-[#638ECB] uppercase tracking-wider">
-                    Mode de garantie<span className="text-rose-500 ml-0.5">*</span>
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {[
-                      { value: "carte_bancaire", label: "Carte bancaire" },
-                      { value: "especes", label: "Espèces" },
-                      { value: "passport", label: "Passeport" },
-                      { value: "autre", label: "Autre" },
-                    ].map((mode) => (
-                      <button
-                        key={mode.value}
-                        type="button"
-                        onClick={() => {
-                          setCautionMode(mode.value);
-                          setCautionModeError("");
-                          setTouched((p) => ({ ...p, caution_mode: true }));
-                        }}
-                        className={`p-3 rounded-xl border-2 text-center transition-all text-[13px] font-bold ${
-                          cautionMode === mode.value
-                            ? "border-[#395886] bg-[#F0F3FA] text-[#395886]"
-                            : "border-[#D5DEEF] text-[#638ECB] hover:border-[#638ECB]"
-                        } ${cautionModeError && touched["caution_mode"] ? "border-rose-300" : ""}`}
-                      >
-                        {mode.label}
-                      </button>
-                    ))}
-                  </div>
-                  {cautionModeError && touched["caution_mode"] && (
-                    <p className="text-[10px] font-semibold text-rose-500 mt-0.5">{cautionModeError}</p>
-                  )}
-                </div>
-                <div className="flex gap-2 mt-2">
-                  <button
-                    onClick={() => {
-                      if (existingClient) {
-                        savedChoice === "two" ? setStep("secondDriverInfo") : setStep("extras");
-                      } else {
-                        savedChoice === "two" ? setStep("secondDriverInfo") : setStep("clientInfo");
-                      }
-                    }}
-                    className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA] transition-all"
-                  >
-                    <ChevronLeft className="w-4 h-4" /> Retour
-                  </button>
-                  <button
-                    onClick={() => {
-                      // Validate caution on submit click
-                      if (!cautionMontant) {
-                        setCautionError("Le montant de la caution est requis");
-                        setTouched((p) => ({ ...p, caution_montant: true }));
-                      }
-                      if (!cautionMode) {
-                        setCautionModeError("Veuillez sélectionner un mode de garantie");
-                        setTouched((p) => ({ ...p, caution_mode: true }));
-                      }
-                      if (cautionMontant && cautionMode && !cautionError) {
-                        handleProceedToReservation();
-                      }
-                    }}
-                    disabled={!!cautionError || !cautionMontant || !cautionMode}
-                    className="flex-1 h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    Confirmer la réservation
-                  </button>
-                </div>
-              </motion.div>
-            )}
-
             {step === "reserving" && (
               <motion.div key="reserving" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center gap-4 py-8">
                 <div className="w-10 h-10 border-4 border-[#395886] border-t-transparent rounded-full animate-spin" />
@@ -1393,7 +1542,7 @@ export default function ReservationFlowModal({
                   <button onClick={() => onClose(savedChoice)} className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95">
                     {t("reserve_modal.modify_dates")}
                   </button>
-                  <button onClick={() => { setError(null); setStep("caution"); }} className="w-full h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA]">
+                  <button onClick={() => { setError(null); setStep("protection"); }} className="w-full h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA]">
                     {t("reserve_modal.retry")}
                   </button>
                 </div>
@@ -1420,6 +1569,45 @@ export default function ReservationFlowModal({
           </AnimatePresence>
         </div>
       </motion.div>
+
+      {showSupplementPopup && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4" onClick={() => setShowSupplementPopup(false)}>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-col items-center text-center gap-4">
+              <div className="w-14 h-14 rounded-full bg-[#F39C12]/10 flex items-center justify-center">
+                <svg className="w-7 h-7 text-[#F39C12]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+              </div>
+              <h3 className="text-lg font-bold text-[#395886]">Supplément de retour</h3>
+              <p className="text-sm text-[#638ECB]">
+                Vous avez sélectionné <strong>{returnLocationName}</strong> comme lieu de retour.
+              </p>
+              {returnLocationSupplement > 0 ? (
+                <div className="bg-[#F39C12]/10 border border-[#F39C12]/30 rounded-xl px-5 py-3">
+                  <span className="text-2xl font-extrabold text-[#F39C12]">+{returnLocationSupplement} DH</span>
+                  <p className="text-[11px] text-[#638ECB] mt-1">Supplément ajouté au prix total</p>
+                </div>
+              ) : (
+                <div className="bg-green-50 border border-green-200 rounded-xl px-5 py-3">
+                  <span className="text-lg font-extrabold text-green-600">Aucun supplément</span>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowSupplementPopup(false)}
+                className="w-full h-11 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
+              >
+                Confirmer
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
 
       {lightboxImage && (
         <div className="fixed inset-0 z-[300] bg-black/80 flex items-center justify-center p-4" onClick={() => setLightboxImage(null)}>

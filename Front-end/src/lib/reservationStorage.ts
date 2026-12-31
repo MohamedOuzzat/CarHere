@@ -12,6 +12,11 @@ export type SavedReservation = {
   departCityId?: number | null;
   returnCountryId?: number | null;
   returnCityId?: number | null;
+  departLocationType?: string;
+  returnLocationType?: string;
+  returnLocationName?: string;
+  returnLocationSupplement?: number;
+  selectedReturnLocationId?: number | null;
   clientNom: string;
   clientDateNaissance: string;
   clientCin: string;
@@ -29,8 +34,7 @@ export type SavedReservation = {
   sdNumeroPermi: string;
   sdDateDelivrance: string;
   sdDateExpiration: string;
-  cautionMontant: string;
-  cautionMode: string;
+  protectionLevel: "basic" | "gold" | "platinum";
   savedAt: string;
 };
 

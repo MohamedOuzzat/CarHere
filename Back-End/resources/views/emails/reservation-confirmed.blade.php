@@ -15,7 +15,7 @@
         .details td { padding: 10px 0; border-bottom: 1px solid #eef0f4; font-size: 14px; }
         .details td:first-child { color: #638ECB; font-weight: 600; width: 40%; }
         .details td:last-child { color: #1a2a4a; font-weight: 700; text-align: right; }
-        .total { font-size: 18px; font-weight: 800; color: #f39c12; text-align: right; padding-top: 16px; }
+        .total { font-size: 18px; font-weight: 800; color: #ff8d21; text-align: right; padding-top: 16px; }
         .footer { background: #F0F3FA; padding: 20px 40px; text-align: center; font-size: 12px; color: #638ECB; }
     </style>
 </head>
@@ -39,6 +39,31 @@
                     <td>Date de fin</td>
                     <td>{{ \Carbon\Carbon::parse($reservation->end_date)->format('d/m/Y') }}</td>
                 </tr>
+                @if($reservation->return_location_name)
+                <tr>
+                    <td>Lieu de retour</td>
+                    <td>{{ $reservation->return_location_name }}</td>
+                </tr>
+                @endif
+                @if($reservation->return_location_supplement && $reservation->return_location_supplement > 0)
+                <tr>
+                    <td>Supplément retour</td>
+                    <td>{{ number_format($reservation->return_location_supplement, 2) }} DH</td>
+                </tr>
+                @endif
+                @if($reservation->protection_level && $reservation->protection_level !== 'basic')
+                @php
+                    $v = $reservation->vehicle;
+                    $pct = ($v->protection_price_percentage ?? 0) / 100;
+                    $goldPerDay = round(150 + 150 * $pct);
+                    $platinumPerDay = round(300 + 300 * $pct);
+                    $protectionPerDay = $reservation->protection_level === 'gold' ? $goldPerDay : $platinumPerDay;
+                @endphp
+                <tr>
+                    <td>Protection {{ ucfirst($reservation->protection_level) }}</td>
+                    <td>{{ number_format($protectionPerDay, 0) }} DH / jour</td>
+                </tr>
+                @endif
                 <tr>
                     <td>Statut</td>
                     <td>Confirmée</td>

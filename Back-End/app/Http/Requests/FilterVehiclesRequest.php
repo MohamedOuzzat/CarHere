@@ -19,12 +19,14 @@ class FilterVehiclesRequest extends FormRequest
             'marque' => 'nullable|string|max:50',
             'model' => 'nullable|string|max:50',
             'fuel_type' => 'nullable|in:Electricity,Diesel,Gasoline,hybrid,LPG,CNG,biofuels',
+            'transmission' => 'nullable|in:Automatic,Manual',
             'min_price' => 'nullable|numeric|min:0',
             'max_price' => 'nullable|numeric|gte:min_price',
             'pickup_date' => 'nullable|date',
             'return_date' => 'nullable|date|after_or_equal:pickup_date',
-            'country_id' => 'nullable|exists:countries,id',
-            'city_id' => 'nullable|exists:cities,id',
+            'current_country_id' => 'nullable|exists:countries,id',
+            'current_city_id' => 'nullable|exists:cities,id',
+            'location_type' => 'nullable|string|in:airport,citycenter',
         ];
     }
 }

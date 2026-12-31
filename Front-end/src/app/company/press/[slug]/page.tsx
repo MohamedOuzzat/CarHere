@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useRouter, useParams } from "next/navigation";
 import {
@@ -9,18 +10,39 @@ import {
   Clock,
   Share2,
   Building2,
+  Loader2,
 } from "lucide-react";
+import Image from "next/image";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 import { formatDate } from "@/lib/dateUtils";
-import { pressReleases, catKeys } from "@/lib/data/press";
+import { catKeys } from "@/lib/data/press";
+import { getPressBySlug } from "@/lib/pressApi";
+import { vehicleImageUrl } from "@/lib/media";
+import type { PressRelease } from "@/lib/types";
 
 export default function PressDetailPage() {
   const { t, locale } = useI18n();
   const router = useRouter();
   const params = useParams();
   const isRtl = locale === "ar";
+  const [release, setRelease] = useState<PressRelease | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const release = pressReleases.find((r) => r.slug === params.slug);
+  useEffect(() => {
+    if (!params.slug) return;
+    getPressBySlug(params.slug as string)
+      .then(setRelease)
+      .catch(() => setRelease(null))
+      .finally(() => setLoading(false));
+  }, [params.slug]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-[#395886] dark:text-[#D5DEEF]" />
+      </div>
+    );
+  }
 
   if (!release) {
     return (
@@ -41,12 +63,12 @@ export default function PressDetailPage() {
     );
   }
 
-  const formattedDate = formatDate(release.date);
+  const formattedDate = formatDate(release.published_at);
 
   return (
     <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
       {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#395886] via-[#2b4c7e] to-[#1d3560]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
         <div className="absolute inset-0">
           <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-white/[0.03] blur-3xl -translate-y-1/3 translate-x-1/4" />
           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
@@ -68,9 +90,21 @@ export default function PressDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
+            {release.featured_image && (
+              <div className="relative h-48 md:h-64 w-full rounded-2xl overflow-hidden mb-8">
+                <Image
+                  src={vehicleImageUrl(release.featured_image)}
+                  alt={release.title}
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+            )}
+
             <div className="flex items-center flex-wrap gap-3 mb-4">
               <span className="px-3 py-1 rounded-full bg-white/10 text-white/90 text-[10px] font-bold uppercase tracking-wider">
-                {t(catKeys[release.category])}
+                {release.category && catKeys[release.category] ? t(catKeys[release.category]) : release.category}
               </span>
               <span className="flex items-center gap-1.5 text-white/50 text-xs">
                 <Calendar className="w-3.5 h-3.5" />
@@ -78,7 +112,7 @@ export default function PressDetailPage() {
               </span>
               <span className="flex items-center gap-1.5 text-white/50 text-xs">
                 <Clock className="w-3.5 h-3.5" />
-                {Math.ceil(release.content.split(" ").length / 200)} min read
+                {release.content ? Math.ceil(release.content.split(" ").length / 200) : 0} min read
               </span>
             </div>
 
@@ -118,7 +152,7 @@ export default function PressDetailPage() {
               </motion.button>
             </div>
 
-            {release.content.split("\n\n").map((paragraph, i) => (
+            {(release.content ?? "").split("\n\n").map((paragraph, i) => (
               <motion.p
                 key={i}
                 initial={{ opacity: 0, y: 10 }}

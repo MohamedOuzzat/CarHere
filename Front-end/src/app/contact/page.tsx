@@ -65,14 +65,14 @@ export default function ContactPage() {
     {
       icon: Mail,
       label: t("contact.email_label"),
-      value: settings.email || "contact@carforfar.ma",
-      href: `mailto:${settings.email || "contact@carforfar.ma"}`,
+      value: settings.email || "contact@carforfar.com",
+      href: `mailto:${settings.email || "contact@carforfar.com"}`,
     },
     {
       icon: Phone,
       label: t("contact.phone_label"),
-      value: settings.phone || "+212 5XX XX XX XX",
-      href: `tel:${settings.phone?.replace(/\s/g, "") || "+2125XXXXXXXX"}`,
+      value: settings.phone || "+212 524-308038",
+      href: `tel:${settings.phone?.replace(/\s/g, "") || "+212524308038"}`,
     },
     {
       icon: MapPin,
@@ -90,7 +90,7 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
       {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#395886] via-[#2b4c7e] to-[#1d3560]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
         <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
@@ -105,16 +105,16 @@ export default function ContactPage() {
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                 <MessageSquare className="w-5 h-5 text-white" />
               </div>
-              <span className="text-white/60 text-sm font-bold uppercase tracking-[0.2em]">{t("contact.badge")}</span>
+              <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("contact.badge")}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-white tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-[#FF7B00] tracking-tight leading-tight">
               {t("contact.title")}
               <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f39c12] to-amber-300">
+              <span className="text-[#FF7B00]">
                 {t("contact.title_accent")}
               </span>
             </h1>
-            <p className="text-white/70 text-base font-semibold mt-3 max-w-xl">
+            <p className="text-[#FF7B00] text-base font-semibold mt-3 max-w-xl">
               {t("contact.subtitle")}
             </p>
           </motion.div>
@@ -139,7 +139,7 @@ export default function ContactPage() {
                 >
                   <div className="flex items-start gap-4">
                     <div className="shrink-0 w-10 h-10 rounded-xl bg-[#F0F3FA] dark:bg-[#1e293b] flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[#395886] dark:text-[#f39c12]" />
+                      <Icon className="w-5 h-5 text-[#395886] dark:text-[#F39C12]" />
                     </div>
                     <div>
                       <p className="text-xs font-bold text-[#638ECB]/60 dark:text-[#94A3B8]/60 uppercase tracking-wider mb-0.5">
@@ -148,7 +148,7 @@ export default function ContactPage() {
                       {item.href ? (
                         <a
                           href={item.href}
-                          className="text-sm font-bold text-[#395886] dark:text-[#D5DEEF] hover:text-[#f39c12] transition-colors"
+                          className="text-sm font-bold text-[#395886] dark:text-[#D5DEEF] hover:text-[#F39C12] transition-colors"
                         >
                           {item.value}
                         </a>
@@ -194,7 +194,7 @@ export default function ContactPage() {
                       value={form.name}
                       readOnly={!!user}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#f39c12]/30 focus:border-[#f39c12]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                       placeholder={t("contact.form_name_placeholder")}
                     />
                   </div>
@@ -208,7 +208,7 @@ export default function ContactPage() {
                       value={form.email}
                       readOnly={!!user}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#f39c12]/30 focus:border-[#f39c12]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                       placeholder={t("contact.form_email_placeholder")}
                     />
                   </div>
@@ -222,7 +222,7 @@ export default function ContactPage() {
                     required
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#f39c12]/30 focus:border-[#f39c12]/50 transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all"
                     placeholder={t("contact.form_subject_placeholder")}
                   />
                 </div>
@@ -235,7 +235,7 @@ export default function ContactPage() {
                     rows={5}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#f39c12]/30 focus:border-[#f39c12]/50 transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all resize-none"
                     placeholder={t("contact.form_message_placeholder")}
                   />
                 </div>
@@ -269,7 +269,7 @@ export default function ContactPage() {
         >
           <div className="p-5 border-b border-[#D5DEEF]/30 dark:border-[#1e293b]/70">
             <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#f39c12]" />
+              <MapPin className="w-4 h-4 text-[#F39C12]" />
               <h3 className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("contact.map_title")}</h3>
             </div>
           </div>

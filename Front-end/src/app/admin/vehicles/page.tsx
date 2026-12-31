@@ -2,11 +2,10 @@
 
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import type { Category, Marque, TypeVehicule, Vehicle } from "@/lib/types";
+import type { Category, Marque, Vehicle } from "@/lib/types";
 import { getBrandLogo } from "@/lib/brandLogos";
 import Image from "next/image";
 import { getPublicMarques } from "@/lib/marquesApi";
-import { fetchTypeVehicules } from "@/lib/vehiclesApi";
 import {
   deleteAdminVehicle,
   createAdminVehicle,
@@ -153,6 +152,8 @@ interface VehicleRowProps {
   deleting: boolean;
   countryName?: string;
   cityName?: string;
+  currentCountryName?: string;
+  currentCityName?: string;
 }
 
 function VehicleRow({
@@ -164,6 +165,8 @@ function VehicleRow({
   deleting,
   countryName,
   cityName,
+  currentCountryName,
+  currentCityName,
 }: VehicleRowProps) {
   const { t } = useI18n();
   const [openMenu, setOpenMenu] = useState(false);
@@ -202,9 +205,15 @@ function VehicleRow({
           <span className="text-[#D5DEEF]">|</span>
           <span>{vehicle.km.toLocaleString()} km</span>
           <span className="text-[#D5DEEF]">|</span>
-          <span>{vehicle.Occupants} places</span>
+          <span>{vehicle.Occupants && Number(vehicle.Occupants) > 0 ? `${vehicle.Occupants} places` : "–"}</span>
           <span className="text-[#D5DEEF]">|</span>
           <span>⛽ {vehicle.fuelType}</span>
+          {!!vehicle.transmission && (
+            <>
+              <span className="text-[#D5DEEF]">|</span>
+              <span>⚙️ {vehicle.transmission}</span>
+            </>
+          )}
           {!!vehicle.air_conditioner && <span className="text-green-600">❄️ Climatisation</span>}
           {!!vehicle.gps && <span className="text-green-600">📍 GPS</span>}
           {categoryName && (
@@ -215,11 +224,11 @@ function VehicleRow({
               </span>
             </>
           )}
-          {(countryName || cityName) && (
+          {(currentCountryName || currentCityName) && (
             <>
               <span className="text-[#D5DEEF]">|</span>
               <span className="px-2 py-0.5 rounded-md bg-[#F0F3FA] text-[#395886] text-[10px] font-bold border border-[#D5DEEF]/50">
-                📍 {cityName || countryName || ""}{cityName && countryName ? `, ${countryName}` : ""}
+                📍 {currentCityName || currentCountryName || ""}{currentCityName && currentCountryName ? `, ${currentCountryName}` : ""}
               </span>
             </>
           )}
@@ -238,7 +247,7 @@ function VehicleRow({
           className="h-9 px-4 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <EyeIcon />
-          <span>Voir</span>
+          <span>{t("admin.view")}</span>
         </button>
         <button
           type="button"
@@ -330,30 +339,34 @@ function VehicleCreateEditModal({
   error,
 }: VehicleCreateEditModalProps) {
   const [marques, setMarques] = useState<Marque[]>([]);
-  const [typeVehicules, setTypeVehicules] = useState<TypeVehicule[]>([]);
-  const [typeVehiculeId, setTypeVehiculeId] = useState<number | null>(null);
   const [marque, setMarque] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState<number>(new Date().getFullYear());
   const [registration, setRegistration] = useState("");
   const [km, setKm] = useState<number>(0);
   const [pricePerDay, setPricePerDay] = useState<number>(0);
+  const [protectionPricePercentage, setProtectionPricePercentage] = useState<number>(0);
   const [fuelType, setFuelType] = useState("");
+  const [transmission, setTransmission] = useState("");
   const [categoryId, setCategoryId] = useState<number>(0);
   const [occupants, setOccupants] = useState("");
   const [airConditioner, setAirConditioner] = useState(false);
   const [gps, setGps] = useState(false);
   const [order, setOrder] = useState<number>(0);
+  const [deviceId, setDeviceId] = useState("");
   const [countries, setCountries] = useState<Country[]>([]);
-  const [cities, setCities] = useState<City[]>([]);
-  const [countryId, setCountryId] = useState<number | null>(null);
-  const [cityId, setCityId] = useState<number | null>(null);
+  const [currentCities, setCurrentCities] = useState<City[]>([]);
+  const [currentCountryId, setCurrentCountryId] = useState<number | null>(null);
+  const [currentCityId, setCurrentCityId] = useState<number | null>(null);
+
+  const [locationType, setLocationType] = useState("");
   const [imagesFiles, setImagesFiles] = useState<File[]>([]);
   const [dragActive, setDragActive] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [deletedImageIds, setDeletedImageIds] = useState<number[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { t } = useI18n();
 
   // Departure conditions
   const [allConditions, setAllConditions] = useState<DepartureCondition[]>([]);
@@ -364,18 +377,17 @@ function VehicleCreateEditModal({
 
   useEffect(() => {
     getPublicMarques().then(setMarques).catch(() => {});
-    fetchTypeVehicules().then(setTypeVehicules).catch(() => {});
     fetchCountries().then(setCountries).catch(() => {});
   }, []);
 
   useEffect(() => {
-    if (countryId) {
-      fetchCitiesByCountry(countryId).then(setCities).catch(() => setCities([]));
+    if (currentCountryId) {
+      fetchCitiesByCountry(currentCountryId).then(setCurrentCities).catch(() => setCurrentCities([]));
     } else {
-      setCities([]);
+      setCurrentCities([]);
     }
-    setCityId(null);
-  }, [countryId]);
+    setCurrentCityId(null);
+  }, [currentCountryId]);
 
   useEffect(() => {
     if (!open) return;
@@ -395,15 +407,18 @@ function VehicleCreateEditModal({
     setRegistration(initial?.registration ?? "");
     setKm(initial?.km ?? 0);
     setPricePerDay(initial?.pricePerDay ?? 0);
+    setProtectionPricePercentage(initial?.protection_price_percentage ?? 0);
     setFuelType(initial?.fuelType ?? "");
+    setTransmission(initial?.transmission ?? "");
     setCategoryId(initial?.category_id ?? 0);
-    setTypeVehiculeId(initial?.type_vehicule_id ?? null);
     setOccupants(initial?.Occupants ?? "");
     setAirConditioner(initial?.air_conditioner ?? false);
     setGps(initial?.gps ?? false);
     setOrder(initial?.order ?? 0);
-    setCountryId(initial?.country_id ?? null);
-    setCityId(initial?.city_id ?? null);
+    setDeviceId(initial?.device_id ?? "");
+    setCurrentCountryId(initial?.current_country_id ?? null);
+    setCurrentCityId(initial?.current_city_id ?? null);
+    setLocationType(initial?.location_type ?? "");
     setImagesFiles([]);
     setUploadError(null);
     setPreviewUrls([]);
@@ -483,15 +498,19 @@ function VehicleCreateEditModal({
         registration: registration.trim(),
         km,
         pricePerDay,
+        protection_percentage: initial?.protection_percentage ?? 0,
+        protection_price_percentage: protectionPricePercentage,
         fuelType: fuelType.trim(),
+        transmission: transmission || undefined,
         category_id: categoryId,
-        type_vehicule_id: typeVehiculeId,
         Occupants: occupants.trim(),
         air_conditioner: airConditioner,
         gps: gps,
         order: order,
-        country_id: countryId,
-        city_id: cityId,
+        device_id: deviceId.trim() || undefined,
+        current_country_id: currentCountryId,
+        current_city_id: currentCityId,
+        location_type: locationType || null,
       },
       allFiles,
       deletedImageIds.length > 0 ? deletedImageIds : undefined,
@@ -503,13 +522,13 @@ function VehicleCreateEditModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={mode === "create" ? "Ajouter un véhicule à la flotte" : "Modifier les spécifications du véhicule"}
+      title={mode === "create" ? t("admin.add_to_fleet") : t("admin.edit_specs")}
       maxWidthClassName="max-w-3xl"
     >
       {loading ? (
         <div className="py-20 flex flex-col items-center justify-center">
           <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#395886]" />
-          <span className="text-[#395886] font-bold text-sm mt-3">Chargement des détails...</span>
+          <span className="text-[#395886] font-bold text-sm mt-3">{t("admin.loading_details")}</span>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -522,7 +541,7 @@ function VehicleCreateEditModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Input fields with customized slate theme */}
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Marque</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.brand")}</label>
               <div className="flex items-center gap-3">
                 <select
                   required
@@ -530,7 +549,7 @@ function VehicleCreateEditModal({
                   value={marque}
                   onChange={(e) => setMarque(e.target.value)}
                 >
-                  <option value="">-- Sélectionner une marque --</option>
+                  <option value="">{t("admin.select_brand")}</option>
                   {marques.map((m) => (
                     <option key={m.id} value={m.name}>{m.name}</option>
                   ))}
@@ -548,7 +567,7 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Modèle</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.model")}</label>
               <input
                 type="text"
                 required
@@ -560,7 +579,7 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Année de fabrication</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.year")}</label>
               <input
                 type="number"
                 required
@@ -573,7 +592,7 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Numéro d'immatriculation</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.registration")}</label>
               <input
                 type="text"
                 required
@@ -585,7 +604,7 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Kilométrage (KM)</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.km")}</label>
               <input
                 type="number"
                 required
@@ -597,7 +616,7 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Prix de location (DH/jour)</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.price_per_day")}</label>
               <input
                 type="number"
                 required
@@ -609,31 +628,61 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Type de carburant</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
+                Protection Price %
+              </label>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                value={protectionPricePercentage}
+                onChange={(e) => setProtectionPricePercentage(Number(e.target.value))}
+              />
+              <span className="text-[10px] text-[#638ECB] font-semibold">
+                Gold: 150 + 15% = {Math.round(150 + 150 * protectionPricePercentage / 100)} DH/j &nbsp;|&nbsp; Platinum: 300 + 30% = {Math.round(300 + 300 * protectionPricePercentage / 100)} DH/j
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.fuel_type")}</label>
               <select
                 required
                 className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
                 value={fuelType}
                 onChange={(e) => setFuelType(e.target.value)}
               >
-                <option value="">Sélectionner le carburant</option>
-                <option value="Electricity">Électrique</option>
-                <option value="Diesel">Diesel</option>
-                <option value="Gasoline">Essence</option>
-                <option value="hybrid">Hybride</option>
-                <option value="LPG">GPL</option>
+                <option value="">{t("admin.select_fuel")}</option>
+                <option value="Electricity">{t("admin.fuel_electric")}</option>
+                <option value="Diesel">{t("admin.fuel_diesel")}</option>
+                <option value="Gasoline">{t("admin.fuel_gasoline")}</option>
+                <option value="hybrid">{t("admin.fuel_hybrid")}</option>
+                <option value="LPG">{t("admin.fuel_lpg")}</option>
               </select>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Catégorie</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("transmission")}</label>
+              <select
+                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                value={transmission}
+                onChange={(e) => setTransmission(e.target.value)}
+              >
+                <option value="">--</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.category")}</label>
               <select
                 required
                 className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
                 value={categoryId || ""}
                 onChange={(e) => setCategoryId(Number(e.target.value))}
               >
-                <option value="">Sélectionner une catégorie</option>
+                <option value="">{t("admin.select_category")}</option>
                 {sortedCategories.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
@@ -642,24 +691,8 @@ function VehicleCreateEditModal({
               </select>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Type de véhicule</label>
-              <select
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
-                value={typeVehiculeId ?? ""}
-                onChange={(e) => setTypeVehiculeId(e.target.value ? Number(e.target.value) : null)}
-              >
-                <option value="">-- Aucun type --</option>
-                {typeVehicules.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    {t.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
             <div className="flex flex-col gap-1 md:col-span-2">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Occupants (nombre de places)</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.occupants")}</label>
               <input
                 type="text"
                 required
@@ -678,7 +711,7 @@ function VehicleCreateEditModal({
                   onChange={(e) => setAirConditioner(e.target.checked)}
                   className="w-5 h-5 rounded border-[#D5DEEF] text-[#395886] focus:ring-[#638ECB]"
                 />
-                <span className="text-xs font-bold text-[#395886] uppercase tracking-wider">Climatisation</span>
+                <span className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.air_conditioning")}</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -687,12 +720,12 @@ function VehicleCreateEditModal({
                   onChange={(e) => setGps(e.target.checked)}
                   className="w-5 h-5 rounded border-[#D5DEEF] text-[#395886] focus:ring-[#638ECB]"
                 />
-                <span className="text-xs font-bold text-[#395886] uppercase tracking-wider">GPS</span>
+                <span className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.gps_checkbox")}</span>
               </label>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Ordre d'affichage</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.display_order")}</label>
               <input
                 type="number"
                 min={0}
@@ -704,13 +737,24 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Pays (localisation)</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.gps_device")}</label>
+              <input
+                type="text"
+                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                placeholder={t("admin.gps_device_placeholder") ?? ""}
+                value={deviceId}
+                onChange={(e) => setDeviceId(e.target.value)}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.current_country")}</label>
               <select
                 className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
-                value={countryId ?? ""}
-                onChange={(e) => setCountryId(e.target.value ? Number(e.target.value) : null)}
+                value={currentCountryId ?? ""}
+                onChange={(e) => setCurrentCountryId(e.target.value ? Number(e.target.value) : null)}
               >
-                <option value="">-- Sélectionner un pays --</option>
+                <option value="">{t("admin.select_country")}</option>
                 {countries.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
@@ -718,26 +762,39 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">Ville (localisation)</label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.current_city")}</label>
               <select
                 className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
-                value={cityId ?? ""}
-                onChange={(e) => setCityId(e.target.value ? Number(e.target.value) : null)}
-                disabled={!countryId}
+                value={currentCityId ?? ""}
+                onChange={(e) => setCurrentCityId(e.target.value ? Number(e.target.value) : null)}
+                disabled={!currentCountryId}
               >
-                <option value="">-- Sélectionner une ville --</option>
-                {cities.map((c) => (
+                <option value="">{t("admin.select_city")}</option>
+                {currentCities.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
+              </select>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.pickup_location_type")}</label>
+              <select
+                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                value={locationType}
+                onChange={(e) => setLocationType(e.target.value)}
+              >
+                <option value="">{t("admin.select_location_type")}</option>
+                <option value="airport">{t("admin.location_airport")}</option>
+                <option value="citycenter">{t("admin.location_citycenter")}</option>
               </select>
             </div>
 
             {/* Existing Pictures (edit mode) */}
             {mode === "edit" && initial?.pictures && initial.pictures.length > 0 && (
               <div className="flex flex-col gap-2 md:col-span-2">
-                <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
-                  Images actuelles
-                </label>
+                  <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
+                    {t("admin.current_images")}
+                  </label>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                   {initial.pictures
                     .filter((pic) => !deletedImageIds.includes(pic.id))
@@ -754,20 +811,20 @@ function VehicleCreateEditModal({
                           onClick={() => setDeletedImageIds((prev) => [...prev, pic.id])}
                           className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs font-bold transition-opacity duration-200"
                         >
-                          Supprimer
+                          {t("admin.delete_image")}
                         </button>
                       </div>
                     ))}
                 </div>
                 {deletedImageIds.length > 0 && (
                   <div className="flex items-center gap-2 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-3 py-2">
-                    <span>{deletedImageIds.length} image(s) seront supprimées lors de l'enregistrement.</span>
+                    <span>{t("admin.images_deleted", { count: String(deletedImageIds.length) })}</span>
                     <button
                       type="button"
                       onClick={() => setDeletedImageIds([])}
                       className="ml-auto underline hover:text-rose-800 cursor-pointer"
                     >
-                      Tout annuler
+                      {t("admin.undo_delete")}
                     </button>
                   </div>
                 )}
@@ -777,7 +834,7 @@ function VehicleCreateEditModal({
             {/* Drag & Drop File Zone */}
             <div className="flex flex-col gap-1 md:col-span-2">
               <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
-                {mode === "edit" ? "Remplacer les images (optionnel)" : "Images du véhicule"}
+                {mode === "edit" ? t("admin.replace_images") : t("admin.images")}
               </label>
               <div
                 onDragEnter={handleDrag}
@@ -800,8 +857,8 @@ function VehicleCreateEditModal({
                   className="hidden"
                 />
                 <span className="text-2xl mb-2">📸</span>
-                <span className="text-sm font-bold text-[#395886]">Glissez-déposez les fichiers ici</span>
-                <span className="text-xs text-[#638ECB] mt-1">Prend en charge PNG, JPG, WEBP (Max 5Mo chacun, limite 6)</span>
+                <span className="text-sm font-bold text-[#395886]">{t("admin.drag_drop")}</span>
+                <span className="text-xs text-[#638ECB] mt-1">{t("admin.drag_drop_hint")}</span>
               </div>
 
               {uploadError && (
@@ -825,7 +882,7 @@ function VehicleCreateEditModal({
                         }}
                         className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white font-bold text-xs transition-opacity duration-200"
                       >
-                        Retirer
+                        {t("admin.remove_image")}
                       </button>
                     </div>
                   ))}
@@ -836,14 +893,14 @@ function VehicleCreateEditModal({
 
           {/* Departure Conditions */}
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
-              État du véhicule au départ - Éléments applicables
-            </label>
+              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
+                {t("admin.vehicle_condition")}
+              </label>
             {conditionsLoading ? (
-              <div className="text-xs font-bold text-[#638ECB]">Chargement...</div>
+              <div className="text-xs font-bold text-[#638ECB]">{t("admin.loading")}</div>
             ) : allConditions.length === 0 ? (
               <div className="text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 rounded-xl p-3">
-                Aucune condition disponible. Créez d'abord des conditions dans la section "Conditions de départ".
+                {t("admin.no_conditions")}
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
@@ -908,6 +965,8 @@ interface VehicleViewModalProps {
   removing: boolean;
   countryName?: string;
   cityName?: string;
+  currentCountryName?: string;
+  currentCityName?: string;
 }
 
 function VehicleViewModal({
@@ -919,6 +978,8 @@ function VehicleViewModal({
   removing,
   countryName,
   cityName,
+  currentCountryName,
+  currentCityName,
 }: VehicleViewModalProps) {
   const { t } = useI18n();
   const pictures = vehicle?.pictures ?? [];
@@ -953,7 +1014,7 @@ function VehicleViewModal({
                     className="w-full h-full object-cover transition-all duration-300"
                   />
                 ) : (
-                  <div className="text-sm font-bold text-[#638ECB]/70">Aucune image disponible</div>
+                  <div className="text-sm font-bold text-[#638ECB]/70">{t("admin.no_image_available")}</div>
                 )}
               </div>
 
@@ -983,7 +1044,7 @@ function VehicleViewModal({
               <div className="flex flex-col gap-4">
                 <div>
                   <span className="px-3 py-1.5 rounded-xl bg-[#F0F3FA] border border-[#D5DEEF]/50 text-xs font-black text-[#395886] inline-block">
-                    {categoryName ?? "Classe standard"}
+                    {categoryName ?? t("admin.class_standard")}
                   </span>
                   <h3 className="text-2xl font-black text-[#395886] mt-2 leading-tight">
                     {vehicle.marque}
@@ -995,43 +1056,49 @@ function VehicleViewModal({
 
                 <div className="p-4 rounded-2xl bg-[#F0F3FA]/40 border border-[#D5DEEF]/40 grid grid-cols-2 gap-3.5">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">Carburant</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.fuel")}</span>
                     <span className="text-sm font-bold text-slate-800">{vehicle.fuelType}</span>
                   </div>
+                  {!!vehicle.transmission && (
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("transmission")}</span>
+                      <span className="text-sm font-bold text-slate-800">{vehicle.transmission}</span>
+                    </div>
+                  )}
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">Immatriculation</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.registration_label")}</span>
                     <span className="text-sm font-bold text-slate-800">{vehicle.registration}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">Kilométrage (KM)</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.km_label")}</span>
                     <span className="text-sm font-bold text-slate-800">{vehicle.km.toLocaleString()} km</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">Nombre de places</span>
-                    <span className="text-sm font-bold text-slate-800">{vehicle.Occupants} occupants</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.seats_label")}</span>
+                    <span className="text-sm font-bold text-slate-800">{vehicle.Occupants} {t("admin.occupants_label")}</span>
                   </div>
                   {!!vehicle.air_conditioner && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">Climatisation</span>
-                      <span className="text-sm font-bold text-green-600">✓ Incluse</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.air_conditioning")}</span>
+                      <span className="text-sm font-bold text-green-600">{t("admin.included")}</span>
                     </div>
                   )}
                   {!!vehicle.gps && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">GPS</span>
-                      <span className="text-sm font-bold text-green-600">✓ Inclus</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.gps_checkbox")}</span>
+                      <span className="text-sm font-bold text-green-600">{t("admin.included")}</span>
                     </div>
                   )}
-                  {(countryName || cityName) && (
+                  {(currentCountryName || currentCityName) && (
                     <div className="col-span-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">Localisation</span>
-                      <span className="text-sm font-bold text-slate-800">{cityName || ""}{cityName && countryName ? ", " : ""}{countryName || ""}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.current_position")}</span>
+                      <span className="text-sm font-bold text-slate-800">{currentCityName || ""}{currentCityName && currentCountryName ? ", " : ""}{currentCountryName || ""}</span>
                     </div>
                   )}
                 </div>
 
                 <div className="border-t border-[#D5DEEF]/40 pt-4 flex items-baseline justify-between">
-                  <span className="text-sm font-black text-[#395886]">Tarif journalier</span>
+                  <span className="text-sm font-black text-[#395886]">{t("admin.daily_rate")}</span>
                   <div className="text-right">
                     <span className="text-3xl font-black text-[#395886]">{vehicle.pricePerDay} MAD</span>
                     <span className="text-[#638ECB] text-xs font-bold ml-1">{t("admin.price_per_day_label")}</span>
@@ -1084,6 +1151,7 @@ export default function AdminVehiclesPage() {
     marque: "",
     model: "",
     fuelType: "",
+    transmission: "",
     Occupants: "",
   });
 
@@ -1135,11 +1203,15 @@ export default function AdminVehiclesPage() {
       result = result.filter((v) => v.fuelType === filters.fuelType);
     }
 
+    if (filters.transmission.trim()) {
+      result = result.filter((v) => v.transmission === filters.transmission);
+    }
+
     if (filters.Occupants.trim()) {
       result = result.filter((v) => v.Occupants === filters.Occupants);
     }
 
-    setVehicles(result.sort((a, b) => (a.order ?? 0) - (b.order ?? 0)));
+    setVehicles(result.sort((a, b) => new Date(b.created_at ?? 0).getTime() - new Date(a.created_at ?? 0).getTime()));
   }
 
   async function loadCategories() {
@@ -1172,8 +1244,11 @@ export default function AdminVehiclesPage() {
         router.replace("/login");
         return;
       }
-      const msg = e instanceof Error ? e.message : "Échec du chargement des véhicules";
-      setError(msg);
+      const apiErr = e as { message?: string; status?: number; url?: string };
+      console.error("[admin/vehicles] loadVehicles failed", { error: apiErr });
+      const details = apiErr.status ? ` (HTTP ${apiErr.status})` : "";
+      const msg = apiErr.message || "Échec du chargement des véhicules";
+      setError(`${msg}${details}`);
     } finally {
       setLoading(false);
     }
@@ -1191,11 +1266,17 @@ export default function AdminVehiclesPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = filterOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [filterOpen]);
+
   function resetFilters() {
     setFilters({
       marque: "",
       model: "",
       fuelType: "",
+      transmission: "",
       Occupants: "",
     });
   }
@@ -1317,6 +1398,7 @@ export default function AdminVehiclesPage() {
 
       const marques = Object.keys(modelsMap);
       const fuelTypes = ["Gasoline", "Diesel", "Electricity", "hybrid"];
+      const transmissionTypes = ["Automatic", "Manual"];
 
       for (let i = 0; i < total; i++) {
         setSeedProgress({ done: i, total });
@@ -1348,6 +1430,7 @@ export default function AdminVehiclesPage() {
           km,
           pricePerDay,
           fuelType: fuel,
+          transmission: transmissionTypes[i % transmissionTypes.length],
           category_id: cat.id,
           Occupants: occupants,
           air_conditioner: Math.random() > 0.3,
@@ -1416,7 +1499,7 @@ export default function AdminVehiclesPage() {
               {/* Catégories */}
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#395886] uppercase tracking-wider">
-                  <span>Catégories</span>
+                  <span>{t("admin.categories")}</span>
                   <span className="h-5 px-2 bg-[#F0F3FA] text-[#395886] rounded-md text-[10px] font-black flex items-center justify-center">
                     {categories.length}
                   </span>
@@ -1468,7 +1551,7 @@ export default function AdminVehiclesPage() {
               <div className="mt-5 pt-4 border-t border-[#D5DEEF]">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">Marque</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.brand")}</label>
                     <input
                       type="text"
                       className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
@@ -1479,7 +1562,7 @@ export default function AdminVehiclesPage() {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">Modèle</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.model")}</label>
                     <input
                       type="text"
                       className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
@@ -1490,22 +1573,35 @@ export default function AdminVehiclesPage() {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">Carburant</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.fuel")}</label>
                     <select
                       className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#395886]/20 focus:border-[#395886] outline-none transition-colors"
                       value={filters.fuelType}
                       onChange={(e) => setFilters({ ...filters, fuelType: e.target.value })}
                     >
-                      <option value="">Tous</option>
-                      <option value="Electricity">Électrique</option>
-                      <option value="Diesel">Diesel</option>
-                      <option value="Gasoline">Essence</option>
-                      <option value="hybrid">Hybride</option>
+                      <option value="">{t("admin.all")}</option>
+                      <option value="Electricity">{t("admin.fuel_electric")}</option>
+                      <option value="Diesel">{t("admin.fuel_diesel")}</option>
+                      <option value="Gasoline">{t("admin.fuel_gasoline")}</option>
+                      <option value="hybrid">{t("admin.fuel_hybrid")}</option>
                     </select>
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">Sièges</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("transmission")}</label>
+                    <select
+                      className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#395886]/20 focus:border-[#395886] outline-none transition-colors"
+                      value={filters.transmission}
+                      onChange={(e) => setFilters({ ...filters, transmission: e.target.value })}
+                    >
+                      <option value="">{t("admin.all")}</option>
+                      <option value="Automatic">Automatic</option>
+                      <option value="Manual">Manual</option>
+                    </select>
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.seats")}</label>
                     <input
                       type="text"
                       className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#638ECB] outline-none"
@@ -1561,6 +1657,8 @@ export default function AdminVehiclesPage() {
               categoryName={categoryById.get(v.category_id)}
               countryName={v.country_id ? countryById.get(v.country_id) : undefined}
               cityName={v.city_id ? cityNameById.get(v.city_id) : undefined}
+              currentCountryName={v.current_country_id ? countryById.get(v.current_country_id) : undefined}
+              currentCityName={v.current_city_id ? cityNameById.get(v.current_city_id) : undefined}
               onView={onOpenView}
               onEdit={onOpenEdit}
               onDelete={onDelete}
@@ -1616,6 +1714,8 @@ export default function AdminVehiclesPage() {
         categoryName={viewVehicle ? categoryById.get(viewVehicle.category_id) : undefined}
         countryName={viewVehicle?.country_id ? countryById.get(viewVehicle.country_id) : undefined}
         cityName={viewVehicle?.city_id ? cityNameById.get(viewVehicle.city_id) : undefined}
+        currentCountryName={viewVehicle?.current_country_id ? countryById.get(viewVehicle.current_country_id) : undefined}
+        currentCityName={viewVehicle?.current_city_id ? cityNameById.get(viewVehicle.current_city_id) : undefined}
         onClose={() => setViewOpen(false)}
         onRemove={onRemoveFromView}
         removing={viewRemoving}

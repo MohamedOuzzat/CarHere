@@ -56,10 +56,19 @@ export type Country = {
   cities?: City[];
 };
 
+export type CityLocation = {
+  id: number;
+  city_id: number;
+  name: string;
+  type: "airport" | "citycenter";
+  price?: number | null;
+};
+
 export type City = {
   id: number;
   country_id: number;
   name: string;
+  locations?: CityLocation[];
 };
 
 export type Vehicle = {
@@ -71,6 +80,9 @@ export type Vehicle = {
   km: number;
   pricePerDay: number;
   fuelType: string;
+  transmission?: string | null;
+  protection_percentage?: number;
+  protection_price_percentage?: number;
   category_id: number;
   type_vehicule_id?: number | null;
   Occupants: string;
@@ -80,11 +92,20 @@ export type Vehicle = {
   order?: number | null;
   country_id?: number | null;
   city_id?: number | null;
+  pickup_country_id?: number | null;
+  pickup_city_id?: number | null;
+  current_country_id?: number | null;
+  current_city_id?: number | null;
+  location_type?: string | null;
   pictures?: Picture[];
   category?: Category;
   typeVehicule?: TypeVehicule;
   country?: Country;
-  city?: City;
+  city?: Country;
+  pickupCountry?: Country;
+  pickupCity?: City;
+  currentCountry?: Country;
+  currentCity?: City;
   created_at?: string;
 };
 
@@ -144,8 +165,10 @@ export type Reservation = {
   return_city_id?: number | null;
   date_heure_depart?: string | null;
   date_heure_retour?: string | null;
-  caution_montant?: number | null;
-  caution_mode?: string | null;
+  depart_location_type?: string | null;
+  return_location_type?: string | null;
+  return_location_name?: string | null;
+  return_location_supplement?: number | null;
   observations?: string | null;
 
   // Second conductor
@@ -164,6 +187,10 @@ export type Reservation = {
   // Backend /with('user','vehicle') may also return nested objects
   vehicle?: Vehicle;
   user?: User;
+  depart_country?: Country;
+  depart_city?: City;
+  return_country?: Country;
+  return_city?: City;
   extras?: Extra[];
   client?: ClientInfo;
   departure_conditions?: DepartureCondition[];

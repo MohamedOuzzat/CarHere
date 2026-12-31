@@ -7,11 +7,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import { listVehicles, fetchCategories, filterVehicles } from "@/lib/vehiclesApi";
 import type { Vehicle, Category, Marque, Country, City } from "@/lib/types";
 import { vehicleImageUrl, getApiOrigin } from "@/lib/media";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X, CalendarDays } from "lucide-react";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 import { getBrandLogo } from "@/lib/brandLogos";
 import { getPublicMarques } from "@/lib/marquesApi";
 import { fetchCountries, fetchCitiesByCountry } from "@/lib/locationApi";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { toLocalDateString } from "@/lib/dateUtils";
 import Image from "next/image";
 import { useClientMetadata } from "@/hooks/useClientMetadata";
 import { JsonLd } from "@/components/JsonLd";
@@ -102,19 +105,36 @@ export default function VehiculesPage() {
   const [searchText, setSearchText] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
+  const [selectedModel, setSelectedModel] = useState<string>("");
   const [selectedFuelTypes, setSelectedFuelTypes] = useState<string[]>([]);
   const [minPrice, setMinPrice] = useState<number | undefined>();
   const [maxPrice, setMaxPrice] = useState<number | undefined>();
   const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
   const [pickupDate, setPickupDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
+  const [openDatePopover, setOpenDatePopover] = useState<string | null>(null);
+  const [pendingCategoryId, setPendingCategoryId] = useState<number | null>(null);
 
   const [countries, setCountries] = useState<Country[]>([]);
-  const [filterCountryId, setFilterCountryId] = useState<number | null>(null);
-  const [filterCities, setFilterCities] = useState<City[]>([]);
-  const [filterCityId, setFilterCityId] = useState<number | null>(null);
-
+  const [pickupCountryId, setPickupCountryId] = useState<number | null>(null);
+  const [pickupCities, setPickupCities] = useState<City[]>([]);
+  const [pickupCityId, setPickupCityId] = useState<number | null>(null);
+  const [locationType, setLocationType] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (sidebarOpen) {
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+    };
+  }, [sidebarOpen]);
   const [currentBgIndex, setCurrentBgIndex] = useState(0);
   const [nextBgIndex, setNextBgIndex] = useState<number | null>(null);
   const [bgFading, setBgFading] = useState(false);
@@ -145,35 +165,49 @@ export default function VehiculesPage() {
       const params: Record<string, any> = {};
       if (pickup) params.pickup_date = pickup;
       if (ret) params.return_date = ret;
-      if (filterCountryId) params.country_id = filterCountryId;
-      if (filterCityId) params.city_id = filterCityId;
-      const hasFilters = pickup || ret || filterCountryId || filterCityId;
+      if (pickupCountryId) params.current_country_id = pickupCountryId;
+      if (pickupCityId) params.current_city_id = pickupCityId;
+      if (locationType) params.location_type = locationType;
+      const hasFilters = pickup || ret || pickupCountryId || pickupCityId || locationType;
+
       const data = hasFilters
         ? await filterVehicles(params as any)
         : await listVehicles();
       setVehicles(data);
     } catch (e) {
-      const msg = (e as { message?: string })?.message || t("vehicles.error_load");
-      setError(msg);
+      const err = e as { message?: string; status?: number; url?: string };
+      const details = err.status ? ` (HTTP ${err.status})` : "";
+      const msg = err.message || t("vehicles.error_load");
+      console.error(`[loadVehicles] Failed`, { error: err });
+      setError(`${msg}${details}`);
     } finally {
       setLoading(false);
     }
-  }, [t, filterCountryId, filterCityId]);
+    }, [t, pickupCountryId, pickupCityId, locationType]);
 
   useEffect(() => {
-    fetchCategories().then(setCategories);
-    getPublicMarques().then(setMarques);
-    fetchCountries().then(setCountries).catch(() => {});
+    fetchCategories().then(setCategories).catch((err) => console.warn("[vehicules] fetchCategories failed", err));
+    getPublicMarques().then(setMarques).catch((err) => console.warn("[vehicules] getPublicMarques failed", err));
+    fetchCountries().then(setCountries).catch((err) => console.warn("[vehicules] fetchCountries failed", err));
   }, []);
 
+  // Resolve pending category ID once categories are loaded
   useEffect(() => {
-    if (filterCountryId) {
-      fetchCitiesByCountry(filterCountryId).then(setFilterCities).catch(() => setFilterCities([]));
-    } else {
-      setFilterCities([]);
+    if (pendingCategoryId !== null && categories.length > 0) {
+      const cat = categories.find(c => c.id === pendingCategoryId);
+      if (cat) setSelectedCategories([cat.name]);
+      setPendingCategoryId(null);
     }
-    setFilterCityId(null);
-  }, [filterCountryId]);
+  }, [pendingCategoryId, categories]);
+
+  useEffect(() => {
+    if (pickupCountryId) {
+      fetchCitiesByCountry(pickupCountryId).then(setPickupCities).catch(() => setPickupCities([]));
+    } else {
+      setPickupCities([]);
+    }
+    setPickupCityId(null);
+  }, [pickupCountryId]);
 
   // Read URL search params on mount
   useEffect(() => {
@@ -184,18 +218,20 @@ export default function VehiculesPage() {
     const md = params.get("model");
     const minP = params.get("min_price");
     const maxP = params.get("max_price");
-    const ci = params.get("country_id");
-    const cti = params.get("city_id");
+    const ci = params.get("current_country_id");
+    const cti = params.get("current_city_id");
+    const catId = params.get("category_id");
+    const catName = params.get("category_name");
     if (pu) setPickupDate(pu);
     if (rt) setReturnDate(rt);
-    const searchParts: string[] = [];
-    if (mq) searchParts.push(mq);
-    if (md) searchParts.push(md);
-    if (searchParts.length > 0) setSearchText(searchParts.join(" "));
+    if (mq) setSelectedBrands([mq]);
+    if (md) setSelectedModel(md);
     if (minP) setMinPrice(Number(minP));
     if (maxP) setMaxPrice(Number(maxP));
-    if (ci) setFilterCountryId(Number(ci));
-    if (cti) setFilterCityId(Number(cti));
+    if (ci) setPickupCountryId(Number(ci));
+    if (cti) setPickupCityId(Number(cti));
+    if (catId) setPendingCategoryId(Number(catId));
+    if (catName) setSelectedCategories([catName]);
 
     const id = setTimeout(() => { void loadVehicles(pu ?? undefined, rt ?? undefined); }, 0);
     return () => clearTimeout(id);
@@ -213,6 +249,16 @@ export default function VehiculesPage() {
     vehicles.forEach((v) => { if (v.marque) set.add(v.marque); });
     return Array.from(set).sort();
   }, [vehicles]);
+
+  const models = useMemo(() => {
+    const set = new Set<string>();
+    vehicles.forEach((v) => {
+      if (v.model && (selectedBrands.length === 0 || selectedBrands.includes(v.marque))) {
+        set.add(v.model);
+      }
+    });
+    return Array.from(set).sort();
+  }, [vehicles, selectedBrands]);
 
   const fuelTypes = useMemo(() => {
     const set = new Set<string>();
@@ -251,6 +297,7 @@ export default function VehiculesPage() {
   const clearFilters = () => {
     setSelectedCategories([]);
     setSelectedBrands([]);
+    setSelectedModel("");
     setSelectedFuelTypes([]);
     setMinPrice(undefined);
     setMaxPrice(undefined);
@@ -258,14 +305,15 @@ export default function VehiculesPage() {
     setPickupDate("");
     setReturnDate("");
     setSearchText("");
-    setFilterCountryId(null);
-    setFilterCityId(null);
+    setPickupCountryId(null);
+    setPickupCityId(null);
+    setLocationType("");
   };
 
-  const hasActiveFilters = selectedCategories.length > 0 || selectedBrands.length > 0 ||
+  const hasActiveFilters = selectedCategories.length > 0 || selectedBrands.length > 0 || selectedModel ||
     selectedFuelTypes.length > 0 || minPrice !== undefined || maxPrice !== undefined ||
     selectedSeats.length > 0 || pickupDate || returnDate || searchText ||
-    filterCountryId !== null || filterCityId !== null;
+    pickupCountryId !== null || pickupCityId !== null || locationType !== "";
 
   // Client-side filtering
   const filteredVehicles = useMemo(() => {
@@ -285,6 +333,8 @@ export default function VehiculesPage() {
 
       if (selectedBrands.length > 0 && !selectedBrands.includes(v.marque)) return false;
 
+      if (selectedModel && v.model.toLowerCase() !== selectedModel.toLowerCase()) return false;
+
       if (selectedFuelTypes.length > 0 && !selectedFuelTypes.includes(v.fuelType)) return false;
 
       if (selectedSeats.length > 0 && !selectedSeats.includes(v.Occupants)) return false;
@@ -292,12 +342,14 @@ export default function VehiculesPage() {
       if (minPrice !== undefined && v.pricePerDay < minPrice) return false;
       if (maxPrice !== undefined && v.pricePerDay > maxPrice) return false;
 
-      if (filterCountryId !== null && v.country_id !== filterCountryId) return false;
-      if (filterCityId !== null && v.city_id !== filterCityId) return false;
+      if (pickupCountryId !== null && v.current_country_id !== pickupCountryId) return false;
+      if (pickupCityId !== null && v.current_city_id !== pickupCityId) return false;
+
+      if (locationType !== "" && v.location_type !== locationType) return false;
 
       return true;
-    }).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-  }, [vehicles, searchText, selectedCategories, selectedBrands, selectedFuelTypes, selectedSeats, minPrice, maxPrice, filterCountryId, filterCityId]);
+    }).sort((a, b) => new Date(b.created_at ?? 0).getTime() - new Date(a.created_at ?? 0).getTime());
+  }, [vehicles, searchText, selectedCategories, selectedBrands, selectedModel, selectedFuelTypes, selectedSeats, minPrice, maxPrice, pickupCountryId, pickupCityId, locationType]);
 
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const cardsContainerRef = useRef<HTMLDivElement | null>(null);
@@ -358,40 +410,31 @@ export default function VehiculesPage() {
         </div>
       </div>
 
-      {/* Dates */}
+      {/* Category */}
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
-          {t("vehicles.dates")}
-        </h4>
-        <div className="space-y-2">
-          <input
-            type="date"
-            value={pickupDate}
-            onChange={(e) => {
-              const val = e.target.value;
-              setPickupDate(val);
-              if (returnDate && val && returnDate < val) setReturnDate("");
-            }}
-            className="w-full h-[44px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] [color-scheme:light] dark:[color-scheme:dark]"
-          />
-          <input
-            type="date"
-            value={returnDate}
-            onChange={(e) => setReturnDate(e.target.value)}
-            min={pickupDate || undefined}
-            className="w-full h-[44px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] [color-scheme:light] dark:[color-scheme:dark]"
-          />
-        </div>
-      </div>
-
-      {/* Country / City */}
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
-          {t("vehicles.country")}
+          {t("vehicles.category")}
         </h4>
         <select
-          value={filterCountryId ?? ""}
-          onChange={(e) => setFilterCountryId(e.target.value ? Number(e.target.value) : null)}
+          value={selectedCategories[0] || ""}
+          onChange={(e) => setSelectedCategories(e.target.value ? [e.target.value] : [])}
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+        >
+          <option value="">All categories</option>
+          {categories.map((cat) => (
+            <option key={cat.id} value={cat.name}>{cat.name}</option>
+          ))}
+        </select>
+      </div>
+
+      {/* Pickup Country */}
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
+          {t("vehicles.pickup_country")}
+        </h4>
+        <select
+          value={pickupCountryId ?? ""}
+          onChange={(e) => setPickupCountryId(e.target.value ? Number(e.target.value) : null)}
           className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
         >
           <option value="">{t("vehicles.all_types")}</option>
@@ -400,21 +443,104 @@ export default function VehiculesPage() {
           ))}
         </select>
       </div>
+
+      {/* Pickup City */}
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
-          {t("vehicles.city")}
+          {t("vehicles.pickup_city")}
         </h4>
         <select
-          value={filterCityId ?? ""}
-          onChange={(e) => setFilterCityId(e.target.value ? Number(e.target.value) : null)}
-          disabled={!filterCountryId}
+          value={pickupCityId ?? ""}
+          onChange={(e) => setPickupCityId(e.target.value ? Number(e.target.value) : null)}
+          disabled={!pickupCountryId}
           className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] disabled:opacity-50"
         >
           <option value="">{t("vehicles.all_types")}</option>
-          {filterCities.map((c) => (
+          {pickupCities.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
           ))}
         </select>
+      </div>
+
+      {/* Location Type */}
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
+          {t("vehicles.pickup_location")}
+        </h4>
+        <select
+          value={locationType}
+          onChange={(e) => setLocationType(e.target.value)}
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+        >
+          <option value="">{t("vehicles.all_types")}</option>
+          <option value="airport">{t("vehicles.location_airport")}</option>
+          <option value="citycenter">{t("vehicles.location_citycenter")}</option>
+        </select>
+      </div>
+
+      {/* Dates */}
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
+          {t("vehicles.dates")}
+        </h4>
+        <div className="space-y-2">
+          <Popover open={openDatePopover === "pickup"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "pickup" : null)}>
+            <PopoverTrigger className="w-full">
+              <div className="w-full h-[44px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] flex items-center gap-2 cursor-pointer transition-all hover:bg-gray-100 dark:hover:bg-[#1e293b]/80 hover:border-gray-300 dark:hover:border-[#1e293b]">
+                <CalendarDays className="w-4 h-4 shrink-0 text-gray-400 dark:text-[#94A3B8]" />
+                {pickupDate ? (
+                  <span className="font-medium">{new Date(pickupDate + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}</span>
+                ) : (
+                  <span className="text-gray-400 dark:text-[#94A3B8]">{t("vehicles.pickup_date")}</span>
+                )}
+              </div>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-auto p-0 bg-white dark:bg-[#1a1f2e] border border-gray-200 dark:border-gray-700 shadow-2xl">
+              <Calendar
+                size="lg"
+                mode="single"
+                className="pickup-calendar"
+                selected={pickupDate ? new Date(pickupDate + "T00:00:00") : undefined}
+                onSelect={(d: Date | undefined) => {
+                  if (d) {
+                    const val = toLocalDateString(d);
+                    setPickupDate(val);
+                    if (returnDate && returnDate < val) setReturnDate("");
+                    setOpenDatePopover(null);
+                  }
+                }}
+                disabled={{ before: new Date() }}
+              />
+            </PopoverContent>
+          </Popover>
+          <Popover open={openDatePopover === "return"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "return" : null)}>
+            <PopoverTrigger disabled={!pickupDate} className="w-full">
+              <div className={`w-full h-[44px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] flex items-center gap-2 transition-all ${!pickupDate ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:bg-gray-100 dark:hover:bg-[#1e293b]/80 hover:border-gray-300 dark:hover:border-[#1e293b]"}`}>
+                <CalendarDays className="w-4 h-4 shrink-0 text-gray-400 dark:text-[#94A3B8]" />
+                {returnDate ? (
+                  <span className="font-medium">{new Date(returnDate + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}</span>
+                ) : (
+                  <span className="text-gray-400 dark:text-[#94A3B8]">{!pickupDate ? t("vehicles.select_pickup_first") : t("vehicles.return_date")}</span>
+                )}
+              </div>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-auto p-0 bg-white dark:bg-[#1a1f2e] border border-gray-200 dark:border-gray-700 shadow-2xl">
+              <Calendar
+                size="lg"
+                mode="single"
+                defaultMonth={pickupDate ? new Date(pickupDate + "T00:00:00") : undefined}
+                selected={returnDate ? new Date(returnDate + "T00:00:00") : undefined}
+                onSelect={(d: Date | undefined) => {
+                  if (d) {
+                    setReturnDate(toLocalDateString(d));
+                    setOpenDatePopover(null);
+                  }
+                }}
+                disabled={pickupDate ? (() => { const d = new Date(pickupDate + "T00:00:00"); d.setDate(d.getDate() + 1); return { before: d }; })() : undefined}
+              />
+            </PopoverContent>
+          </Popover>
+        </div>
       </div>
 
       {/* Price range */}
@@ -499,23 +625,6 @@ export default function VehiculesPage() {
         );
       })()}
 
-      {/* Category */}
-      <div>
-        <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
-          {t("vehicles.category")}
-        </h4>
-        <select
-          value={selectedCategories[0] || ""}
-          onChange={(e) => setSelectedCategories(e.target.value ? [e.target.value] : [])}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
-        >
-          <option value="">All categories</option>
-          {categories.map((cat) => (
-            <option key={cat.id} value={cat.name}>{cat.name}</option>
-          ))}
-        </select>
-      </div>
-
       {/* Brand */}
       <div>
         <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
@@ -529,6 +638,23 @@ export default function VehiculesPage() {
           <option value="">All brands</option>
           {brands.map((brand) => (
             <option key={brand} value={brand}>{brand}</option>
+          ))}
+        </select>
+      </div>
+
+      {/* Model */}
+      <div>
+        <h4 className="text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
+          {t("vehicles.model")}
+        </h4>
+        <select
+          value={selectedModel}
+          onChange={(e) => setSelectedModel(e.target.value)}
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+        >
+          <option value="">All models</option>
+          {models.map((model) => (
+            <option key={model} value={model}>{model}</option>
           ))}
         </select>
       </div>
@@ -659,7 +785,7 @@ export default function VehiculesPage() {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/80 text-[11px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full border border-white/15 mb-5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#f39c12] animate-[glow-pulse_2s_ease-in-out_infinite]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F39C12] animate-[glow-pulse_2s_ease-in-out_infinite]" />
                   {t("vehicles.featured_subtitle")}
                 </span>
               </motion.div>
@@ -689,7 +815,7 @@ export default function VehiculesPage() {
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scaleX: 0 }}
                 animate={{ opacity: 1, scaleX: 1 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="origin-left mt-6 h-1 w-20 bg-gradient-to-r from-[#f39c12] to-transparent rounded-full"
+                className="origin-left mt-6 h-1 w-20 bg-gradient-to-r from-[#F39C12] to-transparent rounded-full"
               />
             </div>
           </div>
@@ -824,7 +950,7 @@ export default function VehiculesPage() {
                       >
                         {/* Shimmer border overlay on hover */}
                         <div className="absolute inset-0 rounded-[18px] p-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-20" style={{
-                          background: 'linear-gradient(135deg, transparent, #f39c12, #1f4276, transparent)',
+                          background: 'linear-gradient(135deg, transparent, #F39C12, #1f4276, transparent)',
                           backgroundSize: '300% 300%',
                           animation: 'border-shimmer 3s ease infinite',
                           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
@@ -865,7 +991,11 @@ export default function VehiculesPage() {
                               transition={{ delay: idx * 0.06 + 0.3, type: "spring", stiffness: 300 }}
                               className="px-3 py-1 rounded-full bg-white/95 dark:bg-[#1e293b]/90 backdrop-blur-sm text-gray-500 dark:text-[#94A3B8] text-[10px] font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] border border-gray-100/60 dark:border-transparent"
                             >
-                              {t("vehicles.available_badge")}
+                              {v.currentCountry?.name && v.currentCity?.name
+                                ? `${t("vehicles.available_badge")} ${v.currentCity.name}, ${v.currentCountry.name}`
+                                : v.currentCountry?.name
+                                  ? `${t("vehicles.available_badge")} ${v.currentCountry.name}`
+                                  : t("vehicles.available_badge")}
                             </motion.span>
                           </div>
 
@@ -876,7 +1006,7 @@ export default function VehiculesPage() {
                               transition={{ delay: idx * 0.06 + 0.3 }}
                               className="bg-white/95 dark:bg-[#1e293b]/90 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3)] border border-white/60 dark:border-transparent"
                             >
-                              <span className="text-[18px] font-extrabold text-[#1f4276] dark:text-[#f39c12]">{v.pricePerDay.toLocaleString()} DH</span>
+                              <span className="text-[18px] font-extrabold text-[#1f4276] dark:text-[#F39C12]">{v.pricePerDay.toLocaleString()} DH</span>
                             </motion.div>
                           </div>
 
@@ -931,7 +1061,7 @@ export default function VehiculesPage() {
                             ) : (
                               <span className="text-[18px] font-bold text-[#1f4276] dark:text-[#D5DEEF] shrink-0">{v.marque}</span>
                             )}
-                            <h3 className="text-[22px] font-extrabold text-[#1f4276] dark:text-[#D5DEEF] leading-tight transition-colors duration-300 group-hover:text-[#f39c12]">
+                            <h3 className="text-[22px] font-extrabold text-[#1f4276] dark:text-[#D5DEEF] leading-tight transition-colors duration-300 group-hover:text-[#F39C12]">
                               {v.model}
                             </h3>
                           </div>
@@ -943,7 +1073,7 @@ export default function VehiculesPage() {
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-blue-500 dark:text-[#94A3B8]">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
                               </svg>
-                              {v.Occupants} {t("vehicles.seats")}
+                              {v.Occupants && Number(v.Occupants) > 0 ? <>{v.Occupants} {t("vehicles.seats")}</> : null}
                             </span>
                             <span className="flex items-center gap-1.5 bg-amber-50/60 dark:bg-[#1e293b]/80 text-amber-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-amber-100/60 dark:border-transparent">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-amber-500 dark:text-[#94A3B8]">
@@ -973,7 +1103,7 @@ export default function VehiculesPage() {
                             className="mt-4 border-t border-gray-100/80 dark:border-[#1e293b]/80 pt-4 flex items-center justify-between relative overflow-hidden"
                           >
                             <motion.div
-                              className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#f39c12] to-[#e67e22]"
+                              className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#F39C12] to-[#e67e22]"
                               initial={prefersReducedMotion ? { width: '100%' } : { width: '0%' }}
                               whileHover={{ width: '100%' }}
                               transition={{ duration: 0.4, ease: "easeOut" }}
@@ -985,7 +1115,7 @@ export default function VehiculesPage() {
                                 e.stopPropagation();
                                 router.push(`/vehicules/${v.id}`);
                               }}
-                              className="relative overflow-hidden h-10 px-6 rounded-xl bg-gradient-to-r from-[#f39c12] to-[#e67e22] text-white dark:text-[#0f1729] text-[13px] font-bold tracking-wide transition-all duration-300 shadow-[0_4px_12px_rgba(243,156,18,0.2)] dark:shadow-[0_4px_12px_rgba(243,156,18,0.3)] hover:shadow-[0_8px_25px_rgba(243,156,18,0.35)] shimmer-btn"
+                              className="relative overflow-hidden h-10 px-6 rounded-xl bg-gradient-to-r from-[#F39C12] to-[#e67e22] text-white dark:text-[#0f1729] text-[13px] font-bold tracking-wide transition-all duration-300 shadow-[0_4px_12px_rgba(243,156,18,0.2)] dark:shadow-[0_4px_12px_rgba(243,156,18,0.3)] hover:shadow-[0_8px_25px_rgba(243,156,18,0.35)] shimmer-btn"
                             >
                               <span className="relative z-10">{t("vehicles.book_button")}</span>
                             </motion.button>
@@ -999,6 +1129,14 @@ export default function VehiculesPage() {
             </div>
           </div>
         </div>
+
+        {/* Floating mobile filter FAB */}
+        <button
+          onClick={() => setSidebarOpen(true)}
+          className="fixed bottom-6 right-6 z-40 lg:hidden h-14 w-14 rounded-full bg-gradient-to-r from-[#F39C12] to-[#e67e22] text-white shadow-[0_6px_20px_rgba(243,156,18,0.35)] flex items-center justify-center active:scale-95 transition-transform"
+        >
+          <SlidersHorizontal className="w-5 h-5" />
+        </button>
       </div>
   );
 }

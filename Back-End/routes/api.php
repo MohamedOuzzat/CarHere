@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\Admin\DashboardController;
 use App\Http\Controllers\Api\Admin\ExtraController;
 use App\Http\Controllers\Api\Admin\CountryController as AdminCountryController;
 use App\Http\Controllers\Api\Admin\CityController as AdminCityController;
+use App\Http\Controllers\Api\Admin\CityLocationController as AdminCityLocationController;
 use App\Http\Controllers\Api\Admin\PermissionController;
 use App\Http\Controllers\Api\Admin\SettingsController;
 use App\Http\Controllers\Api\Admin\UserController;
@@ -44,9 +45,20 @@ Route::get('settings', [SettingsController::class, 'index']);
 // Contact form
 Route::post('contact', [\App\Http\Controllers\Api\ContactController::class, 'send']);
 
+// Public VAPID key for push notifications
+Route::get('push/vapid-key', [\App\Http\Controllers\Api\PushController::class, 'vapidKey']);
+
 // Public blog
 Route::get('blogs', [\App\Http\Controllers\Api\BlogController::class, 'index']);
 Route::get('blogs/{slug}', [\App\Http\Controllers\Api\BlogController::class, 'show']);
+
+// Public press
+Route::get('press', [\App\Http\Controllers\Api\PressController::class, 'index']);
+Route::get('press/{slug}', [\App\Http\Controllers\Api\PressController::class, 'show']);
+
+// Public careers
+Route::get('careers', [\App\Http\Controllers\Api\CareerController::class, 'index']);
+Route::get('careers/{slug}', [\App\Http\Controllers\Api\CareerController::class, 'show']);
 
 // Public vehicle routes (no auth required)
 Route::get('Vehicles' , [VehicleController::class, 'index']);
@@ -56,9 +68,10 @@ Route::get('Categories/public', [CategoryController::class , 'index']);
 Route::get('Marques/public', [MarqueController::class, 'index']);
 Route::get('type-vehicules/public', [TypeVehiculeController::class, 'index']);
 
-// Public country/city routes
+// Public country/city/location routes
 Route::get('countries', [\App\Http\Controllers\Api\CountryController::class, 'index']);
 Route::get('countries/{id}/cities', [\App\Http\Controllers\Api\CityController::class, 'byCountry']);
+Route::get('cities/{id}/locations', [\App\Http\Controllers\Api\CityLocationController::class, 'byCity']);
 
 // Route::middleware('auth:sanctum')->group(function () {
 //     Route::post('/vehicle' , [VehicleController::class , 'store']);
@@ -85,6 +98,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/Vehicles/{id}/reserved-dates', [ReservationController::class, 'getReservedDates']);
     Route::get('extras', [ExtraController::class, 'index']);
 
+    // Client push notifications
+    Route::post('push/subscribe', [\App\Http\Controllers\Api\PushController::class, 'subscribe']);
+    Route::post('push/unsubscribe', [\App\Http\Controllers\Api\PushController::class, 'unsubscribe']);
+
     // Client info
     Route::get('/client', [\App\Http\Controllers\Api\ClientController::class, 'show']);
     Route::post('/client', [\App\Http\Controllers\Api\ClientController::class, 'store']);
@@ -103,6 +120,11 @@ Route::middleware(['auth:sanctum','admin_or_permission'])->group(function () {
         Route::post('admin/messages/{message}/reply', [\App\Http\Controllers\Api\Admin\MessageController::class, 'reply']);
         Route::delete('admin/messages/{message}', [\App\Http\Controllers\Api\Admin\MessageController::class, 'destroy']);
     });
+
+    // ── Push Notifications ──
+    Route::post('admin/push/subscribe', [\App\Http\Controllers\Api\Admin\PushController::class, 'subscribe']);
+    Route::post('admin/push/unsubscribe', [\App\Http\Controllers\Api\Admin\PushController::class, 'unsubscribe']);
+    Route::get('admin/push/vapid-key', [\App\Http\Controllers\Api\Admin\PushController::class, 'vapidKey']);
 
     // ── Reservations (manage_reservations) ──
     Route::middleware('permission:manage_reservations')->group(function () {
@@ -175,6 +197,11 @@ Route::middleware(['auth:sanctum','admin_or_permission'])->group(function () {
     Route::get('admin/cities/{city}', [AdminCityController::class, 'show']);
     Route::put('admin/cities/{city}', [AdminCityController::class, 'update']);
     Route::delete('admin/cities/{city}', [AdminCityController::class, 'destroy']);
+    Route::get('admin/city-locations', [AdminCityLocationController::class, 'index']);
+    Route::post('admin/city-locations', [AdminCityLocationController::class, 'store']);
+    Route::get('admin/city-locations/{cityLocation}', [AdminCityLocationController::class, 'show']);
+    Route::put('admin/city-locations/{cityLocation}', [AdminCityLocationController::class, 'update']);
+    Route::delete('admin/city-locations/{cityLocation}', [AdminCityLocationController::class, 'destroy']);
 
     // ── Blog / Press / Careers (manage_blogs) ──
     Route::middleware('permission:manage_blogs')->group(function () {

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
-import { Sun, Moon, Menu, X, ChevronDown } from "lucide-react";
+import React, { useMemo, useState, useEffect, useCallback, useRef } from "react";
+import { Sun, Moon, Menu, X, ChevronDown, Building2 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/authContext";
 
@@ -9,6 +9,38 @@ import { profileImageUrl } from "@/lib/media";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { motion, AnimatePresence } from "framer-motion";
+import { fetchUnreadCount } from "@/lib/adminMessagesApi";
+import { subscribeToPush } from "@/lib/pushNotifications";
+import { API_BASE_URL } from "@/lib/config";
+import { getAuthToken } from "@/lib/tokenStorage";
+
+type NewMessageBanner = {
+  id: number;
+  name: string;
+  subject: string;
+};
+
+function playNotificationSound() {
+  try {
+    const ctx = new AudioContext();
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc1.type = "sine";
+    osc1.frequency.value = 880;
+    osc2.type = "sine";
+    osc2.frequency.value = 1320;
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+    osc1.connect(gain);
+    osc2.connect(gain);
+    gain.connect(ctx.destination);
+    osc1.start(ctx.currentTime);
+    osc2.start(ctx.currentTime);
+    osc1.stop(ctx.currentTime + 0.4);
+    osc2.stop(ctx.currentTime + 0.4);
+  } catch { /* ignore */ }
+}
 
 
 type NavItem = {
@@ -186,12 +218,14 @@ function SidebarLink({
   icon,
   onClick,
   small,
+  badge,
 }: {
   label: string;
   active: boolean;
   icon: React.ReactNode;
   onClick: () => void;
   small?: boolean;
+  badge?: number;
 }) {
   return (
     <button
@@ -205,8 +239,13 @@ function SidebarLink({
           : "text-[#638ECB] dark:text-[#94A3B8] hover:text-[#395886] dark:hover:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]"
       }`}
     >
-      <span className={active ? "text-white" : "text-[#638ECB] dark:text-[#94A3B8]"}>
+      <span className={`relative ${active ? "text-white" : "text-[#638ECB] dark:text-[#94A3B8]"}`}>
         {icon}
+        {badge != null && badge > 0 && (
+          <span className="absolute -top-2 left-1/2 -translate-x-1/2 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-extrabold leading-none shadow-md">
+            {badge > 99 ? "99+" : badge}
+          </span>
+        )}
       </span>
       <span>{label}</span>
     </button>
@@ -222,6 +261,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   const [dark, setDark] = useState(false);
   const [companyOpen, setCompanyOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const prevCountRef = useRef(0);
+  const [banner, setBanner] = useState<NewMessageBanner | null>(null);
+  const bannerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("theme");
@@ -230,6 +273,53 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
   }, []);
+
+  const pollUnread = useCallback(async () => {
+    try {
+      const count = await fetchUnreadCount();
+      const prevCount = prevCountRef.current;
+      setUnreadCount(count);
+      if (prevCount > 0 && count > prevCount) {
+        playNotificationSound();
+        try {
+          const res = await fetch(`${API_BASE_URL}/admin/messages?status=unread&per_page=1`, {
+            headers: {
+              Accept: "application/json",
+              Authorization: `Bearer ${getAuthToken()}`,
+            },
+          });
+          const json = await res.json();
+          const latest = json?.data?.data?.[0];
+          if (latest) {
+            if (bannerTimerRef.current) clearTimeout(bannerTimerRef.current);
+            setBanner({ id: latest.id, name: latest.name, subject: latest.subject });
+            bannerTimerRef.current = setTimeout(() => setBanner(null), 6000);
+          }
+        } catch { /* ignore */ }
+      }
+      prevCountRef.current = count;
+    } catch { /* ignore */ }
+  }, []);
+
+  useEffect(() => {
+    pollUnread();
+    const interval = setInterval(pollUnread, 30000);
+    return () => clearInterval(interval);
+  }, [pollUnread]);
+
+  useEffect(() => {
+    function handleNewMessage() {
+      pollUnread();
+    }
+    window.addEventListener("admin:new-message", handleNewMessage);
+    return () => window.removeEventListener("admin:new-message", handleNewMessage);
+  }, [pollUnread]);
+
+  useEffect(() => {
+    if (user) {
+      subscribeToPush().catch(() => {});
+    }
+  }, [user]);
 
   const toggleDark = () => {
     const next = !dark;
@@ -245,7 +335,6 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       { label: t("admin.permissions"), href: "/admin/permissions", icon: <PermissionsIcon /> },
       { label: t("admin.vehicles"), href: "/admin/vehicles", icon: <FleetIcon /> },
       { label: t("admin.marques"), href: "/admin/marques", icon: <MarqueIcon /> },
-      { label: t("admin.type_vehicules"), href: "/admin/type-vehicules", icon: <TypeVehiculeIcon /> },
       { label: t("admin.reservations"), href: "/admin/reservations", icon: <CalendarIcon /> },
       { label: t("admin.extras"), href: "/admin/extras", icon: <ExtrasIcon /> },
       { label: t("admin.departure_conditions"), href: "/admin/departure-conditions", icon: <ConditionsIcon /> },
@@ -276,7 +365,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   }), []);
 
   const navItems = useMemo(() => {
-    if (user?.role_id === 1) return allNavItems;
+    if (user?.role_id === 1 || user?.role_id === 3) return allNavItems;
     const allowed = new Set<string>();
     allowed.add("/admin");
     allowed.add("/admin/profile");
@@ -288,7 +377,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   }, [allNavItems, user?.role_id, userPermissions, permissionNavMap]);
 
   const showCompany = useMemo(() =>
-    user?.role_id === 1 || userPermissions.has("manage_blogs"),
+    user?.role_id === 1 || user?.role_id === 3 || userPermissions.has("manage_blogs"),
   [user?.role_id, userPermissions]);
 
   const activeHref = useMemo(() => {
@@ -317,6 +406,16 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         {/* Header */}
         <div className="flex flex-col items-center pt-4 pb-2 px-5">
           <div className="text-base font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("admin.administration")}</div>
+          {user?.role_id === 3 && (
+            <button
+              type="button"
+              onClick={() => router.push("/")}
+              className="mt-2 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-[#FF7B00] to-[#e66f00] text-[#1f2124] shadow-md hover:shadow-lg cursor-pointer"
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              {t("nav.admin_office")}
+            </button>
+          )}
         </div>
 
         {/* Nav */}
@@ -330,6 +429,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 icon={item.icon}
                 onClick={() => router.push(item.href)}
                 small={item.label === t("admin.departure_conditions")}
+                badge={item.href === "/admin/messages" ? unreadCount : undefined}
               />
             ))}
 
@@ -465,7 +565,18 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <Menu className="w-5 h-5 text-[#395886] dark:text-[#D5DEEF]" />
         </button>
         <span className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("admin.administration")}</span>
-        <div className="w-9" />
+        {user?.role_id === 3 ? (
+          <button
+            type="button"
+            onClick={() => router.push("/")}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all bg-gradient-to-r from-[#FF7B00] to-[#e66f00] text-[#1f2124] shadow-md cursor-pointer"
+          >
+            <Building2 className="w-3 h-3" />
+            {t("nav.admin_office")}
+          </button>
+        ) : (
+          <div className="w-9" />
+        )}
       </div>
 
       {/* Mobile drawer */}
@@ -488,9 +599,21 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             >
               <div className="flex items-center justify-between px-5 h-14 border-b border-[#D5DEEF] dark:border-[#1e293b]">
                 <span className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("admin.administration")}</span>
-                <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b] transition-colors">
-                  <X className="w-5 h-5 text-[#395886] dark:text-[#D5DEEF]" />
-                </button>
+                <div className="flex items-center gap-2">
+                  {user?.role_id === 3 && (
+                    <button
+                      type="button"
+                      onClick={() => { router.push("/"); setMobileMenuOpen(false); }}
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all bg-gradient-to-r from-[#FF7B00] to-[#e66f00] text-[#1f2124] shadow-md cursor-pointer"
+                    >
+                      <Building2 className="w-3 h-3" />
+                      {t("nav.admin_office")}
+                    </button>
+                  )}
+                  <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b] transition-colors">
+                    <X className="w-5 h-5 text-[#395886] dark:text-[#D5DEEF]" />
+                  </button>
+                </div>
               </div>
               <div className="flex-1 overflow-y-auto px-5 py-4">
                 <div className="flex flex-col gap-1">
@@ -502,6 +625,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                       icon={item.icon}
                       onClick={() => { router.push(item.href); setMobileMenuOpen(false); }}
                       small={item.label === t("admin.departure_conditions")}
+                      badge={item.href === "/admin/messages" ? unreadCount : undefined}
                     />
                   ))}
                   {showCompany && (
@@ -568,6 +692,49 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main */}
       <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 overflow-y-auto pt-20 md:pt-4">
+        {/* WhatsApp-style new message notification banner */}
+        <AnimatePresence>
+          {banner && (
+            <motion.div
+              initial={{ y: -80, opacity: 0, scale: 0.95 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: -80, opacity: 0, scale: 0.95 }}
+              transition={{ type: "spring", damping: 20, stiffness: 300 }}
+              onClick={() => { setBanner(null); router.push("/admin/messages"); }}
+              className="fixed top-20 md:top-4 left-1/2 -translate-x-1/2 z-[100] w-full max-w-md cursor-pointer"
+            >
+              <div className="bg-white dark:bg-[#1e293b] rounded-2xl shadow-2xl border border-[#D5DEEF]/60 dark:border-[#334155] p-4 flex items-center gap-3 hover:shadow-3xl transition-shadow">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] flex items-center justify-center shrink-0 shadow-md">
+                  <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-0.5">
+                    <span className="text-xs font-extrabold text-[#395886] dark:text-[#D5DEEF]">
+                      {banner.name}
+                    </span>
+                    <span className="text-[10px] font-semibold text-[#638ECB] dark:text-[#94A3B8]">
+                      maintenant
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold text-[#638ECB] dark:text-[#94A3B8] truncate">
+                    {banner.subject}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setBanner(null); }}
+                  className="shrink-0 w-6 h-6 rounded-full hover:bg-[#F0F3FA] dark:hover:bg-[#0f1729] flex items-center justify-center transition-colors"
+                >
+                  <svg className="w-3 h-3 text-[#638ECB] dark:text-[#94A3B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
         {pathname !== "/admin" && (
           <button
             type="button"

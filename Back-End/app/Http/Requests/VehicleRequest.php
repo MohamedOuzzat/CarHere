@@ -38,6 +38,9 @@ class VehicleRequest extends FormRequest
             'km' => 'required|numeric|min:0',
             'pricePerDay' => 'required|numeric|min:0',
             'fuelType' => 'required|string|max:100',
+            'transmission' => 'nullable|string|in:Automatic,Manual',
+            'protection_percentage' => 'nullable|numeric|min:0|max:100',
+            'protection_price_percentage' => 'nullable|numeric|min:0|max:100',
             'category_id' => 'required|exists:categories,id',
             'type_vehicule_id' => 'nullable|exists:type_vehicules,id',
             'air_conditioner' => 'sometimes|boolean',
@@ -50,6 +53,11 @@ class VehicleRequest extends FormRequest
 
             'country_id' => 'nullable|exists:countries,id',
             'city_id' => 'nullable|exists:cities,id',
+            'pickup_country_id' => 'nullable|exists:countries,id',
+            'pickup_city_id' => 'nullable|exists:cities,id',
+            'current_country_id' => 'nullable|exists:countries,id',
+            'current_city_id' => 'nullable|exists:cities,id',
+            'location_type' => 'nullable|string|in:airport,citycenter',
 
             'images' => 'sometimes|array',
             'images.*' => 'sometimes|image|mimes:jpg,jpeg,png,webp|max:5120',

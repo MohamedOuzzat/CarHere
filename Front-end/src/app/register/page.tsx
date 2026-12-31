@@ -104,7 +104,7 @@ function RegisterForm() {
   useEffect(() => {
     if (status === "authenticated") {
       localStorage.removeItem("pendingVehicleRedirect");
-      const isAdminUser = user?.role_id === 1 || (user?.permissions && user.permissions.length > 0);
+      const isAdminUser = user?.role_id === 1 || user?.role_id === 3 || (user?.permissions && user.permissions.length > 0);
       router.replace(redirectTo || (isAdminUser ? "/admin" : "/vehicules"));
     }
   }, [status, router, redirectTo, user]);
@@ -217,7 +217,7 @@ function RegisterForm() {
 
   return (
     <div className="relative min-h-screen w-full text-[#395886] dark:text-[#D5DEEF] overflow-hidden">
-      <Header solid />
+      <Header />
       {/* Light mode background */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat dark:hidden"

@@ -13,12 +13,12 @@ class VehicleService
 {
     public function getAll()
     {
-        return Vehicle::with('pictures', 'category', 'typeVehicule', 'departureConditions', 'country', 'city')->orderBy('pricePerDay', 'asc')->get();
+        return Vehicle::with('pictures', 'category', 'typeVehicule', 'departureConditions', 'country', 'city', 'pickupCountry', 'pickupCity', 'currentCountry', 'currentCity')->orderBy('created_at', 'desc')->get();
     }
 
     public function getById($id)
     {
-        return Vehicle::with('pictures', 'category', 'typeVehicule', 'departureConditions', 'country', 'city')->find($id);
+        return Vehicle::with('pictures', 'category', 'typeVehicule', 'departureConditions', 'country', 'city', 'pickupCountry', 'pickupCity', 'currentCountry', 'currentCity')->find($id);
     }
 
     public function CreateVehicle($request)
@@ -132,6 +132,10 @@ class VehicleService
         $query->when($request->filled('fuelType'), function ($q) use ($request) {
             $q->where('fuelType', $request->fuelType);
         });
+
+        $query->when($request->filled('transmission'), function ($q) use ($request) {
+            $q->where('transmission', $request->transmission);
+        });
   
         $query->when($request->filled('min_price'), function ($q) use ($request) {
             $q->where('pricePerDay', '>=', $request->min_price);
@@ -141,12 +145,16 @@ class VehicleService
             $q->where('pricePerDay', '<=', $request->max_price);
         });
 
-        $query->when($request->filled('country_id'), function ($q) use ($request) {
-            $q->where('country_id', $request->country_id);
+        $query->when($request->filled('current_country_id'), function ($q) use ($request) {
+            $q->where('current_country_id', $request->current_country_id);
         });
 
-        $query->when($request->filled('city_id'), function ($q) use ($request) {
-            $q->where('city_id', $request->city_id);
+        $query->when($request->filled('current_city_id'), function ($q) use ($request) {
+            $q->where('current_city_id', $request->current_city_id);
+        });
+
+        $query->when($request->filled('location_type'), function ($q) use ($request) {
+            $q->where('location_type', $request->location_type);
         });
 
         $query->when($request->filled('pickup_date') && $request->filled('return_date'), function ($q) use ($request) {
@@ -157,7 +165,7 @@ class VehicleService
             });
         });
 
-        $Vehicles = $query->with('pictures', 'category', 'typeVehicule', 'departureConditions', 'country', 'city')->orderBy('order', 'asc')->get();
+        $Vehicles = $query->with('pictures', 'category', 'typeVehicule', 'departureConditions', 'country', 'city', 'pickupCountry', 'pickupCity', 'currentCountry', 'currentCity')->orderBy('created_at', 'desc')->orderBy('order', 'asc')->get();
         
         return $Vehicles;
 

@@ -3,7 +3,7 @@
 import { useState, memo, useEffect } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { AlertTriangle, X, CheckCircle, Loader2, Calendar, MapPin, Fuel, Gauge, Users } from "lucide-react";
+import { AlertTriangle, X, CheckCircle, Loader2, Calendar, MapPin, Fuel, Gauge, Users, Clock } from "lucide-react";
 import { useI18n } from "@/lib/i18n/LanguageProvider";
 import { formatDate } from "@/lib/dateUtils";
 
@@ -93,6 +93,8 @@ interface Reservation {
   total_price: number;
   pickup_date: string;
   dropoff_date: string;
+  date_heure_depart?: string | null;
+  date_heure_retour?: string | null;
   pickup_location?: string;
   dropoff_location?: string;
   vehicle?: {
@@ -218,7 +220,7 @@ export function ConfirmDialog({
             <p className="text-sm text-gray-800 dark:text-[#D5DEEF] font-bold text-center">{modal.message}</p>
             <button
               onClick={onClose}
-              className="w-full bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#f39c12] dark:to-[#d68910] text-white dark:text-[#0f1729] font-extrabold text-sm py-3 rounded-xl shadow-lg shadow-[#395886]/20 dark:shadow-[#f39c12]/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/50 transition-all"
+              className="w-full bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#F39C12] dark:to-[#d68910] text-white dark:text-[#0f1729] font-extrabold text-sm py-3 rounded-xl shadow-lg shadow-[#395886]/20 dark:shadow-[#F39C12]/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/50 transition-all"
             >
               OK
             </button>
@@ -233,7 +235,7 @@ export function ConfirmDialog({
             <p className="text-sm text-gray-800 dark:text-[#D5DEEF] font-bold text-center">{modal.message}</p>
             <button
               onClick={onClose}
-              className="w-full bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#f39c12] dark:to-[#d68910] text-white dark:text-[#0f1729] font-extrabold text-sm py-3 rounded-xl shadow-lg shadow-[#395886]/20 dark:shadow-[#f39c12]/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/50 transition-all"
+              className="w-full bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#F39C12] dark:to-[#d68910] text-white dark:text-[#0f1729] font-extrabold text-sm py-3 rounded-xl shadow-lg shadow-[#395886]/20 dark:shadow-[#F39C12]/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/50 transition-all"
             >
               OK
             </button>
@@ -359,6 +361,11 @@ export function DetailDialog({
                 <p className="text-base font-bold text-[#395886] dark:text-[#D5DEEF]">
                   {formatDateStr(res.pickup_date)}
                 </p>
+                {res.date_heure_depart && (
+                  <p className="text-xs font-bold text-[#638ECB] dark:text-[#94A3B8] mt-0.5 flex items-center gap-1">
+                    <Clock className="w-3 h-3" /> {new Date(res.date_heure_depart).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                )}
                 {res.pickup_location && (
                   <p className="text-xs font-semibold text-[#638ECB] dark:text-[#94A3B8] mt-1 flex items-center gap-1">
                     <MapPin className="w-3 h-3" /> {res.pickup_location}
@@ -379,6 +386,11 @@ export function DetailDialog({
                 <p className="text-base font-bold text-[#395886] dark:text-[#D5DEEF]">
                   {formatDateStr(res.dropoff_date)}
                 </p>
+                {res.date_heure_retour && (
+                  <p className="text-xs font-bold text-[#638ECB] dark:text-[#94A3B8] mt-0.5 flex items-center gap-1">
+                    <Clock className="w-3 h-3" /> {new Date(res.date_heure_retour).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </p>
+                )}
                 {res.dropoff_location && (
                   <p className="text-xs font-semibold text-[#638ECB] dark:text-[#94A3B8] mt-1 flex items-center gap-1">
                     <MapPin className="w-3 h-3" /> {res.dropoff_location}
@@ -421,7 +433,7 @@ export function DetailDialog({
               whileHover={prefersReducedMotion ? {} : { scale: 1.02 }}
               whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
               onClick={onClose}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#f39c12] dark:to-[#d68910] text-white dark:text-[#0f1729] text-sm font-extrabold shadow-lg shadow-[#395886]/20 dark:shadow-[#f39c12]/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-all"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#F39C12] dark:to-[#d68910] text-white dark:text-[#0f1729] text-sm font-extrabold shadow-lg shadow-[#395886]/20 dark:shadow-[#F39C12]/20 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 transition-all"
             >
               {t("reservations.back_to_history")}
             </motion.button>
