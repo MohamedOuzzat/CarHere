@@ -235,11 +235,11 @@ function SidebarLink({
         small ? "text-[11px]" : "text-sm"
       } ${
         active
-          ? "bg-[#395886] text-white shadow-sm"
-          : "text-[#638ECB] dark:text-[#94A3B8] hover:text-[#395886] dark:hover:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]"
+          ? "bg-[#2E3E41] text-white shadow-sm"
+          : "text-[#00849A] dark:text-[#94A3B8] hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]"
       }`}
     >
-      <span className={`relative ${active ? "text-white" : "text-[#638ECB] dark:text-[#94A3B8]"}`}>
+      <span className={`relative ${active ? "text-white" : "text-[#00849A] dark:text-[#94A3B8]"}`}>
         {icon}
         {badge != null && badge > 0 && (
           <span className="absolute -top-2 left-1/2 -translate-x-1/2 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-extrabold leading-none shadow-md">
@@ -398,19 +398,19 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   }, [user]);
 
   return (
-    <div dir="ltr" style={{ direction: "ltr" }} className={`admin-layout min-h-screen bg-[#F0F3FA] text-[#395886] flex ${dark ? "dark" : ""}`}>
+    <div dir="ltr" style={{ direction: "ltr" }} className={`admin-layout min-h-screen bg-[#F2F6F6] text-[#2E3E41] flex ${dark ? "dark" : ""}`}>
       {/* Hide the global Footer on admin pages */}
       <style>{`body:has(.admin-layout) footer { display: none !important; }`}</style>
       {/* Sidebar */}
-      <aside className="w-[240px] h-screen sticky top-0 bg-white dark:bg-[#0f1729] border-r border-[#D5DEEF] dark:border-[#1e293b] flex flex-col shrink-0 hidden md:flex z-30">
+      <aside className="w-[240px] h-screen sticky top-0 bg-white dark:bg-[#1A2527] border-r border-[#D5E0E1] dark:border-[#253235] flex flex-col shrink-0 hidden md:flex z-30">
         {/* Header */}
         <div className="flex flex-col items-center pt-4 pb-2 px-5">
-          <div className="text-base font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("admin.administration")}</div>
+          <div className="text-base font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">{t("admin.administration")}</div>
           {user?.role_id === 3 && (
             <button
               type="button"
               onClick={() => router.push("/")}
-              className="mt-2 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-[#FF7B00] to-[#e66f00] text-[#1f2124] shadow-md hover:shadow-lg cursor-pointer"
+              className="mt-2 flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-[#A5E65A] to-[#8FCF45] text-[#111A1C] shadow-md hover:shadow-lg cursor-pointer"
             >
               <Building2 className="w-3.5 h-3.5" />
               {t("nav.admin_office")}
@@ -441,12 +441,12 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 onClick={() => setCompanyOpen((o) => !o)}
                 className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer ${
                   pathname.startsWith("/admin/blog") || pathname.startsWith("/admin/press") || pathname.startsWith("/admin/careers")
-                    ? "bg-[#395886] text-white shadow-sm"
-                    : "text-[#638ECB] dark:text-[#94A3B8] hover:text-[#395886] dark:hover:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]"
+                    ? "bg-[#2E3E41] text-white shadow-sm"
+                    : "text-[#00849A] dark:text-[#94A3B8] hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]"
                 }`}
               >
                 <span className="flex items-center gap-3">
-                  <span className={pathname.startsWith("/admin/blog") || pathname.startsWith("/admin/press") || pathname.startsWith("/admin/careers") ? "text-white" : "text-[#638ECB] dark:text-[#94A3B8]"}>
+                  <span className={pathname.startsWith("/admin/blog") || pathname.startsWith("/admin/press") || pathname.startsWith("/admin/careers") ? "text-white" : "text-[#00849A] dark:text-[#94A3B8]"}>
                     <CompanyIcon />
                   </span>
                   <span>{t("admin.company")}</span>
@@ -501,13 +501,13 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Bottom */}
-        <div className="flex flex-col gap-3 border-t border-[#D5DEEF] dark:border-[#1e293b] pt-4 px-5 pb-3">
+        <div className="flex flex-col gap-3 border-t border-[#D5E0E1] dark:border-[#253235] pt-4 px-5 pb-3">
           <button
             type="button"
             onClick={() => router.push("/admin/profile")}
-            className="flex items-center gap-2.5 w-full text-left cursor-pointer hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b] rounded-lg p-1.5 -mx-1.5 transition-colors"
+            className="flex items-center gap-2.5 w-full text-left cursor-pointer hover:bg-[#F2F6F6] dark:hover:bg-[#253235] rounded-lg p-1.5 -mx-1.5 transition-colors"
           >
-            <div className="h-8 w-8 rounded-full bg-[#F0F3FA] dark:bg-[#1e293b] border border-[#D5DEEF] dark:border-[#334155] flex items-center justify-center text-[#395886] dark:text-[#D5DEEF] font-bold text-xs shrink-0 overflow-hidden">
+            <div className="h-8 w-8 rounded-full bg-[#F2F6F6] dark:bg-[#253235] border border-[#D5E0E1] dark:border-[#334155] flex items-center justify-center text-[#2E3E41] dark:text-[#D5E0E1] font-bold text-xs shrink-0 overflow-hidden">
               {userProfilePicUrl ? (
                 <img src={userProfilePicUrl} alt="" className="w-full h-full object-cover" />
               ) : (
@@ -515,10 +515,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] truncate leading-tight">
+              <div className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] truncate leading-tight">
                 {user?.name ?? "Admin"}
               </div>
-              <div className="text-[10px] font-semibold text-[#638ECB] dark:text-[#94A3B8] truncate leading-tight">
+              <div className="text-[10px] font-semibold text-[#00849A] dark:text-[#94A3B8] truncate leading-tight">
                 {user?.email ?? ""}
               </div>
             </div>
@@ -531,7 +531,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={toggleDark}
-            className="w-full h-9 rounded-lg border border-[#D5DEEF] bg-white/50 hover:bg-[#F0F3FA] text-[#395886] font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-2 dark:bg-[#0f1729] dark:border-[#1e293b] dark:hover:bg-[#1e293b]"
+            className="w-full h-9 rounded-lg border border-[#D5E0E1] bg-white/50 hover:bg-[#F2F6F6] text-[#2E3E41] font-bold text-xs transition-all cursor-pointer flex items-center justify-center gap-2 dark:bg-[#1A2527] dark:border-[#253235] dark:hover:bg-[#253235]"
             aria-label={t("admin.theme_label")}
           >
             {dark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
@@ -547,7 +547,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               router.push("/login");
               setLoggingOut(false);
             }}
-            className="w-full h-9 rounded-lg border border-[#D5DEEF] hover:bg-[#F0F3FA] text-[#395886] font-bold text-xs transition-all active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+            className="w-full h-9 rounded-lg border border-[#D5E0E1] hover:bg-[#F2F6F6] text-[#2E3E41] font-bold text-xs transition-all active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
           >
             <LogoutIcon />
             <span>{loggingOut ? t("nav.logout_loading") : t("nav.logout")}</span>
@@ -557,19 +557,19 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white dark:bg-[#0f1729] border-b border-[#D5DEEF] dark:border-[#1e293b] flex items-center justify-between px-4 h-14">
+      <div className="md:hidden fixed top-0 left-0 right-0 z-40 bg-white dark:bg-[#1A2527] border-b border-[#D5E0E1] dark:border-[#253235] flex items-center justify-between px-4 h-14">
         <button
           onClick={() => setMobileMenuOpen(true)}
-          className="p-2 rounded-lg hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b] transition-colors"
+          className="p-2 rounded-lg hover:bg-[#F2F6F6] dark:hover:bg-[#253235] transition-colors"
         >
-          <Menu className="w-5 h-5 text-[#395886] dark:text-[#D5DEEF]" />
+          <Menu className="w-5 h-5 text-[#2E3E41] dark:text-[#D5E0E1]" />
         </button>
-        <span className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("admin.administration")}</span>
+        <span className="text-sm font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">{t("admin.administration")}</span>
         {user?.role_id === 3 ? (
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all bg-gradient-to-r from-[#FF7B00] to-[#e66f00] text-[#1f2124] shadow-md cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all bg-gradient-to-r from-[#A5E65A] to-[#8FCF45] text-[#111A1C] shadow-md cursor-pointer"
           >
             <Building2 className="w-3 h-3" />
             {t("nav.admin_office")}
@@ -595,23 +595,23 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 250 }}
-              className="fixed top-0 left-0 z-50 h-full w-[280px] bg-white dark:bg-[#0f1729] border-r border-[#D5DEEF] dark:border-[#1e293b] flex flex-col md:hidden"
+              className="fixed top-0 left-0 z-50 h-full w-[280px] bg-white dark:bg-[#1A2527] border-r border-[#D5E0E1] dark:border-[#253235] flex flex-col md:hidden"
             >
-              <div className="flex items-center justify-between px-5 h-14 border-b border-[#D5DEEF] dark:border-[#1e293b]">
-                <span className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("admin.administration")}</span>
+              <div className="flex items-center justify-between px-5 h-14 border-b border-[#D5E0E1] dark:border-[#253235]">
+                <span className="text-sm font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">{t("admin.administration")}</span>
                 <div className="flex items-center gap-2">
                   {user?.role_id === 3 && (
                     <button
                       type="button"
                       onClick={() => { router.push("/"); setMobileMenuOpen(false); }}
-                      className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all bg-gradient-to-r from-[#FF7B00] to-[#e66f00] text-[#1f2124] shadow-md cursor-pointer"
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all bg-gradient-to-r from-[#A5E65A] to-[#8FCF45] text-[#111A1C] shadow-md cursor-pointer"
                     >
                       <Building2 className="w-3 h-3" />
                       {t("nav.admin_office")}
                     </button>
                   )}
-                  <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b] transition-colors">
-                    <X className="w-5 h-5 text-[#395886] dark:text-[#D5DEEF]" />
+                  <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg hover:bg-[#F2F6F6] dark:hover:bg-[#253235] transition-colors">
+                    <X className="w-5 h-5 text-[#2E3E41] dark:text-[#D5E0E1]" />
                   </button>
                 </div>
               </div>
@@ -634,8 +634,8 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                         onClick={() => setCompanyOpen((o) => !o)}
                         className={`w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl font-bold text-sm transition-all ${
                           pathname.startsWith("/admin/blog") || pathname.startsWith("/admin/press") || pathname.startsWith("/admin/careers")
-                            ? "bg-[#395886] text-white shadow-sm"
-                            : "text-[#638ECB] dark:text-[#94A3B8] hover:text-[#395886] dark:hover:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]"
+                            ? "bg-[#2E3E41] text-white shadow-sm"
+                            : "text-[#00849A] dark:text-[#94A3B8] hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]"
                         }`}
                       >
                         <span className="flex items-center gap-3">
@@ -655,23 +655,23 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                   )}
                 </div>
               </div>
-              <div className="flex flex-col gap-3 border-t border-[#D5DEEF] dark:border-[#1e293b] px-5 py-4">
+              <div className="flex flex-col gap-3 border-t border-[#D5E0E1] dark:border-[#253235] px-5 py-4">
                 <button
                   onClick={() => { router.push("/admin/profile"); setMobileMenuOpen(false); }}
-                  className="flex items-center gap-2.5 w-full text-left cursor-pointer hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b] rounded-lg p-1.5 -mx-1.5 transition-colors"
+                  className="flex items-center gap-2.5 w-full text-left cursor-pointer hover:bg-[#F2F6F6] dark:hover:bg-[#253235] rounded-lg p-1.5 -mx-1.5 transition-colors"
                 >
-                  <div className="h-8 w-8 rounded-full bg-[#F0F3FA] dark:bg-[#1e293b] border border-[#D5DEEF] dark:border-[#334155] flex items-center justify-center text-[#395886] dark:text-[#D5DEEF] font-bold text-xs shrink-0 overflow-hidden">
+                  <div className="h-8 w-8 rounded-full bg-[#F2F6F6] dark:bg-[#253235] border border-[#D5E0E1] dark:border-[#334155] flex items-center justify-center text-[#2E3E41] dark:text-[#D5E0E1] font-bold text-xs shrink-0 overflow-hidden">
                     {userProfilePicUrl ? <img src={userProfilePicUrl} alt="" className="w-full h-full object-cover" /> : userInitial}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] truncate">{user?.name ?? "Admin"}</div>
-                    <div className="text-[10px] font-semibold text-[#638ECB] dark:text-[#94A3B8] truncate">{user?.email ?? ""}</div>
+                    <div className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] truncate">{user?.name ?? "Admin"}</div>
+                    <div className="text-[10px] font-semibold text-[#00849A] dark:text-[#94A3B8] truncate">{user?.email ?? ""}</div>
                   </div>
                 </button>
                 <LanguageSwitcher upward />
                 <button
                   onClick={toggleDark}
-                  className="w-full h-9 rounded-lg border border-[#D5DEEF] bg-white/50 hover:bg-[#F0F3FA] text-[#395886] font-bold text-xs flex items-center justify-center gap-2 dark:bg-[#0f1729] dark:border-[#1e293b] dark:hover:bg-[#1e293b]"
+                  className="w-full h-9 rounded-lg border border-[#D5E0E1] bg-white/50 hover:bg-[#F2F6F6] text-[#2E3E41] font-bold text-xs flex items-center justify-center gap-2 dark:bg-[#1A2527] dark:border-[#253235] dark:hover:bg-[#253235]"
                 >
                   {dark ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
                   <span>{dark ? "Sombre" : "Clair"}</span>
@@ -679,7 +679,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 <button
                   disabled={loggingOut}
                   onClick={async () => { setLoggingOut(true); await signOut(); router.push("/login"); setLoggingOut(false); }}
-                  className="w-full h-9 rounded-lg border border-[#D5DEEF] hover:bg-[#F0F3FA] text-[#395886] font-bold text-xs disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full h-9 rounded-lg border border-[#D5E0E1] hover:bg-[#F2F6F6] text-[#2E3E41] font-bold text-xs disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   <LogoutIcon />
                   <span>{loggingOut ? t("nav.logout_loading") : t("nav.logout")}</span>
@@ -703,7 +703,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               onClick={() => { setBanner(null); router.push("/admin/messages"); }}
               className="fixed top-20 md:top-4 left-1/2 -translate-x-1/2 z-[100] w-full max-w-md cursor-pointer"
             >
-              <div className="bg-white dark:bg-[#1e293b] rounded-2xl shadow-2xl border border-[#D5DEEF]/60 dark:border-[#334155] p-4 flex items-center gap-3 hover:shadow-3xl transition-shadow">
+              <div className="bg-white dark:bg-[#253235] rounded-2xl shadow-2xl border border-[#D5E0E1]/60 dark:border-[#334155] p-4 flex items-center gap-3 hover:shadow-3xl transition-shadow">
                 <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] flex items-center justify-center shrink-0 shadow-md">
                   <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -711,23 +711,23 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-xs font-extrabold text-[#395886] dark:text-[#D5DEEF]">
+                    <span className="text-xs font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">
                       {banner.name}
                     </span>
-                    <span className="text-[10px] font-semibold text-[#638ECB] dark:text-[#94A3B8]">
+                    <span className="text-[10px] font-semibold text-[#00849A] dark:text-[#94A3B8]">
                       maintenant
                     </span>
                   </div>
-                  <p className="text-xs font-semibold text-[#638ECB] dark:text-[#94A3B8] truncate">
+                  <p className="text-xs font-semibold text-[#00849A] dark:text-[#94A3B8] truncate">
                     {banner.subject}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); setBanner(null); }}
-                  className="shrink-0 w-6 h-6 rounded-full hover:bg-[#F0F3FA] dark:hover:bg-[#0f1729] flex items-center justify-center transition-colors"
+                  className="shrink-0 w-6 h-6 rounded-full hover:bg-[#F2F6F6] dark:hover:bg-[#1A2527] flex items-center justify-center transition-colors"
                 >
-                  <svg className="w-3 h-3 text-[#638ECB] dark:text-[#94A3B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <svg className="w-3 h-3 text-[#00849A] dark:text-[#94A3B8]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
@@ -739,7 +739,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => router.back()}
-            className="group flex items-center gap-2 mb-4 text-xs font-bold text-[#638ECB] hover:text-[#395886] transition-colors cursor-pointer"
+            className="group flex items-center gap-2 mb-4 text-xs font-bold text-[#00849A] hover:text-[#2E3E41] transition-colors cursor-pointer"
           >
             <svg className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />

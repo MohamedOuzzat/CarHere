@@ -73,7 +73,7 @@ export default function VehicleDetailPage() {
 
   useClientMetadata({
     title: vehicle
-      ? `${vehicle.marque} ${vehicle.model} – Location ${vehicle.marque} Marrakech | CARFORFAR`
+      ? `${vehicle.marque} ${vehicle.model} – Location ${vehicle.marque} Marrakech | CarHere`
       : PAGE_TITLES.vehicules[typedLocale] || PAGE_TITLES.vehicules.fr,
     description: vehicle
       ? `Louez une ${vehicle.marque} ${vehicle.model} à Marrakech dès ${vehicle.pricePerDay} DH/jour. ${vehicle.marque} ${vehicle.model} ${vehicle.year} – climatisation, GPS, ${vehicle.Occupants} places. Réservation facile.`
@@ -220,18 +220,18 @@ export default function VehicleDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] flex items-center justify-center pt-20">
-        <div className="w-10 h-10 border-4 border-[#16386b] border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] flex items-center justify-center pt-20">
+        <div className="w-10 h-10 border-4 border-[#34464A] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] flex items-center justify-center pt-20">
+      <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] flex items-center justify-center pt-20">
         <div className="text-center">
           <p className="text-gray-600 text-lg">{error}</p>
-          <button onClick={() => router.push("/vehicules")} className="mt-4 text-[#16386b] hover:underline">
+          <button onClick={() => router.push("/vehicules")} className="mt-4 text-[#34464A] hover:underline">
             {t("vehicle.back")}
           </button>
         </div>
@@ -241,12 +241,12 @@ export default function VehicleDetailPage() {
 
   if (!vehicle) {
     return (
-      <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] pt-20">
+      <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] pt-20">
         <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="animate-pulse space-y-6">
-            <div className="h-8 bg-gray-200 dark:bg-[#1e293b] rounded w-1/3" />
-            <div className="h-64 bg-gray-200 dark:bg-[#1e293b] rounded-2xl" />
-            <div className="h-4 bg-gray-200 dark:bg-[#1e293b] rounded w-2/3" />
+            <div className="h-8 bg-gray-200 dark:bg-[#253235] rounded w-1/3" />
+            <div className="h-64 bg-gray-200 dark:bg-[#253235] rounded-2xl" />
+            <div className="h-4 bg-gray-200 dark:bg-[#253235] rounded w-2/3" />
           </div>
         </div>
       </div>
@@ -254,7 +254,7 @@ export default function VehicleDetailPage() {
   }
 
   return (
-    <><div className="bg-[#F0F3FA] dark:bg-[#070b14] min-h-screen">
+    <><div className="bg-[#F2F6F6] dark:bg-[#111A1C] min-h-screen">
         {vehicle && (
           <>
             <JsonLd
@@ -275,14 +275,14 @@ export default function VehicleDetailPage() {
             <JsonLd
               id="ld-breadcrumb-vehicle"
               data={breadcrumbLD([
-                { name: "CARFORFAR", url: SITE_URL },
+                { name: "CarHere", url: SITE_URL },
                 { name: "Véhicules", url: `${SITE_URL}/vehicules` },
                 { name: `${vehicle.marque} ${vehicle.model}`, url: `${SITE_URL}/vehicules/${id}` },
               ])}
             />
           </>
         )}
-        <main className="pt-14 pb-24 bg-[#F0F3FA] dark:bg-[#070b14]">
+        <main className="pt-14 pb-24 bg-[#F2F6F6] dark:bg-[#111A1C]">
           <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8">
 
             <BackButton />
@@ -292,7 +292,7 @@ export default function VehicleDetailPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-[60px] leading-none font-extrabold tracking-[-0.03em] text-[#16386b] dark:text-[#D5DEEF] mb-4"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[60px] leading-none font-extrabold tracking-[-0.03em] text-[#34464A] dark:text-[#D5E0E1] mb-4"
             >
               {vehicle.marque} {vehicle.model}
             </motion.h1>
@@ -357,7 +357,7 @@ export default function VehicleDetailPage() {
                         onClick={() => setActiveImage(i)}
                         className={`w-[120px] sm:w-[148px] h-[80px] sm:h-[102px] rounded-[18px] overflow-hidden cursor-pointer transition-opacity ${
                           i === activeImage
-                            ? "border-[3px] border-[#16386b] p-[2px]"
+                            ? "border-[3px] border-[#34464A] p-[2px]"
                             : "opacity-70 hover:opacity-100"
                         }`}
                       >
@@ -376,12 +376,12 @@ export default function VehicleDetailPage() {
                 initial={{ opacity: 0, x: 30 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
-                className="bg-white dark:bg-[#0f1729] rounded-[30px] p-5 sm:p-6 lg:p-8 border border-[#eef0f4] dark:border-[#1e293b] shadow-[0_10px_35px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.03)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.35),0_2px_8px_rgba(0,0,0,0.2)]"
+                className="bg-white dark:bg-[#1A2527] rounded-[30px] p-5 sm:p-6 lg:p-8 border border-[#eef0f4] dark:border-[#253235] shadow-[0_10px_35px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.03)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.35),0_2px_8px_rgba(0,0,0,0.2)]"
               >
                 {/* Price */}
                 <div className="flex items-center justify-between mb-7">
                   <div className="flex items-end gap-2">
-                    <h2 className="text-2xl sm:text-[36px] leading-none font-extrabold tracking-[-0.04em] text-[#d08a1b]">
+                    <h2 className="text-2xl sm:text-[36px] leading-none font-extrabold tracking-[-0.04em] text-[#8FCF45]">
                       {vehicle.pricePerDay} DH
                     </h2>
                     <span className="text-gray-500 dark:text-[#94A3B8] text-[14px] sm:text-[18px] mb-1">{t("vehicle.per_day")}</span>
@@ -396,17 +396,17 @@ export default function VehicleDetailPage() {
 
                 {/* Pickup */}
                 <div className="mb-6">
-                  <label className="block mb-3 text-[14px] font-bold text-gray-700 dark:text-[#D5DEEF]">{t("vehicle.pickup_date")}</label>
+                  <label className="block mb-3 text-[14px] font-bold text-gray-700 dark:text-[#D5E0E1]">{t("vehicle.pickup_date")}</label>
                   <div className="flex gap-2">
                     <Popover open={openDatePopover === "pickup"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "pickup" : null)}>
-                      <PopoverTrigger className="flex-1 h-[62px] rounded-[18px] border border-[#d9dee6] dark:border-[#1e293b] px-5 text-[16px] outline-none focus:border-[#16386b] transition text-left flex items-center gap-3 bg-white dark:bg-[#0f1729] dark:text-[#D5DEEF]">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="text-gray-400 shrink-0">
+                      <PopoverTrigger className="flex-1 h-[62px] rounded-[18px] border border-[#d9dee6] dark:border-[#253235] px-5 text-[16px] outline-none focus:border-[#34464A] transition text-left flex items-center gap-3 bg-white dark:bg-[#1A2527] dark:text-[#D5E0E1]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="text-gray-500 dark:text-gray-400 shrink-0">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <span className="truncate">{reserveStartDate ? formatDate(reserveStartDate.toISOString()) : <span className="text-gray-400">{t("vehicle.choose_date")}</span>}</span>
+                        <span className="truncate">{reserveStartDate ? formatDate(reserveStartDate.toISOString()) : <span className="text-gray-500 dark:text-gray-400">{t("vehicle.choose_date")}</span>}</span>
                       </PopoverTrigger>
-                      <PopoverContent className="w-[310px] p-0 overflow-hidden bg-white dark:bg-[#0f1729] z-[200]" align="start">
-                        <div className="w-[310px] min-h-[350px] flex justify-center bg-white dark:bg-[#1e293b] rounded-md">
+                      <PopoverContent className="w-[310px] p-0 overflow-hidden bg-white dark:bg-[#1A2527] z-[200]" align="start">
+                        <div className="w-[310px] min-h-[350px] flex justify-center bg-white dark:bg-[#253235] rounded-md">
                           <Calendar
                             size="lg"
                             mode="single"
@@ -433,17 +433,17 @@ export default function VehicleDetailPage() {
 
                 {/* Dropoff */}
                 <div className="mb-6">
-                  <label className="block mb-3 text-[14px] font-bold text-gray-700 dark:text-[#D5DEEF]">{t("vehicle.dropoff_date")}</label>
+                  <label className="block mb-3 text-[14px] font-bold text-gray-700 dark:text-[#D5E0E1]">{t("vehicle.dropoff_date")}</label>
                   <div className="flex gap-2">
                     <Popover open={openDatePopover === "dropoff"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "dropoff" : null)}>
-                      <PopoverTrigger disabled={!reserveStartDate} className={`flex-1 h-[62px] rounded-[18px] border border-[#d9dee6] dark:border-[#1e293b] px-5 text-[16px] outline-none transition text-left flex items-center gap-3 bg-white dark:bg-[#0f1729] dark:text-[#D5DEEF] ${!reserveStartDate ? "opacity-50 cursor-not-allowed" : "focus:border-[#16386b]"}`}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="text-gray-400 shrink-0">
+                      <PopoverTrigger disabled={!reserveStartDate} className={`flex-1 h-[62px] rounded-[18px] border border-[#d9dee6] dark:border-[#253235] px-5 text-[16px] outline-none transition text-left flex items-center gap-3 bg-white dark:bg-[#1A2527] dark:text-[#D5E0E1] ${!reserveStartDate ? "opacity-50 cursor-not-allowed" : "focus:border-[#34464A]"}`}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="text-gray-500 dark:text-gray-400 shrink-0">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <span className="truncate">{reserveEndDate ? formatDate(reserveEndDate.toISOString()) : <span className="text-gray-400">{!reserveStartDate ? t("vehicle.select_pickup_first") : t("vehicle.choose_date")}</span>}</span>
+                        <span className="truncate">{reserveEndDate ? formatDate(reserveEndDate.toISOString()) : <span className="text-gray-500 dark:text-gray-400">{!reserveStartDate ? t("vehicle.select_pickup_first") : t("vehicle.choose_date")}</span>}</span>
                       </PopoverTrigger>
-                      <PopoverContent className="w-[310px] p-0 overflow-hidden bg-white dark:bg-[#0f1729] z-[200]" align="start">
-                        <div className="w-[310px] min-h-[350px] flex justify-center bg-white dark:bg-[#1e293b] rounded-md">
+                      <PopoverContent className="w-[310px] p-0 overflow-hidden bg-white dark:bg-[#1A2527] z-[200]" align="start">
+                        <div className="w-[310px] min-h-[350px] flex justify-center bg-white dark:bg-[#253235] rounded-md">
                           <Calendar
                             size="lg"
                             mode="single"
@@ -471,7 +471,7 @@ export default function VehicleDetailPage() {
                   <div className="flex flex-col gap-5 mb-6">
                     <div className="flex items-center justify-between text-[18px] text-gray-500 dark:text-[#94A3B8]">
                       <span>{vehicle.pricePerDay} DH × {days} {days === 1 ? t("vehicle.day") : t("vehicle.days")}</span>
-                      <strong className="text-gray-700 dark:text-[#D5DEEF] font-semibold">{subtotal.toLocaleString(locale === "ar" ? "ar-MA" : locale === "fr" ? "fr-FR" : "en-US")} DH</strong>
+                      <strong className="text-gray-700 dark:text-[#D5E0E1] font-semibold">{subtotal.toLocaleString(locale === "ar" ? "ar-MA" : locale === "fr" ? "fr-FR" : "en-US")} DH</strong>
                     </div>
                     <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50 rounded-xl p-4">
                       <p className="text-[14px] text-amber-800 font-medium mb-1">
@@ -493,8 +493,8 @@ export default function VehicleDetailPage() {
                 {/* Total */}
                 {days > 0 && (
                   <div className="flex items-center justify-between mb-7">
-                    <span className="text-[#16386b] dark:text-[#D5DEEF] text-[16px] sm:text-[22px] font-bold">{t("vehicle.total_estimate")}</span>
-                    <h3 className="text-2xl sm:text-[36px] font-extrabold tracking-[-0.03em] text-[#d08a1b] dark:text-[#f0b24a]">{total.toLocaleString(locale === "ar" ? "ar-MA" : locale === "fr" ? "fr-FR" : "en-US")} DH</h3>
+                    <span className="text-[#34464A] dark:text-[#D5E0E1] text-[16px] sm:text-[22px] font-bold">{t("vehicle.total_estimate")}</span>
+                    <h3 className="text-2xl sm:text-[36px] font-extrabold tracking-[-0.03em] text-[#8FCF45] dark:text-[#f0b24a]">{total.toLocaleString(locale === "ar" ? "ar-MA" : locale === "fr" ? "fr-FR" : "en-US")} DH</h3>
                   </div>
                 )}
 
@@ -502,7 +502,7 @@ export default function VehicleDetailPage() {
                 <button
                   onClick={handleReserve}
                   disabled={reserving}
-                  className="w-full h-[56px] sm:h-[68px] rounded-[18px] bg-[#16386b] hover:bg-[#102b54] transition text-white text-[16px] sm:text-[20px] font-bold disabled:opacity-50"
+                  className="w-full h-[56px] sm:h-[68px] rounded-[18px] bg-[#34464A] hover:bg-[#102b54] transition text-white text-[16px] sm:text-[20px] font-bold disabled:opacity-50"
                 >
                   {reserving ? t("vehicle.reserving") : t("vehicle.reserve")}
                 </button>
@@ -514,9 +514,9 @@ export default function VehicleDetailPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35 }}
-              className="mt-12 border border-[#edf0f4] dark:border-[#1e293b] rounded-[30px] p-5 sm:p-6 lg:p-10 bg-white dark:bg-[#0f1729]"
+              className="mt-12 border border-[#edf0f4] dark:border-[#253235] rounded-[30px] p-5 sm:p-6 lg:p-10 bg-white dark:bg-[#1A2527]"
             >
-              <h2 className="text-[22px] sm:text-[28px] font-extrabold text-[#16386b] dark:text-[#D5DEEF] mb-6 sm:mb-10">{t("vehicle.specs")}</h2>
+              <h2 className="text-[22px] sm:text-[28px] font-extrabold text-[#34464A] dark:text-[#D5E0E1] mb-6 sm:mb-10">{t("vehicle.specs")}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
                 {/* Fuel */}
                 <motion.div
@@ -531,7 +531,7 @@ export default function VehicleDetailPage() {
                     </svg>
                     <span className="uppercase tracking-[0.08em] text-[12px] font-bold text-gray-500 dark:text-[#94A3B8]">{t("vehicle.fuel")}</span>
                   </div>
-                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5DEEF] leading-none">{vehicle.fuelType}</div>
+                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5E0E1] leading-none">{vehicle.fuelType}</div>
                 </motion.div>
                 {/* Gearbox */}
                 <motion.div
@@ -547,7 +547,7 @@ export default function VehicleDetailPage() {
                     </svg>
                     <span className="uppercase tracking-[0.08em] text-[12px] font-bold text-gray-500 dark:text-[#94A3B8]">{t("vehicle.gearbox")}</span>
                   </div>
-                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5DEEF] leading-none">{t("vehicle.automatic")}</div>
+                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5E0E1] leading-none">{t("vehicle.automatic")}</div>
                 </motion.div>
                 {/* Seats */}
                 <motion.div
@@ -562,7 +562,7 @@ export default function VehicleDetailPage() {
                     </svg>
                     <span className="uppercase tracking-[0.08em] text-[12px] font-bold text-gray-500 dark:text-[#94A3B8]">{t("vehicle.seats")}</span>
                   </div>
-                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5DEEF] leading-none">{vehicle.Occupants}</div>
+                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5E0E1] leading-none">{vehicle.Occupants}</div>
                 </motion.div>
                 {/* Year */}
                 <motion.div
@@ -577,7 +577,7 @@ export default function VehicleDetailPage() {
                     </svg>
                     <span className="uppercase tracking-[0.08em] text-[12px] font-bold text-gray-500 dark:text-[#94A3B8]">{t("vehicle.year")}</span>
                   </div>
-                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5DEEF] leading-none">{vehicle.year}</div>
+                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5E0E1] leading-none">{vehicle.year}</div>
                 </motion.div>
                 {/* Air Conditioner */}
                 <motion.div
@@ -592,7 +592,7 @@ export default function VehicleDetailPage() {
                     </svg>
                     <span className="uppercase tracking-[0.08em] text-[12px] font-bold text-gray-500 dark:text-[#94A3B8]">{t("vehicle.air_conditioner")}</span>
                   </div>
-                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5DEEF] leading-none">{vehicle.air_conditioner ? "✓" : "—"}</div>
+                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5E0E1] leading-none">{vehicle.air_conditioner ? "✓" : "—"}</div>
                 </motion.div>
                 {/* GPS */}
                 <motion.div
@@ -607,7 +607,7 @@ export default function VehicleDetailPage() {
                     </svg>
                     <span className="uppercase tracking-[0.08em] text-[12px] font-bold text-gray-500 dark:text-[#94A3B8]">{t("vehicle.gps")}</span>
                   </div>
-                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5DEEF] leading-none">{vehicle.gps ? "✓" : "—"}</div>
+                  <div className="text-2xl sm:text-[30px] font-extrabold text-gray-900 dark:text-[#D5E0E1] leading-none">{vehicle.gps ? "✓" : "—"}</div>
                 </motion.div>
               </div>
             </motion.section>
@@ -617,26 +617,26 @@ export default function VehicleDetailPage() {
 
       {showSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#0f1729] border border-[#d9dee6] dark:border-[#1e293b] rounded-[30px] max-w-md w-full p-6 sm:p-10 shadow-2xl flex flex-col items-center gap-5">
+          <div className="bg-white dark:bg-[#1A2527] border border-[#d9dee6] dark:border-[#253235] rounded-[30px] max-w-md w-full p-6 sm:p-10 shadow-2xl flex flex-col items-center gap-5">
             <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
               <svg className="w-8 h-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-2xl font-extrabold text-[#16386b] dark:text-[#D5DEEF]">{t("vehicle.success_title")}</h2>
+            <h2 className="text-2xl font-extrabold text-[#34464A] dark:text-[#D5E0E1]">{t("vehicle.success_title")}</h2>
             <p className="text-gray-500 dark:text-[#94A3B8] text-center text-sm">
               {t("vehicle.success_msg", { vehicle: `${vehicle.marque} ${vehicle.model}` })}
             </p>
             <div className="w-full flex flex-col gap-3 mt-2">
               <button
                 onClick={() => router.push("/MyReservations")}
-                className="w-full h-14 rounded-[16px] bg-[#16386b] hover:bg-[#102b54] text-white font-bold text-[16px] transition"
+                className="w-full h-14 rounded-[16px] bg-[#34464A] hover:bg-[#102b54] text-white font-bold text-[16px] transition"
               >
                 {t("vehicle.view_reservations")}
               </button>
               <button
                 onClick={() => router.push("/vehicules")}
-                className="w-full h-14 rounded-[16px] border border-[#d9dee6] dark:border-[#1e293b] text-gray-700 dark:text-[#94A3B8] font-bold text-[16px] hover:bg-gray-50 dark:hover:bg-[#0f1729] transition"
+                className="w-full h-14 rounded-[16px] border border-[#d9dee6] dark:border-[#253235] text-gray-700 dark:text-[#94A3B8] font-bold text-[16px] hover:bg-gray-50 dark:hover:bg-[#1A2527] transition"
               >
                 {t("vehicle.continue_browsing")}
               </button>

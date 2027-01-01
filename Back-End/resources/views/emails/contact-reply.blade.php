@@ -22,7 +22,7 @@
     <div class="container">
         <div class="header">
             <h1>Reply to your message</h1>
-            <p>CARFORFAR has responded</p>
+            <p>CarHere has responded</p>
         </div>
         <div class="body">
             <div class="greeting">Hello {{ $clientName }},</div>
@@ -39,7 +39,7 @@
             </p>
         </div>
         <div class="footer">
-            &copy; {{ date('Y') }} CARFORFAR &mdash; Location de voitures &agrave; Marrakech
+            &copy; {{ date('Y') }} CarHere &mdash; Location de voitures &agrave; Marrakech
         </div>
     </div>
 </body>

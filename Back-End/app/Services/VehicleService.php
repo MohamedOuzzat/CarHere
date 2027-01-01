@@ -13,6 +13,12 @@ class VehicleService
 {
     public function getAll()
     {
+        // Short cache: this heavy 10-relation query is hit on every home page load.
+        return \Illuminate\Support\Facades\Cache::remember('vehicles.all', 30, fn () => $this->queryAll());
+    }
+
+    private function queryAll()
+    {
         return Vehicle::with('pictures', 'category', 'typeVehicule', 'departureConditions', 'country', 'city', 'pickupCountry', 'pickupCity', 'currentCountry', 'currentCity')->orderBy('created_at', 'desc')->get();
     }
 

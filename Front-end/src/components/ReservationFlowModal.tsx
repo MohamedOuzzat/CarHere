@@ -71,7 +71,7 @@ function FileUpload({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="text-[11px] font-bold text-[#395886] uppercase tracking-wider">{label}</div>
+      <div className="text-[11px] font-bold text-[#2E3E41] uppercase tracking-wider">{label}</div>
       {existingUrl ? (
         <div className="relative rounded-lg overflow-hidden border border-green-200 bg-green-50 p-2">
           <img src={existingUrl} alt={label} className="h-20 w-full object-cover rounded" />
@@ -82,14 +82,14 @@ function FileUpload({
       ) : (
         <div
           onClick={() => inputRef.current?.click()}
-          className="border-2 border-dashed border-[#D5DEEF] rounded-lg p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-[#638ECB] transition-colors min-h-[60px]"
+          className="border-2 border-dashed border-[#D5E0E1] rounded-lg p-3 flex flex-col items-center justify-center gap-1 cursor-pointer hover:border-[#00849A] transition-colors min-h-[60px]"
         >
           {previewUrl ? (
             <img src={previewUrl} alt="Preview" className="h-16 w-full object-cover rounded" />
           ) : (
             <>
-              <Upload className="w-4 h-4 text-[#638ECB]" />
-              <span className="text-[10px] text-[#638ECB] font-semibold">Cliquez pour uploader</span>
+              <Upload className="w-4 h-4 text-[#00849A]" />
+              <span className="text-[10px] text-[#00849A] font-semibold">Cliquez pour uploader</span>
             </>
           )}
         </div>
@@ -110,17 +110,17 @@ function InputField({ label, value, onChange, type = "text", placeholder, requir
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-[10px] font-bold text-[#638ECB] uppercase tracking-wider">
+      <label className="text-[10px] font-bold text-[#00849A] uppercase tracking-wider">
         {label}{required && <span className="text-rose-500 ml-0.5">*</span>}
       </label>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full rounded-lg border bg-white h-10 px-3 text-[13px] text-[#395886] focus:outline-none focus:ring-2 transition-all ${
+        className={`w-full rounded-lg border bg-white h-10 px-3 text-[13px] text-[#2E3E41] focus:outline-none focus:ring-2 transition-all ${
           error
             ? "border-rose-300 focus:ring-rose-300/40"
-            : "border-[#D5DEEF] focus:ring-[#638ECB]/40"
+            : "border-[#D5E0E1] focus:ring-[#00849A]/40"
         }`}
         placeholder={placeholder}
         required={required}
@@ -159,7 +159,7 @@ function PhoneInputField({ value, onChange, error, label }: {
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <label className="text-[10px] font-bold text-[#638ECB] uppercase tracking-wider">
+      <label className="text-[10px] font-bold text-[#00849A] uppercase tracking-wider">
         {label}<span className="text-rose-500 ml-0.5">*</span>
       </label>
       <PhoneInput
@@ -167,10 +167,10 @@ function PhoneInputField({ value, onChange, error, label }: {
         defaultCountry="MA"
         value={toE164(value) as any}
         onChange={(v) => onChange(v ?? "")}
-        className={`w-full rounded-lg border bg-white h-10 px-3 text-[13px] text-[#395886] focus-within:outline-none focus-within:ring-2 transition-all ${
+        className={`w-full rounded-lg border bg-white h-10 px-3 text-[13px] text-[#2E3E41] focus-within:outline-none focus-within:ring-2 transition-all ${
           error
             ? "border-rose-300 focus-within:ring-rose-300/40"
-            : "border-[#D5DEEF] focus-within:ring-[#638ECB]/40"
+            : "border-[#D5E0E1] focus-within:ring-[#00849A]/40"
         }`}
       />
       {error && (
@@ -960,13 +960,13 @@ export default function ReservationFlowModal({
         animate={{ opacity: 1, scale: 1 }}
         className="bg-white rounded-[24px] max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl"
       >
-        <div className="sticky top-0 bg-white border-b border-[#D5DEEF]/40 px-6 py-4 flex items-center justify-between z-10 rounded-t-[24px]">
+        <div className="sticky top-0 bg-white border-b border-[#D5E0E1]/40 px-6 py-4 flex items-center justify-between z-10 rounded-t-[24px]">
           <div>
-            <h2 className="text-lg font-extrabold text-[#395886]">{t("reserve_modal.title")}</h2>
-            <p className="text-[11px] text-[#638ECB] font-semibold">{vehicleName}</p>
+            <h2 className="text-lg font-extrabold text-[#2E3E41]">{t("reserve_modal.title")}</h2>
+            <p className="text-[11px] text-[#00849A] font-semibold">{vehicleName}</p>
           </div>
-          <button onClick={() => onClose(savedChoice)} className="w-8 h-8 rounded-full hover:bg-[#F0F3FA] flex items-center justify-center">
-            <X className="w-4 h-4 text-[#638ECB]" />
+          <button onClick={() => onClose(savedChoice)} className="w-8 h-8 rounded-full hover:bg-[#F2F6F6] flex items-center justify-center">
+            <X className="w-4 h-4 text-[#00849A]" />
           </button>
         </div>
 
@@ -974,23 +974,23 @@ export default function ReservationFlowModal({
           <AnimatePresence mode="wait">
             {step === "choose" && (
               <motion.div key="choose" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-col gap-4">
-                <p className="text-sm text-[#395886] font-semibold text-center mb-2">{t("reserve_modal.drivers_question")}</p>
-                <button onClick={handleChooseOneDriver} className="w-full p-5 rounded-xl border-2 border-[#D5DEEF] hover:border-[#395886] hover:bg-[#F0F3FA] transition-all flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#F0F3FA] flex items-center justify-center">
-                    <User className="w-5 h-5 text-[#395886]" />
+                <p className="text-sm text-[#2E3E41] font-semibold text-center mb-2">{t("reserve_modal.drivers_question")}</p>
+                <button onClick={handleChooseOneDriver} className="w-full p-5 rounded-xl border-2 border-[#D5E0E1] hover:border-[#2E3E41] hover:bg-[#F2F6F6] transition-all flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-[#F2F6F6] flex items-center justify-center">
+                    <User className="w-5 h-5 text-[#2E3E41]" />
                   </div>
                   <div className="text-left">
-                    <div className="font-extrabold text-[#395886] text-sm">{t("reserve_modal.one_driver")}</div>
-                    <div className="text-[11px] text-[#638ECB] font-semibold">{t("reserve_modal.one_driver_desc")}</div>
+                    <div className="font-extrabold text-[#2E3E41] text-sm">{t("reserve_modal.one_driver")}</div>
+                    <div className="text-[11px] text-[#00849A] font-semibold">{t("reserve_modal.one_driver_desc")}</div>
                   </div>
                 </button>
-                <button onClick={() => { setSavedChoice("two"); setStep("location"); }} className="w-full p-5 rounded-xl border-2 border-[#D5DEEF] hover:border-[#395886] hover:bg-[#F0F3FA] transition-all flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#F0F3FA] flex items-center justify-center">
-                    <Users className="w-5 h-5 text-[#395886]" />
+                <button onClick={() => { setSavedChoice("two"); setStep("location"); }} className="w-full p-5 rounded-xl border-2 border-[#D5E0E1] hover:border-[#2E3E41] hover:bg-[#F2F6F6] transition-all flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-[#F2F6F6] flex items-center justify-center">
+                    <Users className="w-5 h-5 text-[#2E3E41]" />
                   </div>
                   <div className="text-left">
-                    <div className="font-extrabold text-[#395886] text-sm">{t("reserve_modal.two_drivers")}</div>
-                    <div className="text-[11px] text-[#638ECB] font-semibold">{t("reserve_modal.two_drivers_desc")}</div>
+                    <div className="font-extrabold text-[#2E3E41] text-sm">{t("reserve_modal.two_drivers")}</div>
+                    <div className="text-[11px] text-[#00849A] font-semibold">{t("reserve_modal.two_drivers_desc")}</div>
                   </div>
                 </button>
               </motion.div>
@@ -998,24 +998,24 @@ export default function ReservationFlowModal({
 
             {step === "location" && (
               <motion.div key="location" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
-                <p className="text-sm text-[#395886] font-semibold text-center">Lieu de prise en charge et de retour</p>
-                <div className="border border-[#D5DEEF] bg-[#F0F3FA]/50 rounded-xl p-4 space-y-2">
-                  <h4 className="text-[11px] font-bold text-[#395886] uppercase tracking-wider">Prise en charge</h4>
-                  <div className="text-sm text-[#395886]">
+                <p className="text-sm text-[#2E3E41] font-semibold text-center">Lieu de prise en charge et de retour</p>
+                <div className="border border-[#D5E0E1] bg-[#F2F6F6]/50 rounded-xl p-4 space-y-2">
+                  <h4 className="text-[11px] font-bold text-[#2E3E41] uppercase tracking-wider">Prise en charge</h4>
+                  <div className="text-sm text-[#2E3E41]">
                     <span className="font-semibold">Pays : </span>
                     {(() => {
                       const c = countries.find(c => c.id === departCountryId);
                       return c ? c.name : "—";
                     })()}
                   </div>
-                  <div className="text-sm text-[#395886]">
+                  <div className="text-sm text-[#2E3E41]">
                     <span className="font-semibold">Ville : </span>
                     {(() => {
                       const c = departCities.find(c => c.id === departCityId);
                       return c ? c.name : "—";
                     })()}
                   </div>
-                  <div className="text-sm text-[#395886]">
+                  <div className="text-sm text-[#2E3E41]">
                     <span className="font-semibold">{t("reserve_modal.pickup_location_type")} : </span>
                     {departLocationType === "airport"
                       ? t("reserve_modal.location_airport")
@@ -1024,12 +1024,12 @@ export default function ReservationFlowModal({
                         : "—"}
                   </div>
                 </div>
-                <div className="border border-[#D5DEEF] rounded-xl p-4 space-y-3">
-                  <h4 className="text-[11px] font-bold text-[#395886] uppercase tracking-wider">Retour</h4>
+                <div className="border border-[#D5E0E1] rounded-xl p-4 space-y-3">
+                  <h4 className="text-[11px] font-bold text-[#2E3E41] uppercase tracking-wider">Retour</h4>
                   <select
                     value={returnCountryId ?? ""}
                     onChange={(e) => setReturnCountryId(e.target.value ? Number(e.target.value) : null)}
-                    className="w-full h-[42px] bg-white border border-[#D5DEEF] rounded-xl px-3 outline-none text-[14px] text-[#395886]"
+                    className="w-full h-[42px] bg-white border border-[#D5E0E1] rounded-xl px-3 outline-none text-[14px] text-[#2E3E41]"
                   >
                     <option value="">Sélectionnez un pays</option>
                     {countries.map((c) => (
@@ -1040,7 +1040,7 @@ export default function ReservationFlowModal({
                     value={returnCityId ?? ""}
                     onChange={(e) => setReturnCityId(e.target.value ? Number(e.target.value) : null)}
                     disabled={!returnCountryId}
-                    className="w-full h-[42px] bg-white border border-[#D5DEEF] rounded-xl px-3 outline-none text-[14px] text-[#395886] disabled:opacity-50"
+                    className="w-full h-[42px] bg-white border border-[#D5E0E1] rounded-xl px-3 outline-none text-[14px] text-[#2E3E41] disabled:opacity-50"
                   >
                     <option value="">Sélectionnez une ville</option>
                     {returnCities.map((c) => (
@@ -1049,13 +1049,13 @@ export default function ReservationFlowModal({
                   </select>
                 </div>
                 {returnCityId && returnLocations.length === 0 && (
-                  <div className="border border-[#D5DEEF] rounded-xl p-4">
-                    <p className="text-sm text-[#638ECB] text-center">Aucun lieu de retour disponible pour cette ville. Le type de lieu par défaut sera utilisé.</p>
+                  <div className="border border-[#D5E0E1] rounded-xl p-4">
+                    <p className="text-sm text-[#00849A] text-center">Aucun lieu de retour disponible pour cette ville. Le type de lieu par défaut sera utilisé.</p>
                   </div>
                 )}
                 {returnCityId && returnLocations.length > 0 && (
-                  <div className="border border-[#D5DEEF] rounded-xl p-4 space-y-3">
-                    <h4 className="text-[11px] font-bold text-[#395886] uppercase tracking-wider">{t("reserve_modal.return_location_type")}</h4>
+                  <div className="border border-[#D5E0E1] rounded-xl p-4 space-y-3">
+                    <h4 className="text-[11px] font-bold text-[#2E3E41] uppercase tracking-wider">{t("reserve_modal.return_location_type")}</h4>
                     {returnLocations.map((loc) => (
                       <button
                         key={loc.id}
@@ -1069,8 +1069,8 @@ export default function ReservationFlowModal({
                         }}
                         className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border text-sm transition-all ${
                           selectedReturnLocationId === loc.id
-                            ? "border-[#F39C12] bg-[#F39C12]/10 text-[#395886] font-bold"
-                            : "border-[#D5DEEF] bg-white text-[#395886] hover:bg-[#F0F3FA]"
+                            ? "border-[#A5E65A] bg-[#A5E65A]/10 text-[#2E3E41] font-bold"
+                            : "border-[#D5E0E1] bg-white text-[#2E3E41] hover:bg-[#F2F6F6]"
                         }`}
                       >
                         <span className="flex items-center gap-2">
@@ -1081,7 +1081,7 @@ export default function ReservationFlowModal({
                           )}
                           {loc.name}
                         </span>
-                        <span className="text-[11px] font-bold text-[#638ECB]">
+                        <span className="text-[11px] font-bold text-[#00849A]">
                           {loc.type === "airport" ? "Aéroport" : "Centre-ville"}
                           {Number(loc.price) > 0 && ` +${Number(loc.price)} DH`}
                         </span>
@@ -1091,7 +1091,7 @@ export default function ReservationFlowModal({
                 )}
                 <button
                   onClick={handleLocationNext}
-                  className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
+                  className="w-full h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
                 >
                   Continuer
                 </button>
@@ -1100,7 +1100,7 @@ export default function ReservationFlowModal({
 
             {step === "oneDriverUpload" && (
               <motion.div key="oneDriver" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
-                <p className="text-sm text-[#395886] font-semibold text-center">{t("reserve_modal.documents_required")}</p>
+                <p className="text-sm text-[#2E3E41] font-semibold text-center">{t("reserve_modal.documents_required")}</p>
                 {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
                 {docErrors.length > 0 && (
                   <div className="p-3 rounded-lg bg-rose-50 border border-rose-200">
@@ -1112,8 +1112,8 @@ export default function ReservationFlowModal({
                 {!userHasCin && (
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-2">
-                      <IdCard className="w-4 h-4 text-[#395886]" />
-                      <span className="text-[12px] font-bold text-[#395886]">{t("reserve_modal.cin")}</span>
+                      <IdCard className="w-4 h-4 text-[#2E3E41]" />
+                      <span className="text-[12px] font-bold text-[#2E3E41]">{t("reserve_modal.cin")}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <FileUpload label={t("reserve_modal.front")} file={cinRecto} setFile={(f) => { setCinRecto(f); setDocErrors([]); }} inputRef={cinRectoRef} />
@@ -1124,8 +1124,8 @@ export default function ReservationFlowModal({
                 {!userHasPermi && (
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-2">
-                      <FileText className="w-4 h-4 text-[#395886]" />
-                      <span className="text-[12px] font-bold text-[#395886]">{t("reserve_modal.drivers_license")}</span>
+                      <FileText className="w-4 h-4 text-[#2E3E41]" />
+                      <span className="text-[12px] font-bold text-[#2E3E41]">{t("reserve_modal.drivers_license")}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <FileUpload label={t("reserve_modal.front")} file={permiRecto} setFile={(f) => { setPermiRecto(f); setDocErrors([]); }} inputRef={permiRectoRef} />
@@ -1147,7 +1147,7 @@ export default function ReservationFlowModal({
                     return;
                   }
                   handleUploadAndReserve();
-                }} className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity">
+                }} className="w-full h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity">
                   {t("reserve_modal.upload_continue")}
                 </button>
               </motion.div>
@@ -1155,7 +1155,7 @@ export default function ReservationFlowModal({
 
             {step === "twoDrivers" && (
               <motion.div key="twoDrivers" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
-                <p className="text-sm text-[#395886] font-semibold text-center">{t("reserve_modal.two_drivers_info")}</p>
+                <p className="text-sm text-[#2E3E41] font-semibold text-center">{t("reserve_modal.two_drivers_info")}</p>
                 {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
                 {docErrors.length > 0 && (
                   <div className="p-3 rounded-lg bg-rose-50 border border-rose-200">
@@ -1166,15 +1166,15 @@ export default function ReservationFlowModal({
                 )}
                 <div>
                   <div className="flex items-center gap-2 mb-2">
-                    <User className="w-4 h-4 text-[#395886]" />
-                    <span className="text-[12px] font-bold text-[#395886]">Vous ({user?.name})</span>
+                    <User className="w-4 h-4 text-[#2E3E41]" />
+                    <span className="text-[12px] font-bold text-[#2E3E41]">Vous ({user?.name})</span>
                     {(userHasCin && userHasPermi) && <span className="text-[10px] bg-green-100 text-green-700 font-bold px-2 py-0.5 rounded-full">Documents OK</span>}
                   </div>
                   {(!userHasCin || !userHasPermi) && (
-                    <div className="ml-6 border-l-2 border-[#D5DEEF] pl-4 flex flex-col gap-3">
+                    <div className="ml-6 border-l-2 border-[#D5E0E1] pl-4 flex flex-col gap-3">
                       {!userHasCin && (
                         <div>
-                          <span className="text-[10px] font-bold text-[#638ECB] uppercase">{t("reserve_modal.cin")}</span>
+                          <span className="text-[10px] font-bold text-[#00849A] uppercase">{t("reserve_modal.cin")}</span>
                           <div className="grid grid-cols-2 gap-2 mt-1">
                             <FileUpload label={t("reserve_modal.front")} file={cinRecto} setFile={(f) => { setCinRecto(f); setDocErrors([]); }} inputRef={cinRectoRef} />
                             <FileUpload label={t("reserve_modal.back")} file={cinVerso} setFile={(f) => { setCinVerso(f); setDocErrors([]); }} inputRef={cinVersoRef} />
@@ -1183,7 +1183,7 @@ export default function ReservationFlowModal({
                       )}
                       {!userHasPermi && (
                         <div>
-                          <span className="text-[10px] font-bold text-[#638ECB] uppercase">{t("reserve_modal.drivers_license")}</span>
+                          <span className="text-[10px] font-bold text-[#00849A] uppercase">{t("reserve_modal.drivers_license")}</span>
                           <div className="grid grid-cols-2 gap-2 mt-1">
                             <FileUpload label={t("reserve_modal.front")} file={permiRecto} setFile={(f) => { setPermiRecto(f); setDocErrors([]); }} inputRef={permiRectoRef} />
                             <FileUpload label={t("reserve_modal.back")} file={permiVerso} setFile={(f) => { setPermiVerso(f); setDocErrors([]); }} inputRef={permiVersoRef} />
@@ -1193,14 +1193,14 @@ export default function ReservationFlowModal({
                     </div>
                   )}
                 </div>
-                <div className="border-t border-[#D5DEEF]/40 pt-4">
+                <div className="border-t border-[#D5E0E1]/40 pt-4">
                   <div className="flex items-center gap-2 mb-3">
-                    <Users className="w-4 h-4 text-[#395886]" />
-                    <span className="text-[12px] font-bold text-[#395886]">{t("reserve_modal.second_driver")}</span>
+                    <Users className="w-4 h-4 text-[#2E3E41]" />
+                    <span className="text-[12px] font-bold text-[#2E3E41]">{t("reserve_modal.second_driver")}</span>
                   </div>
-                  <div className="flex flex-col gap-3 ml-6 border-l-2 border-[#D5DEEF] pl-4">
+                  <div className="flex flex-col gap-3 ml-6 border-l-2 border-[#D5E0E1] pl-4">
                     <div>
-                      <label className="text-[10px] font-bold text-[#638ECB] uppercase block mb-1">
+                      <label className="text-[10px] font-bold text-[#00849A] uppercase block mb-1">
                         {t("reserve_modal.full_name")}<span className="text-rose-500 ml-0.5">*</span>
                       </label>
                       <input
@@ -1210,10 +1210,10 @@ export default function ReservationFlowModal({
                           setDriver2Name(e.target.value);
                           setTouched((p) => ({ ...p, driver2_name: true }));
                         }}
-                        className={`w-full rounded-lg border bg-white h-10 px-3 text-[13px] text-[#395886] focus:outline-none focus:ring-2 transition-all ${
+                        className={`w-full rounded-lg border bg-white h-10 px-3 text-[13px] text-[#2E3E41] focus:outline-none focus:ring-2 transition-all ${
                           touched["driver2_name"] && !driver2Name.trim()
                             ? "border-rose-300 focus:ring-rose-300/40"
-                            : "border-[#D5DEEF] focus:ring-[#638ECB]/40"
+                            : "border-[#D5E0E1] focus:ring-[#00849A]/40"
                         }`}
                         placeholder="Nom du second conducteur"
                       />
@@ -1222,14 +1222,14 @@ export default function ReservationFlowModal({
                       )}
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-[#638ECB] uppercase">{t("reserve_modal.cin")}</span>
+                      <span className="text-[10px] font-bold text-[#00849A] uppercase">{t("reserve_modal.cin")}</span>
                       <div className="grid grid-cols-2 gap-2 mt-1">
                         <FileUpload label={t("reserve_modal.front")} file={d2CinRecto} setFile={setD2CinRecto} inputRef={d2CinRectoRef} />
                         <FileUpload label={t("reserve_modal.back")} file={d2CinVerso} setFile={setD2CinVerso} inputRef={d2CinVersoRef} />
                       </div>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-[#638ECB] uppercase">{t("reserve_modal.drivers_license")}</span>
+                      <span className="text-[10px] font-bold text-[#00849A] uppercase">{t("reserve_modal.drivers_license")}</span>
                       <div className="grid grid-cols-2 gap-2 mt-1">
                         <FileUpload label={t("reserve_modal.front")} file={d2PermiRecto} setFile={setD2PermiRecto} inputRef={d2PermiRectoRef} />
                         <FileUpload label={t("reserve_modal.back")} file={d2PermiVerso} setFile={setD2PermiVerso} inputRef={d2PermiVersoRef} />
@@ -1251,7 +1251,7 @@ export default function ReservationFlowModal({
                     return;
                   }
                   handleTwoDriversSubmit();
-                }} className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity mt-2">
+                }} className="w-full h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity mt-2">
                   {t("reserve_modal.confirm_extras")}
                 </button>
               </motion.div>
@@ -1260,12 +1260,12 @@ export default function ReservationFlowModal({
             {step === "extras" && (
               <motion.div key="extras" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
                 <div className="text-center">
-                  <Package className="w-8 h-8 text-[#395886] mx-auto mb-2" />
-                  <p className="text-sm text-[#395886] font-semibold">{t("reserve_modal.extras_title")}</p>
+                  <Package className="w-8 h-8 text-[#2E3E41] mx-auto mb-2" />
+                  <p className="text-sm text-[#2E3E41] font-semibold">{t("reserve_modal.extras_title")}</p>
                 </div>
                 {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
                 {extras.length === 0 ? (
-                  <div className="text-center py-6 text-[#638ECB] font-semibold text-sm">{t("reserve_modal.extras_loading")}</div>
+                  <div className="text-center py-6 text-[#00849A] font-semibold text-sm">{t("reserve_modal.extras_loading")}</div>
                 ) : (
                   <div className="flex flex-col gap-2">
                     {extras.map((extra) => {
@@ -1276,12 +1276,12 @@ export default function ReservationFlowModal({
                           type="button"
                           onClick={() => toggleExtra(extra.id)}
                           className={`w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
-                            selected ? "border-[#395886] bg-[#F0F3FA]" : "border-[#D5DEEF] hover:border-[#638ECB]"
+                            selected ? "border-[#2E3E41] bg-[#F2F6F6]" : "border-[#D5E0E1] hover:border-[#00849A]"
                           }`}
                         >
                           <div className="flex items-center gap-3">
                             <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-colors shrink-0 ${
-                              selected ? "bg-[#395886] border-[#395886]" : "border-[#D5DEEF]"
+                              selected ? "bg-[#2E3E41] border-[#2E3E41]" : "border-[#D5E0E1]"
                             }`}>
                               {selected && <CheckCircle className="w-4 h-4 text-white" />}
                             </div>
@@ -1293,9 +1293,9 @@ export default function ReservationFlowModal({
                                 </div>
                               ) : null;
                             })()}
-                            <span className="font-bold text-[#395886] text-sm">{extra.name}</span>
+                            <span className="font-bold text-[#2E3E41] text-sm">{extra.name}</span>
                           </div>
-                          <span className="font-extrabold text-[#395886] text-sm">{extra.price_per_day} DH / jour</span>
+                          <span className="font-extrabold text-[#2E3E41] text-sm">{extra.price_per_day} DH / jour</span>
                         </button>
                       );
                     })}
@@ -1308,7 +1308,7 @@ export default function ReservationFlowModal({
                 )}
                 <button
                   onClick={handleExtrasNext}
-                  className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity mt-2"
+                  className="w-full h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity mt-2"
                 >
                   {t("reserve_modal.confirm_reserve")}
                 </button>
@@ -1318,9 +1318,9 @@ export default function ReservationFlowModal({
             {step === "protection" && (
               <motion.div key="protection" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
                 <div className="text-center">
-                  <Shield className="w-8 h-8 text-[#395886] mx-auto mb-2" />
-                  <p className="text-sm text-[#395886] font-semibold">Compare Protection Levels</p>
-                  <p className="text-[10px] text-[#638ECB] font-semibold">Choose the coverage that fits your needs</p>
+                  <Shield className="w-8 h-8 text-[#2E3E41] mx-auto mb-2" />
+                  <p className="text-sm text-[#2E3E41] font-semibold">Compare Protection Levels</p>
+                  <p className="text-[10px] text-[#00849A] font-semibold">Choose the coverage that fits your needs</p>
                 </div>
                 {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
                 {(() => {
@@ -1358,7 +1358,7 @@ export default function ReservationFlowModal({
                       pricePerDay: goldPerDay,
                       priceTotal: goldPerDay * days,
                       deposit: "5,000 DH",
-                      gradient: "from-[#F39C12] to-amber-600",
+                      gradient: "from-[#A5E65A] to-amber-600",
                       features: [
                         "All Basic benefits",
                         "Deductible reduced by 65%",
@@ -1396,25 +1396,25 @@ export default function ReservationFlowModal({
                             type="button"
                             onClick={() => setProtectionLevel(tier.id)}
                             className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
-                              selected ? "border-[#395886] bg-[#F0F3FA] shadow-md" : "border-[#D5DEEF] hover:border-[#638ECB]"
+                              selected ? "border-[#2E3E41] bg-[#F2F6F6] shadow-md" : "border-[#D5E0E1] hover:border-[#00849A]"
                             }`}
                           >
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
                                 <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-                                  selected ? "bg-[#395886] border-[#395886]" : "border-[#D5DEEF]"
+                                  selected ? "bg-[#2E3E41] border-[#2E3E41]" : "border-[#D5E0E1]"
                                 }`}>
                                   {selected && <div className="w-2 h-2 rounded-full bg-white" />}
                                 </div>
-                                <span className="font-bold text-[#395886] text-sm">{tier.name}</span>
+                                <span className="font-bold text-[#2E3E41] text-sm">{tier.name}</span>
                                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full text-white bg-gradient-to-r ${tier.gradient}`}>
                                   {tier.badge}
                                 </span>
                               </div>
                               <div className="text-right">
-                                <div className="font-extrabold text-[#395886] text-sm">{tier.price}</div>
+                                <div className="font-extrabold text-[#2E3E41] text-sm">{tier.price}</div>
                                 {tier.pricePerDay > 0 && (
-                                  <div className="text-[10px] text-[#638ECB] font-semibold">
+                                  <div className="text-[10px] text-[#00849A] font-semibold">
                                     +{tier.priceTotal} DH total ({days}j)
                                   </div>
                                 )}
@@ -1422,12 +1422,12 @@ export default function ReservationFlowModal({
                             </div>
                             <div className="flex flex-wrap gap-1 mt-2">
                               {tier.features.map((f, i) => (
-                                <span key={i} className="text-[10px] text-[#638ECB] bg-[#F0F3FA] px-2 py-0.5 rounded-full font-semibold">
+                                <span key={i} className="text-[10px] text-[#00849A] bg-[#F2F6F6] px-2 py-0.5 rounded-full font-semibold">
                                   {f}
                                 </span>
                               ))}
                             </div>
-                            <div className="text-[10px] text-[#638ECB] font-semibold mt-2">
+                            <div className="text-[10px] text-[#00849A] font-semibold mt-2">
                               Security Deposit (Caution): {tier.deposit}
                             </div>
                           </button>
@@ -1437,12 +1437,12 @@ export default function ReservationFlowModal({
                   );
                 })()}
                 <div className="flex gap-2 mt-2">
-                  <button onClick={() => setStep("extras")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA] transition-all">
+                  <button onClick={() => setStep("extras")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-bold text-sm hover:bg-[#F2F6F6] transition-all">
                     <ChevronLeft className="w-4 h-4" /> Retour
                   </button>
                   <button
                     onClick={handleProtectionNext}
-                    className="flex-1 h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
+                    className="flex-1 h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
                   >
                     Continuer
                   </button>
@@ -1453,9 +1453,9 @@ export default function ReservationFlowModal({
             {step === "clientInfo" && (
               <motion.div key="clientInfo" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
                 <div className="text-center">
-                  <User className="w-8 h-8 text-[#395886] mx-auto mb-2" />
-                  <p className="text-sm text-[#395886] font-semibold">Informations du locataire</p>
-                  <p className="text-[10px] text-[#638ECB] font-semibold">Remplissez ces informations pour votre première réservation</p>
+                  <User className="w-8 h-8 text-[#2E3E41] mx-auto mb-2" />
+                  <p className="text-sm text-[#2E3E41] font-semibold">Informations du locataire</p>
+                  <p className="text-[10px] text-[#00849A] font-semibold">Remplissez ces informations pour votre première réservation</p>
                 </div>
                 {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
                 <div className="grid grid-cols-2 gap-3">
@@ -1473,13 +1473,13 @@ export default function ReservationFlowModal({
                   <InputField label="Date d'expiration" type="date" value={clientDateExpiration} onChange={(v) => handleClientChange("dateExpiration", v, setClientDateExpiration)} required error={clientErrors["dateExpiration"] && (clientDateExpiration || touched["client_dateExpiration"]) ? clientErrors["dateExpiration"] : ""} />
                 </div>
                 <div className="flex gap-2 mt-2">
-                  <button onClick={() => setStep("protection")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA] transition-all">
+                  <button onClick={() => setStep("protection")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-bold text-sm hover:bg-[#F2F6F6] transition-all">
                     <ChevronLeft className="w-4 h-4" /> Retour
                   </button>
                   <button
                     onClick={handleClientInfoNext}
                     disabled={!isClientInfoValid()}
-                    className="flex-1 h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex-1 h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Continuer
                   </button>
@@ -1490,9 +1490,9 @@ export default function ReservationFlowModal({
             {step === "secondDriverInfo" && (
               <motion.div key="secondDriverInfo" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col gap-4">
                 <div className="text-center">
-                  <Users className="w-8 h-8 text-[#395886] mx-auto mb-2" />
-                  <p className="text-sm text-[#395886] font-semibold">Second conducteur - Détails</p>
-                  <p className="text-[10px] text-[#638ECB] font-semibold">Remplissez tous les champs ou laissez-les tous vides</p>
+                  <Users className="w-8 h-8 text-[#2E3E41] mx-auto mb-2" />
+                  <p className="text-sm text-[#2E3E41] font-semibold">Second conducteur - Détails</p>
+                  <p className="text-[10px] text-[#00849A] font-semibold">Remplissez tous les champs ou laissez-les tous vides</p>
                 </div>
                 {error && <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-[12px] font-semibold text-red-700">{error}</div>}
                 <div className="grid grid-cols-2 gap-3">
@@ -1510,13 +1510,13 @@ export default function ReservationFlowModal({
                   <InputField label="Date d'expiration" type="date" value={sdDateExpiration} onChange={(v) => handleSdChange("dateExpiration", v, setSdDateExpiration)} error={sdErrors["dateExpiration"] && (sdDateExpiration || touched["sd_dateExpiration"]) ? sdErrors["dateExpiration"] : ""} />
                 </div>
                 <div className="flex gap-2 mt-2">
-                  <button onClick={() => setStep("clientInfo")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA] transition-all">
+                  <button onClick={() => setStep("clientInfo")} className="flex items-center gap-1 px-4 h-12 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-bold text-sm hover:bg-[#F2F6F6] transition-all">
                     <ChevronLeft className="w-4 h-4" /> Retour
                   </button>
                   <button
                     onClick={handleSecondDriverNext}
                     disabled={!isSdInfoValid()}
-                    className="flex-1 h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex-1 h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Continuer
                   </button>
@@ -1526,8 +1526,8 @@ export default function ReservationFlowModal({
 
             {step === "reserving" && (
               <motion.div key="reserving" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center gap-4 py-8">
-                <div className="w-10 h-10 border-4 border-[#395886] border-t-transparent rounded-full animate-spin" />
-                <p className="text-sm font-bold text-[#395886]">{t("reserve_modal.reserving")}</p>
+                <div className="w-10 h-10 border-4 border-[#2E3E41] border-t-transparent rounded-full animate-spin" />
+                <p className="text-sm font-bold text-[#2E3E41]">{t("reserve_modal.reserving")}</p>
               </motion.div>
             )}
 
@@ -1536,13 +1536,13 @@ export default function ReservationFlowModal({
                 <div className="w-14 h-14 rounded-full bg-red-100 flex items-center justify-center">
                   <X className="w-7 h-7 text-red-500" />
                 </div>
-                <h3 className="text-lg font-extrabold text-[#395886]">{t("reserve_modal.failed")}</h3>
-                <p className="text-sm text-[#638ECB] text-center leading-relaxed">{error}</p>
+                <h3 className="text-lg font-extrabold text-[#2E3E41]">{t("reserve_modal.failed")}</h3>
+                <p className="text-sm text-[#00849A] text-center leading-relaxed">{error}</p>
                 <div className="w-full flex flex-col gap-2 mt-2">
-                  <button onClick={() => onClose(savedChoice)} className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95">
+                  <button onClick={() => onClose(savedChoice)} className="w-full h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95">
                     {t("reserve_modal.modify_dates")}
                   </button>
-                  <button onClick={() => { setError(null); setStep("protection"); }} className="w-full h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA]">
+                  <button onClick={() => { setError(null); setStep("protection"); }} className="w-full h-12 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-bold text-sm hover:bg-[#F2F6F6]">
                     {t("reserve_modal.retry")}
                   </button>
                 </div>
@@ -1554,13 +1554,13 @@ export default function ReservationFlowModal({
                 <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
                   <CheckCircle className="w-8 h-8 text-green-600" />
                 </div>
-                <h3 className="text-xl font-extrabold text-[#395886]">{t("reserve_modal.success")}</h3>
-                <p className="text-sm text-[#638ECB] text-center">Votre {vehicleName} a été réservé avec succès.</p>
+                <h3 className="text-xl font-extrabold text-[#2E3E41]">{t("reserve_modal.success")}</h3>
+                <p className="text-sm text-[#00849A] text-center">Votre {vehicleName} a été réservé avec succès.</p>
                 <div className="w-full flex flex-col gap-2 mt-2">
-                  <button onClick={() => { onSuccess(); router.push("/MyReservations"); }} className="w-full h-12 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95">
+                  <button onClick={() => { onSuccess(); router.push("/MyReservations"); }} className="w-full h-12 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95">
                     {t("reserve_modal.view_reservations")}
                   </button>
-                  <button onClick={() => onClose(savedChoice)} className="w-full h-12 rounded-xl border border-[#D5DEEF] text-[#395886] font-bold text-sm hover:bg-[#F0F3FA]">
+                  <button onClick={() => onClose(savedChoice)} className="w-full h-12 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-bold text-sm hover:bg-[#F2F6F6]">
                     {t("reserve_modal.continue_exploring")}
                   </button>
                 </div>
@@ -1580,17 +1580,17 @@ export default function ReservationFlowModal({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex flex-col items-center text-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-[#F39C12]/10 flex items-center justify-center">
-                <svg className="w-7 h-7 text-[#F39C12]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+              <div className="w-14 h-14 rounded-full bg-[#A5E65A]/10 flex items-center justify-center">
+                <svg className="w-7 h-7 text-[#4A7C0F] dark:text-[#A5E65A]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
               </div>
-              <h3 className="text-lg font-bold text-[#395886]">Supplément de retour</h3>
-              <p className="text-sm text-[#638ECB]">
+              <h3 className="text-lg font-bold text-[#2E3E41]">Supplément de retour</h3>
+              <p className="text-sm text-[#00849A]">
                 Vous avez sélectionné <strong>{returnLocationName}</strong> comme lieu de retour.
               </p>
               {returnLocationSupplement > 0 ? (
-                <div className="bg-[#F39C12]/10 border border-[#F39C12]/30 rounded-xl px-5 py-3">
-                  <span className="text-2xl font-extrabold text-[#F39C12]">+{returnLocationSupplement} DH</span>
-                  <p className="text-[11px] text-[#638ECB] mt-1">Supplément ajouté au prix total</p>
+                <div className="bg-[#A5E65A]/10 border border-[#A5E65A]/30 rounded-xl px-5 py-3">
+                  <span className="text-2xl font-extrabold text-[#4A7C0F] dark:text-[#A5E65A]">+{returnLocationSupplement} DH</span>
+                  <p className="text-[11px] text-[#00849A] mt-1">Supplément ajouté au prix total</p>
                 </div>
               ) : (
                 <div className="bg-green-50 border border-green-200 rounded-xl px-5 py-3">
@@ -1600,7 +1600,7 @@ export default function ReservationFlowModal({
               <button
                 type="button"
                 onClick={() => setShowSupplementPopup(false)}
-                className="w-full h-11 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
+                className="w-full h-11 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:opacity-95 transition-opacity"
               >
                 Confirmer
               </button>

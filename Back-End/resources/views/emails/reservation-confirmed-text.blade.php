@@ -25,4 +25,4 @@ Total : {{ number_format($reservation->TotalPrice, 2) }} DH
 
 Le contrat de location est joint en pièce jointe.
 
-© {{ date('Y') }} CARFORFAR — Location de voitures à Marrakech
+© {{ date('Y') }} CarHere — Location de voitures à Marrakech

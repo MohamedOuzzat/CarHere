@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
     <meta charset="utf-8">
-    <title>Contrat de Location - CARFORFAR</title>
+    <title>Contrat de Location - CarHere</title>
     <style>
         /* ── Reset & Base ── */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -405,7 +405,7 @@
 
 {{-- ══ WATERMARK ══ --}}
 <div class="watermark">
-    <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+    <img src="{{ $logoBase64 }}" alt="CarHere">
 </div>
 
 {{-- ══ PAGE FRAME ══ --}}
@@ -422,12 +422,12 @@
     {{-- ══ HEADER ══ --}}
     <div class="header">
         <div class="header-logo-cell">
-            <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+            <img src="{{ $logoBase64 }}" alt="CarHere">
         </div>
         <div class="header-title-cell">
             <div class="header-title-fr">CONTRAT DE LOCATION DE VÉHICULE</div>
             <div class="header-title-ar">عقد تأجير سيارة</div>
-            <div class="header-company">CARFORFAR</div>
+            <div class="header-company">CarHere</div>
             <div class="header-meta">
                 Contrat N° :
                 <strong>{{ str_pad($reservation->id, 6, '0', STR_PAD_LEFT) }}</strong>
@@ -438,7 +438,7 @@
             </div>
         </div>
         <div class="header-logo-cell">
-            <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+            <img src="{{ $logoBase64 }}" alt="CarHere">
         </div>
     </div>
 
@@ -826,8 +826,8 @@
         <div class="section-title-ar">في حالة الحادث أو العطل</div>
     </div>
     <div class="bilingual-row">
-        <div class="bil-fr"><span class="bullet">1.</span> Informer immédiatement CARFORFAR</div>
-        <div class="bil-ar">الإبلاغ الفوري عن CARFORFAR <span class="bullet">١.</span></div>
+        <div class="bil-fr"><span class="bullet">1.</span> Informer immédiatement CarHere</div>
+        <div class="bil-ar">الإبلاغ الفوري عن CarHere <span class="bullet">١.</span></div>
     </div>
     <div class="bilingual-row">
         <div class="bil-fr"><span class="bullet">2.</span> Prévenir les autorités compétentes</div>
@@ -906,10 +906,10 @@
     <div class="signatures" style="margin-top:6px;">
         <div class="sig-box">
             <div class="sig-title">
-                <div class="fr">Le Loueur (CARFORFAR)</div>
-                <div class="ar">المؤجر (CARFORFAR)</div>
+                <div class="fr">Le Loueur (CarHere)</div>
+                <div class="ar">المؤجر (CarHere)</div>
             </div>
-            <div class="sig-name">Nom / الاسم : CARFORFAR</div>
+            <div class="sig-name">Nom / الاسم : CarHere</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-hint">Signature / التوقيع</div>
@@ -931,14 +931,14 @@
 
     {{-- ══ FOOTER ══ --}}
     <div class="footer">
-        &copy; {{ date('Y') }} CARFORFAR &mdash; Location de voitures à Marrakech &nbsp;|&nbsp;
+        &copy; {{ date('Y') }} CarHere &mdash; Location de voitures à Marrakech &nbsp;|&nbsp;
         Contrat généré le {{ \Carbon\Carbon::now()->format('d/m/Y \à H:i') }} &nbsp;|&nbsp;
         contact@carforfar.com
     </div>
 
     {{-- ══ FOOTER LOGO ══ --}}
     <div class="footer-logo">
-        <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+        <img src="{{ $logoBase64 }}" alt="CarHere">
     </div>
 
 </div>{{-- /content --}}

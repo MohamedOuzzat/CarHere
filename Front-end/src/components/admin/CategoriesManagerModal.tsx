@@ -106,7 +106,7 @@ export function CategoriesManagerModal({
         <form onSubmit={handleAddCategory} className="flex gap-2">
           <input
             type="text"
-            className="flex-1 rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/40 px-4 py-3 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none transition-all placeholder:text-[#638ECB]/50"
+            className="flex-1 rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/40 px-4 py-3 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none transition-all placeholder:text-[#00849A]/50"
             placeholder="Ajouter une catégorie (ex. Cabriolet)"
             value={newCategoryName}
             onChange={(e) => setNewCategoryName(e.target.value)}
@@ -116,36 +116,36 @@ export function CategoriesManagerModal({
           <button
             type="submit"
             disabled={!newCategoryName.trim() || creating}
-            className="h-[46px] px-5 rounded-xl bg-[#395886] hover:bg-[#395886]/90 disabled:opacity-50 text-white text-sm font-bold transition-all hover:shadow-md cursor-pointer flex items-center gap-1.5 active:scale-95 disabled:hover:shadow-none disabled:active:scale-100"
+            className="h-[46px] px-5 rounded-xl bg-[#2E3E41] hover:bg-[#2E3E41]/90 disabled:opacity-50 text-white text-sm font-bold transition-all hover:shadow-md cursor-pointer flex items-center gap-1.5 active:scale-95 disabled:hover:shadow-none disabled:active:scale-100"
           >
             {creating ? "Ajout..." : "Ajouter"}
           </button>
         </form>
 
         {/* Category List */}
-        <div className="border border-[#D5DEEF]/60 rounded-2xl overflow-hidden bg-white shadow-sm">
-          <div className="px-4 py-3 bg-[#F0F3FA]/40 border-b border-[#D5DEEF]/40 flex justify-between text-xs font-bold text-[#395886] uppercase tracking-wider">
+        <div className="border border-[#D5E0E1]/60 rounded-2xl overflow-hidden bg-white shadow-sm">
+          <div className="px-4 py-3 bg-[#F2F6F6]/40 border-b border-[#D5E0E1]/40 flex justify-between text-xs font-bold text-[#2E3E41] uppercase tracking-wider">
             <span>Nom de la catégorie</span>
             <span>Actions</span>
           </div>
 
-          <div className="divide-y divide-[#D5DEEF]/40 max-h-[350px] overflow-y-auto">
+          <div className="divide-y divide-[#D5E0E1]/40 max-h-[350px] overflow-y-auto">
             {categories.length === 0 ? (
-              <div className="px-4 py-8 text-center text-sm font-bold text-[#638ECB]/70">
+              <div className="px-4 py-8 text-center text-sm font-bold text-[#00849A]/70">
                 {t("admin.no_categories")}
               </div>
             ) : (
               categories.map((category) => (
                 <div
                   key={category.id}
-                  className="px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#F0F3FA]/20 transition-all duration-150"
+                  className="px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#F2F6F6]/20 transition-all duration-150"
                 >
                   {editingId === category.id ? (
                     /* Edit mode */
                     <div className="flex-1 flex gap-2">
                       <input
                         type="text"
-                        className="flex-1 rounded-lg border border-[#638ECB] px-3 py-1.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] outline-none"
+                        className="flex-1 rounded-lg border border-[#00849A] px-3 py-1.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] outline-none"
                         value={editingName}
                         onChange={(e) => setEditingName(e.target.value)}
                         required
@@ -170,7 +170,7 @@ export function CategoriesManagerModal({
                     /* Display mode */
                     <>
                       <div className="flex items-center gap-2.5">
-                        <span className="h-6 px-2 rounded bg-[#D5DEEF] text-[#395886] text-[10px] font-bold flex items-center justify-center">
+                        <span className="h-6 px-2 rounded bg-[#D5E0E1] text-[#2E3E41] text-[10px] font-bold flex items-center justify-center">
                           #{category.id}
                         </span>
                         <span className="text-sm font-bold text-slate-800">
@@ -185,7 +185,7 @@ export function CategoriesManagerModal({
                             setEditingId(category.id);
                             setEditingName(category.name);
                           }}
-                          className="p-2 rounded-lg text-[#638ECB] hover:text-[#395886] hover:bg-[#F0F3FA] transition-all cursor-pointer"
+                          className="p-2 rounded-lg text-[#00849A] hover:text-[#2E3E41] hover:bg-[#F2F6F6] transition-all cursor-pointer"
                           aria-label={t("admin.edit_category_aria")}
                         >
                           <svg

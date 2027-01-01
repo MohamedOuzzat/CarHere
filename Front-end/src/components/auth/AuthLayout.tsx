@@ -24,7 +24,7 @@ export function AuthLayout({
 }) {
   const pathname = usePathname();
   return (
-    <div className="relative min-h-screen w-full text-[#395886] overflow-hidden">
+    <div className="relative min-h-screen w-full text-[#2E3E41] overflow-hidden">
       {/* Full-page cinematic background (sits behind everything) */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -36,7 +36,7 @@ export function AuthLayout({
       />
       {/* Soft wash (lighter to preserve sky clarity) */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#F0F3FA]/0 via-[#F0F3FA]/5 to-[#F0F3FA]/10"
+        className="absolute inset-0 bg-gradient-to-r from-[#F2F6F6]/0 via-[#F2F6F6]/5 to-[#F2F6F6]/10"
         aria-hidden="true"
       />
 

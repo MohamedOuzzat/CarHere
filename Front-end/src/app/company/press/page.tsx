@@ -68,12 +68,12 @@ export default function PressPage() {
   const featured = press[0];
 
   return (
-    <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
+    <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] transition-colors duration-500">
       {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#111A1C] via-[#111A1C] to-[#111A1C]">
         <div className="absolute inset-0">
           <div className="absolute -top-20 -right-20 w-[500px] h-[500px] rounded-full bg-white/[0.03] blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-[#638ECB]/10 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-[#00849A]/10 blur-3xl" />
         </div>
         <div className="relative max-w-6xl mx-auto px-6 py-20 md:py-28">
           <motion.div
@@ -86,16 +86,16 @@ export default function PressPage() {
                 <Newspaper className="w-7 h-7 text-white" />
               </div>
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#FF7B00] text-[10px] font-bold uppercase tracking-wider mb-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#4A7C0F] dark:text-[#A5E65A] text-[10px] font-bold uppercase tracking-wider mb-1">
                   <TrendingUp className="w-3 h-3" />
                   <span>{t("press.badge")}</span>
                 </div>
-                <h1 className="text-4xl md:text-5xl font-extrabold text-[#FF7B00]">
-                  {t("press.title")} <span className="text-[#FF7B00]">{t("press.accent")}</span>
+                <h1 className="text-4xl md:text-5xl font-extrabold text-[#4A7C0F] dark:text-[#A5E65A]">
+                  {t("press.title")} <span className="text-[#4A7C0F] dark:text-[#A5E65A]">{t("press.accent")}</span>
                 </h1>
               </div>
             </div>
-            <p className="text-[#FF7B00] text-lg max-w-2xl leading-relaxed">
+            <p className="text-[#4A7C0F] dark:text-[#A5E65A] text-lg max-w-2xl leading-relaxed">
               {t("press.hero_desc")}
             </p>
           </motion.div>
@@ -109,9 +109,9 @@ export default function PressPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="bg-white dark:bg-[#0f1729] rounded-3xl shadow-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/60 relative overflow-hidden group"
+            className="bg-white dark:bg-[#1A2527] rounded-3xl shadow-xl border border-[#D5E0E1]/40 dark:border-[#253235]/60 relative overflow-hidden group"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#F39C12]/5 to-transparent dark:from-[#F39C12]/10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#A5E65A]/5 to-transparent dark:from-[#A5E65A]/10" />
             {featured.featured_image && (
               <div className="relative h-48 md:h-56 w-full overflow-hidden">
                 <NextImage
@@ -124,25 +124,25 @@ export default function PressPage() {
               </div>
             )}
             <div className="relative flex flex-col md:flex-row md:items-center gap-6 p-6 md:p-8">
-              <div className="w-16 h-16 rounded-2xl bg-[#F39C12]/10 dark:bg-[#F39C12]/20 flex items-center justify-center shrink-0">
-                <Award className="w-8 h-8 text-[#F39C12]" />
+              <div className="w-16 h-16 rounded-2xl bg-[#A5E65A]/10 dark:bg-[#A5E65A]/20 flex items-center justify-center shrink-0">
+                <Award className="w-8 h-8 text-[#4A7C0F] dark:text-[#A5E65A]" />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F39C12]/10 text-[#F39C12] text-[10px] font-bold uppercase">{t("press.featured")}</span>
-                  <span className="text-xs text-[#638ECB] dark:text-[#94A3B8]">{featured.published_at ? formatDate(featured.published_at) : ""}</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#A5E65A]/10 text-[#4A7C0F] dark:text-[#A5E65A] text-[10px] font-bold uppercase">{t("press.featured")}</span>
+                  <span className="text-xs text-[#00849A] dark:text-[#94A3B8]">{featured.published_at ? formatDate(featured.published_at) : ""}</span>
                 </div>
-                <h2 className="text-xl md:text-2xl font-bold text-[#395886] dark:text-[#D5DEEF] group-hover:text-[#F39C12] transition-colors">
+                <h2 className="text-xl md:text-2xl font-bold text-[#2E3E41] dark:text-[#D5E0E1] group-hover:text-[#A5E65A] transition-colors">
                   {featured.title}
                 </h2>
-                <p className="text-sm text-[#638ECB] dark:text-[#94A3B8] mt-2 max-w-2xl">
+                <p className="text-sm text-[#00849A] dark:text-[#94A3B8] mt-2 max-w-2xl">
                   {featured.excerpt}
                 </p>
               </div>
               <motion.button
                 whileHover={{ x: 4 }}
                 onClick={() => router.push(`/company/press/${featured.slug}`)}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#395886] hover:bg-[#2b4c7e] text-white text-sm font-bold transition-all shrink-0"
+                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#2E3E41] hover:bg-[#3F5558] text-white text-sm font-bold transition-all shrink-0"
               >
                 <span>{t("press.read_full")}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -161,10 +161,10 @@ export default function PressPage() {
           className="flex items-center justify-between mb-10"
         >
           <div>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("press.latest_title")}</h2>
-            <p className="text-sm text-[#638ECB] dark:text-[#94A3B8] mt-1">{t("press.latest_desc")}</p>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">{t("press.latest_title")}</h2>
+            <p className="text-sm text-[#00849A] dark:text-[#94A3B8] mt-1">{t("press.latest_desc")}</p>
           </div>
-          <div className="hidden md:flex items-center gap-2 text-xs text-[#638ECB] dark:text-[#94A3B8]">
+          <div className="hidden md:flex items-center gap-2 text-xs text-[#00849A] dark:text-[#94A3B8]">
             <Download className="w-3.5 h-3.5" />
             <span>{t("press.subscribe")}</span>
           </div>
@@ -172,11 +172,11 @@ export default function PressPage() {
 
         {loading ? (
           <div className="flex justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-[#395886] dark:text-[#D5DEEF]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#2E3E41] dark:text-[#D5E0E1]" />
           </div>
         ) : press.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-[#638ECB] dark:text-[#94A3B8]">{t("admin.no_press")}</p>
+            <p className="text-[#00849A] dark:text-[#94A3B8]">{t("admin.no_press")}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -194,16 +194,16 @@ export default function PressPage() {
                   transition={{ duration: 0.4, delay: i * 0.06 }}
                   whileHover={{ x: 4 }}
                   onClick={() => router.push(`/company/press/${item.slug}`)}
-                  className="group flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-2xl bg-white dark:bg-[#0f1729] border border-[#D5DEEF]/30 dark:border-[#1e293b]/60 hover:shadow-lg hover:border-[#F39C12]/30 dark:hover:border-[#F39C12]/30 transition-all duration-300 cursor-pointer"
+                  className="group flex flex-col md:flex-row md:items-center gap-4 p-5 rounded-2xl bg-white dark:bg-[#1A2527] border border-[#D5E0E1]/30 dark:border-[#253235]/60 hover:shadow-lg hover:border-[#A5E65A]/30 dark:hover:border-[#A5E65A]/30 transition-all duration-300 cursor-pointer"
                 >
                   <div className="hidden md:flex flex-col items-center min-w-[60px]">
-                    <span className="text-2xl font-extrabold text-[#395886] dark:text-[#D5DEEF]">
+                    <span className="text-2xl font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">
                       {day}
                     </span>
-                    <span className="text-[10px] font-semibold text-[#638ECB] dark:text-[#94A3B8] uppercase tracking-wider">
+                    <span className="text-[10px] font-semibold text-[#00849A] dark:text-[#94A3B8] uppercase tracking-wider">
                       {month}
                     </span>
-                    <span className="text-[10px] font-semibold text-[#638ECB] dark:text-[#94A3B8]">
+                    <span className="text-[10px] font-semibold text-[#00849A] dark:text-[#94A3B8]">
                       {year}
                     </span>
                   </div>
@@ -222,25 +222,25 @@ export default function PressPage() {
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1 md:hidden">
-                      <Calendar className="w-3 h-3 text-[#638ECB] dark:text-[#94A3B8]" />
-                      <span className="text-xs text-[#638ECB] dark:text-[#94A3B8]">{item.published_at ? formatDate(item.published_at) : ""}</span>
+                      <Calendar className="w-3 h-3 text-[#00849A] dark:text-[#94A3B8]" />
+                      <span className="text-xs text-[#00849A] dark:text-[#94A3B8]">{item.published_at ? formatDate(item.published_at) : ""}</span>
                     </div>
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F0F3FA] dark:bg-[#1e293b] text-[#395886]/70 dark:text-[#94A3B8]">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#F2F6F6] dark:bg-[#253235] text-[#2E3E41]/70 dark:text-[#94A3B8]">
                         {item.category && catKeys[item.category] ? t(catKeys[item.category]) : item.category}
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-[#395886] dark:text-[#D5DEEF] group-hover:text-[#F39C12] transition-colors line-clamp-1">
+                    <h3 className="text-base font-bold text-[#2E3E41] dark:text-[#D5E0E1] group-hover:text-[#A5E65A] transition-colors line-clamp-1">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-[#638ECB] dark:text-[#94A3B8] mt-1 line-clamp-2">{item.excerpt}</p>
+                    <p className="text-sm text-[#00849A] dark:text-[#94A3B8] mt-1 line-clamp-2">{item.excerpt}</p>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       onClick={() => router.push(`/company/press/${item.slug}`)}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F0F3FA] dark:bg-[#1e293b] text-[#395886]/70 dark:text-[#94A3B8] hover:text-[#395886] dark:hover:text-[#D5DEEF] text-xs font-bold transition-all"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F2F6F6] dark:bg-[#253235] text-[#2E3E41]/70 dark:text-[#94A3B8] hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] text-xs font-bold transition-all"
                     >
                       <span>{t("press.read")}</span>
                       <ArrowRight className={`w-3 h-3 ${isRtl ? "rotate-180" : ""}`} />
@@ -262,12 +262,12 @@ export default function PressPage() {
             viewport={{ once: true }}
             className="text-center mb-10"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#395886]/10 dark:bg-[#D5DEEF]/10 text-[#395886] dark:text-[#F39C12] text-xs font-semibold mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#2E3E41]/10 dark:bg-[#D5E0E1]/10 text-[#2E3E41] dark:text-[#A5E65A] text-xs font-semibold mb-4">
               <Download className="w-3.5 h-3.5" />
               <span>{t("press.kit_title")}</span>
             </div>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("press.kit_title")}</h2>
-            <p className="text-sm text-[#638ECB] dark:text-[#94A3B8] mt-2">{t("press.kit_desc")}</p>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">{t("press.kit_title")}</h2>
+            <p className="text-sm text-[#00849A] dark:text-[#94A3B8] mt-2">{t("press.kit_desc")}</p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-5">
@@ -282,14 +282,14 @@ export default function PressPage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
                   whileHover={{ y: -4 }}
-                  className="bg-white dark:bg-[#0f1729] rounded-2xl p-6 text-left border border-[#D5DEEF]/40 dark:border-[#1e293b]/60 hover:shadow-xl hover:border-[#F39C12]/30 dark:hover:border-[#F39C12]/30 transition-all duration-300 group"
+                  className="bg-white dark:bg-[#1A2527] rounded-2xl p-6 text-left border border-[#D5E0E1]/40 dark:border-[#253235]/60 hover:shadow-xl hover:border-[#A5E65A]/30 dark:hover:border-[#A5E65A]/30 transition-all duration-300 group"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#F0F3FA] dark:bg-[#1e293b] flex items-center justify-center text-[#395886] dark:text-[#D5DEEF] mb-4 group-hover:bg-[#F39C12] group-hover:text-white transition-all duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-[#F2F6F6] dark:bg-[#253235] flex items-center justify-center text-[#2E3E41] dark:text-[#D5E0E1] mb-4 group-hover:bg-[#A5E65A] group-hover:text-white transition-all duration-300">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-[#395886] dark:text-[#D5DEEF] mb-1">{t(item.labelKey)}</h3>
-                  <p className="text-xs text-[#638ECB] dark:text-[#94A3B8]">{t(item.descKey)}</p>
-                  <div className="flex items-center gap-1 mt-4 text-[#F39C12] text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                  <h3 className="text-base font-bold text-[#2E3E41] dark:text-[#D5E0E1] mb-1">{t(item.labelKey)}</h3>
+                  <p className="text-xs text-[#00849A] dark:text-[#94A3B8]">{t(item.descKey)}</p>
+                  <div className="flex items-center gap-1 mt-4 text-[#4A7C0F] dark:text-[#A5E65A] text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
                     <span>{t("press.download")}</span>
                     <Download className="w-3 h-3" />
                   </div>
@@ -306,13 +306,13 @@ export default function PressPage() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-xs font-bold uppercase tracking-[0.15em] text-[#638ECB] dark:text-[#94A3B8] mb-8"
+          className="text-xs font-bold uppercase tracking-[0.15em] text-[#00849A] dark:text-[#94A3B8] mb-8"
         >
           {t("press.as_featured")}
         </motion.p>
         <div className="flex flex-wrap justify-center gap-x-12 gap-y-6 opacity-40 dark:opacity-30">
           {["Le Matin", "Hespress", "Médias24", "TelQuel", "Le Desk", "Challenge"].map((pub) => (
-            <span key={pub} className="text-lg font-extrabold text-[#395886] dark:text-[#D5DEEF] tracking-tight">
+            <span key={pub} className="text-lg font-extrabold text-[#2E3E41] dark:text-[#D5E0E1] tracking-tight">
               {pub}
             </span>
           ))}

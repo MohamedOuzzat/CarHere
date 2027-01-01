@@ -46,14 +46,14 @@ export default function StatsSection() {
   };
 
   return (
-    <section className="bg-[#395886] dark:bg-[#0b1121] py-24 px-8 relative overflow-hidden transition-colors duration-500">
+    <section className="bg-[#2E3E41] dark:bg-[#0E1719] py-24 px-8 relative overflow-hidden transition-colors duration-500">
       {/* Decorative elements */}
       <div
-        className="absolute -top-32 -right-32 w-96 h-96 rounded-full border border-[#638ECB]/20 dark:border-[#638ECB]/10"
+        className="absolute -top-32 -right-32 w-96 h-96 rounded-full border border-[#00849A]/20 dark:border-[#00849A]/10"
         style={{ animation: 'spin-slow 80s linear infinite' }}
       />
       <div
-        className="absolute -bottom-48 -left-48 w-[500px] h-[500px] rounded-full border border-[#F39C12]/10 dark:border-[#F39C12]/5"
+        className="absolute -bottom-48 -left-48 w-[500px] h-[500px] rounded-full border border-[#A5E65A]/10 dark:border-[#A5E65A]/5"
         style={{ animation: 'spin-slow 60s linear infinite reverse' }}
       />
       <div className="absolute inset-0" style={{ background: '#666A6D' }} />
@@ -70,19 +70,19 @@ export default function StatsSection() {
             >
               <m.div
                 whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white/5 border border-white/10 mb-5 transition-all duration-500 group-hover:bg-[#F39C12]/20 group-hover:border-[#F39C12]/30 group-hover:shadow-[0_0_30px_rgba(243,156,18,0.15)]"
+                className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white/5 border border-white/10 mb-5 transition-all duration-500 group-hover:bg-[#A5E65A]/20 group-hover:border-[#A5E65A]/30 group-hover:shadow-[0_0_30px_rgba(165,230,90,0.15)]"
               >
                 <m.span
                   initial={{ opacity: 0, scale: 0.5 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: i * 0.15 + 0.2 }}
-                  className="text-3xl md:text-4xl font-black text-[#F39C12] block"
+                  className="text-3xl md:text-4xl font-black text-[#A5E65A] block"
                 >
                   {getStatValue(stat.valueKey)}
                 </m.span>
               </m.div>
-              <span className="text-sm text-[#D5DEEF] font-medium block transition-colors duration-300 group-hover:text-white">{getStatLabel(stat)}</span>
+              <span className="text-sm text-[#D5E0E1] font-medium block transition-colors duration-300 group-hover:text-white">{getStatLabel(stat)}</span>
             </m.div>
           ))}
         </div>

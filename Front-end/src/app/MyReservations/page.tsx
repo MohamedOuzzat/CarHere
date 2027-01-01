@@ -106,7 +106,7 @@ function ParticlesComponent() {
       {data.map((d) => (
         <motion.div
           key={d.id}
-          className="absolute rounded-full bg-white/10 dark:bg-[#F39C12]/10"
+          className="absolute rounded-full bg-white/10 dark:bg-[#A5E65A]/10"
           style={{ left: `${d.x}%`, top: `${d.y}%`, width: d.size, height: d.size }}
           animate={{ y: [0, -30, 0], opacity: [0.3, 0.8, 0.3] }}
           transition={{ duration: d.duration, repeat: Infinity, delay: d.delay, ease: "easeInOut" }}
@@ -196,14 +196,14 @@ const StatCard = memo(function StatCard({ icon, label, value, gradient, delay, m
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className="relative group"
     >
-      <div className="absolute inset-0 bg-white/40 dark:bg-[#0f1729]/40 rounded-2xl blur-xl" />
-      <div className="relative rounded-2xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-white/70 dark:bg-[#0f1729]/80 backdrop-blur-xl p-5 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500">
+      <div className="absolute inset-0 bg-white/40 dark:bg-[#1A2527]/40 rounded-2xl blur-xl" />
+      <div className="relative rounded-2xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 bg-white/70 dark:bg-[#1A2527]/80 backdrop-blur-xl p-5 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500">
         <div className="flex items-end justify-between mb-3">
           <div className="flex items-center gap-2.5">
             <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${gradient} shadow-lg shadow-black/10 shrink-0`}>
               {icon}
             </div>
-            <span className="text-[11px] font-extrabold text-[#638ECB] dark:text-[#94A3B8] uppercase tracking-[0.12em] leading-tight">{label}</span>
+            <span className="text-[11px] font-extrabold text-[#00849A] dark:text-[#94A3B8] uppercase tracking-[0.12em] leading-tight">{label}</span>
           </div>
           <div className="flex items-end gap-[3px] h-10">
             {STAT_BARS.map((h, i) => (
@@ -212,7 +212,7 @@ const StatCard = memo(function StatCard({ icon, label, value, gradient, delay, m
                 initial={prefersReducedMotion ? { height: `${h * 40}px` } : { height: 0 }}
                 animate={{ height: `${h * 40}px` }}
                 transition={{ duration: 0.6, delay: delay + 0.3 + i * 0.05, ease: "easeOut" }}
-                className="w-[3px] rounded-full bg-[#D5DEEF]/50 dark:bg-[#1e293b]/70"
+                className="w-[3px] rounded-full bg-[#D5E0E1]/50 dark:bg-[#253235]/70"
               />
             ))}
             <motion.div
@@ -225,11 +225,11 @@ const StatCard = memo(function StatCard({ icon, label, value, gradient, delay, m
         </div>
 
         <div className="flex items-baseline justify-between">
-          <div className="text-[28px] font-black text-[#395886] dark:text-[#D5DEEF] tabular-nums leading-none">{value}</div>
+          <div className="text-[28px] font-black text-[#2E3E41] dark:text-[#D5E0E1] tabular-nums leading-none">{value}</div>
           <div className={`flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${
             value > 0
               ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40"
-              : "text-[#638ECB] dark:text-[#94A3B8] bg-[#F0F3FA] dark:bg-[#1e293b]/60"
+              : "text-[#00849A] dark:text-[#94A3B8] bg-[#F2F6F6] dark:bg-[#253235]/60"
           }`}>
             {value > 0 && (
               <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14l5-5 5 5H7z"/></svg>
@@ -239,7 +239,7 @@ const StatCard = memo(function StatCard({ icon, label, value, gradient, delay, m
         </div>
 
         {maxValue && maxValue > 0 && (
-          <div className="mt-3 h-1.5 rounded-full bg-[#F0F3FA] dark:bg-[#1e293b]/60 overflow-hidden">
+          <div className="mt-3 h-1.5 rounded-full bg-[#F2F6F6] dark:bg-[#253235]/60 overflow-hidden">
             <motion.div
               initial={prefersReducedMotion ? { width: `${(value / maxValue) * 100}%` } : { width: 0 }}
               animate={{ width: `${(value / maxValue) * 100}%` }}
@@ -296,14 +296,14 @@ const ReservationCard = memo(function ReservationCard({
       initial={prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative rounded-2xl border border-[#D5DEEF]/50 dark:border-[#1e293b]/70 bg-white dark:bg-[#0f1729]/90 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-xl dark:hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-500 ${config.glow} overflow-hidden`}
+      className={`group relative rounded-2xl border border-[#D5E0E1]/50 dark:border-[#253235]/70 bg-white dark:bg-[#1A2527]/90 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] hover:shadow-xl dark:hover:shadow-[0_20px_60px_rgba(0,0,0,0.4)] transition-all duration-500 ${config.glow} overflow-hidden`}
     >
       <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${config.border.replace("border-l-", "bg-")} rounded-r-md`} />
       <div className={`absolute -top-20 -right-20 w-40 h-40 rounded-full bg-gradient-to-br ${config.border === "border-l-emerald-500" ? "from-emerald-500/5" : config.border === "border-l-rose-500" ? "from-rose-500/5" : config.border === "border-l-amber-400" ? "from-amber-400/5" : "from-slate-400/5"} to-transparent pointer-events-none blur-2xl`} />
 
       <div className="p-5 pl-7 flex flex-col sm:flex-row sm:items-center gap-4 relative z-10">
         <div className="flex items-center gap-4 min-w-0 flex-1">
-          <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-[#F0F3FA] dark:bg-[#1e293b]/60 shrink-0 ring-2 ring-[#D5DEEF]/30 dark:ring-[#1e293b]/80 group-hover:ring-[#638ECB]/30 dark:group-hover:ring-[#638ECB]/20 transition-all">
+          <div className="relative w-16 h-16 rounded-xl overflow-hidden bg-[#F2F6F6] dark:bg-[#253235]/60 shrink-0 ring-2 ring-[#D5E0E1]/30 dark:ring-[#253235]/80 group-hover:ring-[#00849A]/30 dark:group-hover:ring-[#00849A]/20 transition-all">
             <CardImage
               src={vehicleImage(res)}
               alt={vehicleName(res, t("vehicle.default_name"))}
@@ -313,24 +313,24 @@ const ReservationCard = memo(function ReservationCard({
 
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-0.5">
-              <h3 className={`text-base font-extrabold truncate ${cancelled ? "text-gray-500 dark:text-[#64748b]" : "text-[#395886] dark:text-[#D5DEEF]"}`}>
+              <h3 className={`text-base font-extrabold truncate ${cancelled ? "text-gray-500 dark:text-[#64748b]" : "text-[#2E3E41] dark:text-[#D5E0E1]"}`}>
                 {vehicleName(res, t("vehicle.default_name"))}
               </h3>
-              <span className="text-[11px] font-bold text-[#638ECB]/60 dark:text-[#94A3B8]/60 bg-[#F0F3FA] dark:bg-[#1e293b]/60 px-2 py-0.5 rounded-md shrink-0">
+              <span className="text-[11px] font-bold text-[#00849A]/60 dark:text-[#94A3B8]/60 bg-[#F2F6F6] dark:bg-[#253235]/60 px-2 py-0.5 rounded-md shrink-0">
                 {refCode(res)}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#395886] dark:text-[#D5DEEF]">
-                <Calendar className="w-3.5 h-3.5 text-[#638ECB] dark:text-[#94A3B8]" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1]">
+                <Calendar className="w-3.5 h-3.5 text-[#00849A] dark:text-[#94A3B8]" />
                 <span>{formatDateStr(res.pickup_date)}</span>
-                {res.date_heure_depart && <span className="text-[#638ECB] dark:text-[#94A3B8]">{new Date(res.date_heure_depart).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}
-                <ArrowRight className="w-3 h-3 text-[#638ECB]/40 dark:text-[#94A3B8]/40" />
+                {res.date_heure_depart && <span className="text-[#00849A] dark:text-[#94A3B8]">{new Date(res.date_heure_depart).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}
+                <ArrowRight className="w-3 h-3 text-[#00849A]/40 dark:text-[#94A3B8]/40" />
                 <span>{formatDateStr(res.dropoff_date)}</span>
-                {res.date_heure_retour && <span className="text-[#638ECB] dark:text-[#94A3B8]">{new Date(res.date_heure_retour).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}
+                {res.date_heure_retour && <span className="text-[#00849A] dark:text-[#94A3B8]">{new Date(res.date_heure_retour).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>}
               </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#395886] dark:text-[#D5DEEF]">
-                <DollarSign className="w-3.5 h-3.5 text-[#638ECB] dark:text-[#94A3B8]" />
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1]">
+                <DollarSign className="w-3.5 h-3.5 text-[#00849A] dark:text-[#94A3B8]" />
                 {cancelled ? "0,00 DH" : `${Number(res.total_price).toLocaleString(locale)} DH`}
               </div>
             </div>
@@ -348,7 +348,7 @@ const ReservationCard = memo(function ReservationCard({
             <>
                 <ShimmerButton
                   onClick={() => onShowDetails(res)}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F39C12] to-[#e08e0b] dark:from-amber-500 dark:to-amber-700 text-white text-xs font-extrabold tracking-wider shadow-md shadow-[#F39C12]/20 hover:shadow-lg hover:shadow-[#F39C12]/30 transition-all"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#A5E65A] to-[#8FCF45] dark:from-amber-500 dark:to-amber-700 text-[#1D2B2E] text-xs font-extrabold tracking-wider shadow-md shadow-[#A5E65A]/20 hover:shadow-lg hover:shadow-[#A5E65A]/30 transition-all"
               >
                 {t("reservations.details_button")}
               </ShimmerButton>
@@ -367,14 +367,14 @@ const ReservationCard = memo(function ReservationCard({
             <>
               <ShimmerButton
                 onClick={() => onBookAgain(res.vehicle?.id ?? res.id)}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#F39C12] to-[#e08e0b] dark:from-amber-500 dark:to-amber-700 text-white text-xs font-extrabold tracking-wider shadow-md shadow-[#F39C12]/20 hover:shadow-lg hover:shadow-[#F39C12]/30 transition-all"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#A5E65A] to-[#8FCF45] dark:from-amber-500 dark:to-amber-700 text-[#1D2B2E] text-xs font-extrabold tracking-wider shadow-md shadow-[#A5E65A]/20 hover:shadow-lg hover:shadow-[#A5E65A]/30 transition-all"
               >
                 {t("reservations.rebook_button")}
               </ShimmerButton>
               <motion.button
                 whileHover={prefersReducedMotion ? {} : { scale: 1.04 }}
                 whileTap={prefersReducedMotion ? {} : { scale: 0.96 }}
-                className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#1e293b]/60 text-[#475569] dark:text-[#94A3B8] text-xs font-extrabold border border-[#D5DEEF] dark:border-[#1e293b]/80 hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/40 transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-white dark:bg-[#253235]/60 text-[#475569] dark:text-[#94A3B8] text-xs font-extrabold border border-[#D5E0E1] dark:border-[#253235]/80 hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00849A]/40 transition-all cursor-pointer"
               >
                 {t("reservations.receipt_button")}
               </motion.button>
@@ -406,11 +406,11 @@ const FilterDropdown = memo(function FilterDropdown({ filter, onChange }: { filt
         onClick={() => setOpen(!open)}
         aria-label={labels[filter]}
         aria-expanded={open}
-        className="flex items-center gap-2.5 bg-white/80 dark:bg-[#0f1729]/80 backdrop-blur-sm border border-[#D5DEEF]/60 dark:border-[#1e293b]/70 rounded-xl px-5 py-2.5 text-sm font-bold text-[#395886] dark:text-[#D5DEEF] hover:bg-white dark:hover:bg-[#0f1729]/90 hover:border-[#638ECB]/30 dark:hover:border-[#638ECB]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/40 transition-all shadow-sm"
+        className="flex items-center gap-2.5 bg-white/80 dark:bg-[#1A2527]/80 backdrop-blur-sm border border-[#D5E0E1]/60 dark:border-[#253235]/70 rounded-xl px-5 py-2.5 text-sm font-bold text-[#2E3E41] dark:text-[#D5E0E1] hover:bg-white dark:hover:bg-[#1A2527]/90 hover:border-[#00849A]/30 dark:hover:border-[#00849A]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00849A]/40 transition-all shadow-sm"
       >
-        <Clock className="w-4 h-4 text-[#638ECB] dark:text-[#94A3B8]" />
+        <Clock className="w-4 h-4 text-[#00849A] dark:text-[#94A3B8]" />
         <span>{labels[filter]}</span>
-        <svg className={`w-3.5 h-3.5 text-[#638ECB] dark:text-[#94A3B8] transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+        <svg className={`w-3.5 h-3.5 text-[#00849A] dark:text-[#94A3B8] transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
         </svg>
       </motion.button>
@@ -421,7 +421,7 @@ const FilterDropdown = memo(function FilterDropdown({ filter, onChange }: { filt
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute right-0 top-full mt-2 bg-white/90 dark:bg-[#0f1729]/90 backdrop-blur-xl border border-[#D5DEEF]/60 dark:border-[#1e293b]/70 rounded-xl shadow-xl shadow-black/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-1.5 flex flex-col gap-0.5 z-20 min-w-[180px]"
+            className="absolute right-0 top-full mt-2 bg-white/90 dark:bg-[#1A2527]/90 backdrop-blur-xl border border-[#D5E0E1]/60 dark:border-[#253235]/70 rounded-xl shadow-xl shadow-black/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-1.5 flex flex-col gap-0.5 z-20 min-w-[180px]"
             role="menu"
           >
             {(["all", "en_attente", "confirmée", "terminée", "annulée"] as const).map((opt) => (
@@ -429,10 +429,10 @@ const FilterDropdown = memo(function FilterDropdown({ filter, onChange }: { filt
                 key={opt}
                 role="menuitem"
                 onClick={() => { onChange(opt); setOpen(false); }}
-                className={`text-left px-4 py-2.5 rounded-lg text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/40 focus-visible:ring-inset ${
+                className={`text-left px-4 py-2.5 rounded-lg text-sm font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00849A]/40 focus-visible:ring-inset ${
                   filter === opt
-                    ? "bg-gradient-to-r from-[#395886] to-[#2b4c7e] dark:from-[#F39C12] dark:to-[#d68910] text-white dark:text-[#0f1729] shadow-md"
-                    : "text-[#395886] dark:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/60"
+                    ? "bg-gradient-to-r from-[#2E3E41] to-[#3F5558] dark:from-[#A5E65A] dark:to-[#8FCF45] text-white dark:text-[#1A2527] shadow-md"
+                    : "text-[#2E3E41] dark:text-[#D5E0E1] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/60"
                 }`}
               >
                 {labels[opt]}
@@ -653,13 +653,13 @@ export default function BookingHistoryPage() {
 
   return (
     <RequireClient>
-      <main className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
+      <main className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] transition-colors duration-500">
         {/* Premium Header */}
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#111A1C] via-[#111A1C] to-[#111A1C]">
           <Particles />
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" aria-hidden="true" />
           <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" aria-hidden="true" />
-          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" aria-hidden="true" />
+          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#00849A]/10 blur-3xl -translate-x-1/4 translate-y-1/3" aria-hidden="true" />
           <div className="relative max-w-7xl mx-auto px-6 py-14">
             <BackButton />
             <motion.div
@@ -671,24 +671,24 @@ export default function BookingHistoryPage() {
                 <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                   <Car className="w-5 h-5 text-white" />
                 </div>
-                <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("reservations.dashboard")}</span>
+                <span className="text-[#4A7C0F] dark:text-[#A5E65A] text-sm font-bold uppercase tracking-[0.2em]">{t("reservations.dashboard")}</span>
               </div>
-              <h1 className="text-4xl md:text-5xl font-black text-[#FF7B00] tracking-tight leading-tight">
+              <h1 className="text-4xl md:text-5xl font-black text-[#4A7C0F] dark:text-[#A5E65A] tracking-tight leading-tight">
                 {t("reservations.title")}
               </h1>
-              <p className="text-[#FF7B00] text-base font-semibold mt-2 max-w-xl">
+              <p className="text-[#4A7C0F] dark:text-[#A5E65A] text-base font-semibold mt-2 max-w-xl">
                 {t("reservations.subtitle")}
               </p>
             </motion.div>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F0F3FA]/20 to-[#F0F3FA] dark:via-[#070b14]/20 dark:to-[#070b14] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F2F6F6]/20 to-[#F2F6F6] dark:via-[#111A1C]/20 dark:to-[#111A1C] pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 mt-8 relative z-10 pb-16">
           <motion.div variants={prefersReducedMotion ? {} : containerVariants} initial={prefersReducedMotion ? false : "hidden"} animate={prefersReducedMotion ? false : "visible"}>
             {/* Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-              <StatCard icon={<Car className="w-5 h-5 text-white" />} label={t("reservations.total")} value={stats.total} gradient="bg-gradient-to-br from-[#638ECB] to-[#395886]" delay={0} maxValue={stats.total} />
+              <StatCard icon={<Car className="w-5 h-5 text-white" />} label={t("reservations.total")} value={stats.total} gradient="bg-gradient-to-br from-[#00849A] to-[#2E3E41]" delay={0} maxValue={stats.total} />
               <StatCard icon={<Calendar className="w-5 h-5 text-white" />} label={t("reservations.upcoming")} value={stats.upcoming} gradient="bg-gradient-to-br from-amber-400 to-amber-600" delay={0.1} maxValue={stats.total} />
               <StatCard icon={<CheckCircle className="w-5 h-5 text-white" />} label={t("reservations.completed")} value={stats.completed} gradient="bg-gradient-to-br from-emerald-400 to-emerald-600" delay={0.2} maxValue={stats.total} />
               <StatCard icon={<AlertTriangle className="w-5 h-5 text-white" />} label={t("reservations.cancelled")} value={stats.cancelled} gradient="bg-gradient-to-br from-rose-400 to-rose-600" delay={0.3} maxValue={stats.total} />
@@ -699,7 +699,7 @@ export default function BookingHistoryPage() {
               <div className="relative flex-1 max-w-md">
                 <label htmlFor={searchId} className="sr-only">{t("reservations.search_placeholder")}</label>
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                  <Search className="w-4 h-4 text-[#638ECB] dark:text-[#94A3B8]" />
+                  <Search className="w-4 h-4 text-[#00849A] dark:text-[#94A3B8]" />
                 </div>
                 <input
                   id={searchId}
@@ -707,7 +707,7 @@ export default function BookingHistoryPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={t("reservations.search_placeholder")}
-                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-[#D5DEEF]/60 dark:border-[#1e293b]/70 bg-white/80 dark:bg-[#0f1729]/80 backdrop-blur-sm text-sm text-[#395886] dark:text-[#D5DEEF] font-semibold placeholder:text-[#638ECB]/50 dark:placeholder:text-[#64748b]/50 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-[#638ECB]/20 dark:focus:ring-[#638ECB]/10 focus-visible:ring-[#638ECB]/40 focus:border-[#638ECB]/40 dark:focus:border-[#638ECB]/30 focus:bg-white dark:focus:bg-[#0f1729]/90 transition-all shadow-sm"
+                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-[#D5E0E1]/60 dark:border-[#253235]/70 bg-white/80 dark:bg-[#1A2527]/80 backdrop-blur-sm text-sm text-[#2E3E41] dark:text-[#D5E0E1] font-semibold placeholder:text-[#00849A]/50 dark:placeholder:text-[#64748b]/50 focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-[#00849A]/20 dark:focus:ring-[#00849A]/10 focus-visible:ring-[#00849A]/40 focus:border-[#00849A]/40 dark:focus:border-[#00849A]/30 focus:bg-white dark:focus:bg-[#1A2527]/90 transition-all shadow-sm"
                 />
               </div>
               <FilterDropdown filter={filter} onChange={setFilter} />
@@ -744,15 +744,15 @@ export default function BookingHistoryPage() {
             <motion.div
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-center py-24 bg-white/50 dark:bg-[#0f1729]/50 backdrop-blur-sm border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 rounded-3xl shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
+              className="text-center py-24 bg-white/50 dark:bg-[#1A2527]/50 backdrop-blur-sm border border-[#D5E0E1]/40 dark:border-[#253235]/70 rounded-3xl shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
             >
-              <div className="w-16 h-16 rounded-2xl bg-[#F0F3FA] dark:bg-[#1e293b]/60 flex items-center justify-center mx-auto mb-5">
-                <Car className="w-8 h-8 text-[#638ECB] dark:text-[#94A3B8]" />
+              <div className="w-16 h-16 rounded-2xl bg-[#F2F6F6] dark:bg-[#253235]/60 flex items-center justify-center mx-auto mb-5">
+                <Car className="w-8 h-8 text-[#00849A] dark:text-[#94A3B8]" />
               </div>
-              <h2 className="text-xl font-black text-[#395886] dark:text-[#D5DEEF]">
+              <h2 className="text-xl font-black text-[#2E3E41] dark:text-[#D5E0E1]">
                 {search ? t("reservations.no_results") : t("reservations.no_reservations")}
               </h2>
-              <p className="text-sm font-semibold text-[#638ECB] dark:text-[#94A3B8] mt-1.5">
+              <p className="text-sm font-semibold text-[#00849A] dark:text-[#94A3B8] mt-1.5">
                 {search ? t("reservations.no_results_search") : t("reservations.no_reservations_cta")}
               </p>
             </motion.div>
@@ -762,10 +762,10 @@ export default function BookingHistoryPage() {
           {loading && (
             <div className="flex items-center justify-center py-20" role="status" aria-label={t("reservations.loading")}>
               <div className="relative">
-                <div className="w-10 h-10 border-3 border-[#D5DEEF] dark:border-[#1e293b] rounded-full" />
-                <div className="absolute inset-0 w-10 h-10 border-3 border-transparent border-t-[#638ECB] dark:border-t-[#F39C12] rounded-full animate-spin" />
+                <div className="w-10 h-10 border-3 border-[#D5E0E1] dark:border-[#253235] rounded-full" />
+                <div className="absolute inset-0 w-10 h-10 border-3 border-transparent border-t-[#00849A] dark:border-t-[#A5E65A] rounded-full animate-spin" />
               </div>
-              <span className="ml-4 text-sm font-extrabold text-[#638ECB] dark:text-[#94A3B8]">{t("reservations.loading")}</span>
+              <span className="ml-4 text-sm font-extrabold text-[#00849A] dark:text-[#94A3B8]">{t("reservations.loading")}</span>
             </div>
           )}
 
@@ -780,13 +780,13 @@ export default function BookingHistoryPage() {
                 whileHover={prefersReducedMotion ? {} : { scale: 1.03 }}
                 whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
                 onClick={handleShowMore}
-                className="px-10 py-3.5 rounded-xl bg-white dark:bg-[#0f1729]/80 border-2 border-[#D5DEEF]/60 dark:border-[#1e293b]/70 text-[#395886] dark:text-[#D5DEEF] font-extrabold text-sm hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/60 hover:border-[#638ECB]/30 dark:hover:border-[#638ECB]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#638ECB]/40 transition-all shadow-sm hover:shadow-md flex items-center gap-2.5"
+                className="px-10 py-3.5 rounded-xl bg-white dark:bg-[#1A2527]/80 border-2 border-[#D5E0E1]/60 dark:border-[#253235]/70 text-[#2E3E41] dark:text-[#D5E0E1] font-extrabold text-sm hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/60 hover:border-[#00849A]/30 dark:hover:border-[#00849A]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00849A]/40 transition-all shadow-sm hover:shadow-md flex items-center gap-2.5"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
                 {t("reservations.show_more")}
-                <span className="text-[11px] font-bold text-[#638ECB] dark:text-[#94A3B8]">
+                <span className="text-[11px] font-bold text-[#00849A] dark:text-[#94A3B8]">
                   ({filtered.length - visibleItems.length} {t("reservations.remaining")})
                 </span>
               </motion.button>

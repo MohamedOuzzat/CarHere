@@ -4,11 +4,11 @@ export function organizationLD(_locale?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "CARFORFAR",
+    name: "CarHere",
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE_URL}/logo.png`,
+      url: `${SITE_URL}/logo-mark.png`,
       width: 789,
       height: 316,
     },
@@ -34,9 +34,9 @@ export function localBusinessLD(_locale?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "CarRental",
-    name: "CARFORFAR",
+    name: "CarHere",
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
+    logo: `${SITE_URL}/logo-mark.png`,
     image: `${SITE_URL}/og-image.jpg`,
     description: "Location de voitures de luxe à Marrakech.",
     priceRange: "$$",
@@ -64,7 +64,7 @@ export function websiteLD(_locale?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "CARFORFAR",
+    name: "CarHere",
     url: SITE_URL,
     potentialAction: {
       "@type": "SearchAction",
@@ -146,10 +146,10 @@ export function articleLD(article: {
     },
     publisher: {
       "@type": "Organization",
-      name: "CARFORFAR",
+      name: "CarHere",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
+        url: `${SITE_URL}/logo-mark.png`,
         width: 789,
         height: 316,
       },

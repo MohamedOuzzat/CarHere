@@ -8,15 +8,15 @@ import type { Metadata } from "next";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.carforfar.com";
 
 export const metadata: Metadata = {
-  title: "CARFORFAR – Location de voitures au Maroc | Réservation en ligne",
+  title: "CarHere – Location de voitures au Maroc | Réservation en ligne",
   description:
-    "Réservez votre voiture de location au Maroc avec CARFORFAR. Large choix de véhicules, tarifs compétitifs, réservation en ligne facile et rapide.",
+    "Réservez votre voiture de location au Maroc avec CarHere. Large choix de véhicules, tarifs compétitifs, réservation en ligne facile et rapide.",
   openGraph: {
-    title: "CARFORFAR – Location de voitures au Maroc",
+    title: "CarHere – Location de voitures au Maroc",
     description:
       "Réservez votre voiture de location au Maroc. Large choix, tarifs compétitifs.",
     url: siteUrl,
-    siteName: "CARFORFAR",
+    siteName: "CarHere",
     locale: "fr_FR",
     type: "website",
     images: [
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "CARFORFAR – Location de voitures au Maroc",
+        alt: "CarHere – Location de voitures au Maroc",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CARFORFAR – Location de voitures au Maroc",
+    title: "CarHere – Location de voitures au Maroc",
     description:
       "Réservez votre voiture de location au Maroc. Large choix, tarifs compétitifs.",
   },

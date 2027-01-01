@@ -61,7 +61,7 @@ function Particles() {
       {particles.map((p) => (
         <motion.div
           key={p.id}
-          className="absolute rounded-full bg-white/10 dark:bg-[#F39C12]/10"
+          className="absolute rounded-full bg-white/10 dark:bg-[#A5E65A]/10"
           style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.size, height: p.size }}
           animate={{ y: [0, -30, 0], opacity: [0.3, 0.8, 0.3] }}
           transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: "easeInOut" }}
@@ -77,13 +77,13 @@ export default function AProposPage() {
   useClientMetadata({ title: PAGE_TITLES.a_propos[typedLocale] || PAGE_TITLES.a_propos.fr });
 
   return (
-    <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
+    <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] transition-colors duration-500">
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#111A1C] via-[#111A1C] to-[#111A1C]">
         <Particles />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#00849A]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
         <div className="relative max-w-7xl mx-auto px-6 py-14">
           <BackButton />
           <motion.div
@@ -95,17 +95,17 @@ export default function AProposPage() {
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                 <Target className="w-5 h-5 text-white" />
               </div>
-              <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("about.badge")}</span>
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A] text-sm font-bold uppercase tracking-[0.2em]">{t("about.badge")}</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-black text-[#FF7B00] tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-5xl font-black text-[#4A7C0F] dark:text-[#A5E65A] tracking-tight leading-tight">
               {t("about.title")}
             </h1>
-            <p className="text-[#FF7B00] text-base font-semibold mt-2 max-w-xl">
+            <p className="text-[#4A7C0F] dark:text-[#A5E65A] text-base font-semibold mt-2 max-w-xl">
               {t("about.subtitle")}
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F0F3FA]/20 to-[#F0F3FA] dark:via-[#070b14]/20 dark:to-[#070b14] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F2F6F6]/20 to-[#F2F6F6] dark:via-[#111A1C]/20 dark:to-[#111A1C] pointer-events-none" />
       </div>
 
       {/* Stats */}
@@ -114,12 +114,12 @@ export default function AProposPage() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white dark:bg-[#0f1729]/90 rounded-2xl shadow-lg dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 p-6"
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white dark:bg-[#1A2527]/90 rounded-2xl shadow-lg dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] border border-[#D5E0E1]/30 dark:border-[#253235]/70 p-6"
         >
           {STATS.map((stat, i) => (
             <div key={i} className="text-center">
-              <p className="text-3xl font-black text-[#395886] dark:text-[#F39C12]">{t(stat.valueKey)}</p>
-              <p className="text-xs font-bold text-[#638ECB] dark:text-[#94A3B8] uppercase tracking-wider mt-1">{t(stat.labelKey)}</p>
+              <p className="text-3xl font-black text-[#2E3E41] dark:text-[#A5E65A]">{t(stat.valueKey)}</p>
+              <p className="text-xs font-bold text-[#00849A] dark:text-[#94A3B8] uppercase tracking-wider mt-1">{t(stat.labelKey)}</p>
             </div>
           ))}
         </motion.div>
@@ -131,11 +131,11 @@ export default function AProposPage() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-white dark:bg-[#0f1729]/90 rounded-2xl p-8 md:p-12 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-[#D5DEEF]/30 dark:border-[#1e293b]/70"
+          className="bg-white dark:bg-[#1A2527]/90 rounded-2xl p-8 md:p-12 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-[#D5E0E1]/30 dark:border-[#253235]/70"
         >
           <div className="flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5 text-[#F39C12]" />
-            <h2 className="text-2xl font-black text-[#395886] dark:text-white">{t("about.story_title")}</h2>
+            <Sparkles className="w-5 h-5 text-[#4A7C0F] dark:text-[#A5E65A]" />
+            <h2 className="text-2xl font-black text-[#2E3E41] dark:text-white">{t("about.story_title")}</h2>
           </div>
           <div className="space-y-4 text-gray-600 dark:text-[#94A3B8] text-[15px] leading-relaxed">
             <p>{t("about.story_text1")}</p>
@@ -150,12 +150,12 @@ export default function AProposPage() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-br from-[#395886] to-[#1d3560] rounded-2xl p-8 md:p-12 shadow-lg relative overflow-hidden"
+          className="bg-gradient-to-br from-[#2E3E41] to-[#2C3C3F] rounded-2xl p-8 md:p-12 shadow-lg relative overflow-hidden"
         >
           <div className="absolute top-0 right-0 w-40 h-40 rounded-full bg-white/5 blur-2xl -translate-y-1/2 translate-x-1/3" />
           <div className="relative z-10 flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10 shrink-0">
-              <HeartHandshake className="w-6 h-6 text-[#F39C12]" />
+              <HeartHandshake className="w-6 h-6 text-[#4A7C0F] dark:text-[#A5E65A]" />
             </div>
             <div>
               <h2 className="text-2xl font-black text-white mb-3">{t("about.mission_title")}</h2>
@@ -168,8 +168,8 @@ export default function AProposPage() {
       {/* Values */}
       <div className="max-w-7xl mx-auto px-6 mt-16 mb-16">
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-black text-[#395886] dark:text-white">{t("about.values_title")}</h2>
-          <p className="text-[#638ECB] dark:text-[#94A3B8] font-semibold text-sm mt-2">{t("about.values_subtitle")}</p>
+          <h2 className="text-3xl font-black text-[#2E3E41] dark:text-white">{t("about.values_title")}</h2>
+          <p className="text-[#00849A] dark:text-[#94A3B8] font-semibold text-sm mt-2">{t("about.values_subtitle")}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {VALUES.map((value, index) => {
@@ -181,15 +181,15 @@ export default function AProposPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group bg-white dark:bg-[#0f1729]/90 rounded-2xl p-6 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 hover:shadow-lg transition-all duration-300"
+                className="group bg-white dark:bg-[#1A2527]/90 rounded-2xl p-6 shadow-sm dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-[#D5E0E1]/30 dark:border-[#253235]/70 hover:shadow-lg transition-all duration-300"
               >
                 <div className="flex items-start gap-4">
                   <div className={`shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${value.gradient} flex items-center justify-center shadow-md`}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-[#395886] dark:text-white flex items-center gap-2">
-                      <ChevronRight className="w-4 h-4 text-[#d08a1b] dark:text-[#F39C12] shrink-0" />
+                    <h3 className="text-lg font-bold text-[#2E3E41] dark:text-white flex items-center gap-2">
+                      <ChevronRight className="w-4 h-4 text-[#8FCF45] dark:text-[#A5E65A] shrink-0" />
                       {t(value.titleKey)}
                     </h3>
                     <p className="text-gray-600 dark:text-[#94A3B8] text-sm leading-relaxed mt-2">{t(value.descKey)}</p>

@@ -120,7 +120,7 @@ export default function AdminHomeStatsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#395886]" />
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#2E3E41]" />
       </div>
     );
   }
@@ -134,14 +134,14 @@ export default function AdminHomeStatsPage() {
         className="mb-8"
       >
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#395886]/10 flex items-center justify-center">
-            <BarChart3 className="w-6 h-6 text-[#395886]" />
+          <div className="w-12 h-12 rounded-2xl bg-[#2E3E41]/10 flex items-center justify-center">
+            <BarChart3 className="w-6 h-6 text-[#2E3E41]" />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#395886] dark:text-[#D5DEEF] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#2E3E41] dark:text-[#D5E0E1] tracking-tight">
               {t("admin.home_stats_title")}
             </h1>
-            <p className="text-sm font-semibold text-[#638ECB] dark:text-[#94A3B8] mt-1">
+            <p className="text-sm font-semibold text-[#00849A] dark:text-[#94A3B8] mt-1">
               {t("admin.home_stats_description")}
             </p>
           </div>
@@ -173,25 +173,25 @@ export default function AdminHomeStatsPage() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-white dark:bg-[#0f1729] rounded-3xl border border-[#D5DEEF]/60 dark:border-[#1e293b]/60 p-6 sm:p-8 shadow-sm"
+              className="bg-white dark:bg-[#1A2527] rounded-3xl border border-[#D5E0E1]/60 dark:border-[#253235]/60 p-6 sm:p-8 shadow-sm"
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-9 h-9 rounded-xl bg-[#F0F3FA] dark:bg-[#1e293b] flex items-center justify-center text-sm font-black text-[#395886] dark:text-[#D5DEEF]">
+                <div className="w-9 h-9 rounded-xl bg-[#F2F6F6] dark:bg-[#253235] flex items-center justify-center text-sm font-black text-[#2E3E41] dark:text-[#D5E0E1]">
                   {idx + 1}
                 </div>
-                <h2 className="text-base font-black text-[#395886] dark:text-[#D5DEEF]">
+                <h2 className="text-base font-black text-[#2E3E41] dark:text-[#D5E0E1]">
                   {t("admin.home_stats_stat")} {idx + 1}
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] uppercase tracking-wider">
+                  <label className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] uppercase tracking-wider">
                     {t("admin.home_stats_value")}
                   </label>
                   <input
                     type="text"
-                    className="rounded-xl border border-[#D5DEEF] dark:border-[#475569] bg-[#F0F3FA]/30 dark:bg-[#1e293b]/70 px-3.5 py-2.5 text-sm font-bold text-[#395886] dark:text-[#D5DEEF] focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                    className="rounded-xl border border-[#D5E0E1] dark:border-[#475569] bg-[#F2F6F6]/30 dark:bg-[#253235]/70 px-3.5 py-2.5 text-sm font-bold text-[#2E3E41] dark:text-[#D5E0E1] focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                     value={values[stat.valueKey] ?? ""}
                     onChange={(e) => set(stat.valueKey, e.target.value)}
                     placeholder="15+"
@@ -201,36 +201,36 @@ export default function AdminHomeStatsPage() {
 
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] uppercase tracking-wider">
+                  <label className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] uppercase tracking-wider">
                     {t("admin.home_stats_label")} (EN)
                   </label>
                   <input
                     type="text"
-                    className="rounded-xl border border-[#D5DEEF] dark:border-[#475569] bg-[#F0F3FA]/30 dark:bg-[#1e293b]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5DEEF] focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                    className="rounded-xl border border-[#D5E0E1] dark:border-[#475569] bg-[#F2F6F6]/30 dark:bg-[#253235]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5E0E1] focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                     value={values[stat.fields[0].key] ?? ""}
                     onChange={(e) => set(stat.fields[0].key, e.target.value)}
                     placeholder={stat.fields[0].defaultLabel}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] uppercase tracking-wider">
+                  <label className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] uppercase tracking-wider">
                     {t("admin.home_stats_label")} (FR)
                   </label>
                   <input
                     type="text"
-                    className="rounded-xl border border-[#D5DEEF] dark:border-[#475569] bg-[#F0F3FA]/30 dark:bg-[#1e293b]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5DEEF] focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                    className="rounded-xl border border-[#D5E0E1] dark:border-[#475569] bg-[#F2F6F6]/30 dark:bg-[#253235]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5E0E1] focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                     value={values[stat.fields[1].key] ?? ""}
                     onChange={(e) => set(stat.fields[1].key, e.target.value)}
                     placeholder={stat.fields[1].defaultLabel}
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] uppercase tracking-wider">
+                  <label className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] uppercase tracking-wider">
                     {t("admin.home_stats_label")} (AR)
                   </label>
                   <input
                     type="text"
-                    className="rounded-xl border border-[#D5DEEF] dark:border-[#475569] bg-[#F0F3FA]/30 dark:bg-[#1e293b]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5DEEF] focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                    className="rounded-xl border border-[#D5E0E1] dark:border-[#475569] bg-[#F2F6F6]/30 dark:bg-[#253235]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5E0E1] focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                     value={values[stat.fields[2].key] ?? ""}
                     onChange={(e) => set(stat.fields[2].key, e.target.value)}
                     placeholder={stat.fields[2].defaultLabel}
@@ -250,7 +250,7 @@ export default function AdminHomeStatsPage() {
           <button
             type="submit"
             disabled={saving || !dirty}
-            className="px-8 py-3 rounded-xl bg-[#395886] text-white font-bold text-sm transition-all hover:bg-[#395886]/90 hover:shadow-md active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="px-8 py-3 rounded-xl bg-[#2E3E41] text-white font-bold text-sm transition-all hover:bg-[#2E3E41]/90 hover:shadow-md active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {saving ? t("admin.home_stats_saving") : t("admin.home_stats_save")}
           </button>

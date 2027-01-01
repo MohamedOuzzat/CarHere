@@ -212,13 +212,13 @@ export default function PrivacyPage() {
 
   return (
     <PageErrorBoundary>
-    <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
+    <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] transition-colors duration-500">
       {/* Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#111A1C] via-[#111A1C] to-[#111A1C]">
         <Particles />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#00849A]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
         <div className="relative max-w-6xl mx-auto px-5 sm:px-6 py-14">
           <BackButton />
           <motion.div
@@ -230,16 +230,16 @@ export default function PrivacyPage() {
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                 <Shield className="w-5 h-5 text-white" />
               </div>
-              <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("legal.badge_privacy")}</span>
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A] text-sm font-bold uppercase tracking-[0.2em]">{t("legal.badge_privacy")}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-[#FF7B00] tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-[#4A7C0F] dark:text-[#A5E65A] tracking-tight leading-tight">
               {t("legal.title_privacy")}
               <br />
-              <span className="text-[#FF7B00]">
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A]">
                 {t("legal.title_privacy_accent")}
               </span>
             </h1>
-            <p className="text-[#FF7B00] text-base font-semibold mt-3 max-w-xl">
+            <p className="text-[#4A7C0F] dark:text-[#A5E65A] text-base font-semibold mt-3 max-w-xl">
               {t("legal.subtitle_privacy")}
             </p>
           </motion.div>
@@ -262,7 +262,7 @@ export default function PrivacyPage() {
             ))}
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F0F3FA]/20 to-[#F0F3FA] dark:via-[#070b14]/20 dark:to-[#070b14] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F2F6F6]/20 to-[#F2F6F6] dark:via-[#111A1C]/20 dark:to-[#111A1C] pointer-events-none" />
       </div>
 
       {/* Animated Testimonials Viewer */}
@@ -271,7 +271,7 @@ export default function PrivacyPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="flex items-center justify-center gap-2 mb-4 text-[#638ECB]/50 dark:text-[#94A3B8]/50 text-xs font-bold uppercase tracking-[0.15em]"
+          className="flex items-center justify-center gap-2 mb-4 text-[#00849A]/50 dark:text-[#94A3B8]/50 text-xs font-bold uppercase tracking-[0.15em]"
         >
           <Sparkles className="w-3 h-3" />
           {t("legal.click_hint")}
@@ -279,7 +279,7 @@ export default function PrivacyPage() {
         </motion.div>
       </div>
 
-      <div className="dark:bg-[#070b14]">
+      <div className="dark:bg-[#111A1C]">
         <AnimatedTestimonials
           testimonials={testimonials}
           className="max-w-sm md:max-w-5xl lg:max-w-6xl"
@@ -294,7 +294,7 @@ export default function PrivacyPage() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/60 dark:bg-[#0f1729]/60 border border-[#E5E7EB] dark:border-[#1e293b]/70 text-xs text-[#638ECB]/60 dark:text-[#94A3B8]/60">
+          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/60 dark:bg-[#1A2527]/60 border border-[#E5E7EB] dark:border-[#253235]/70 text-xs text-[#00849A]/60 dark:text-[#94A3B8]/60">
             <Shield className="w-3.5 h-3.5" />
             {t("legal.footer_date")}
           </div>
@@ -311,7 +311,7 @@ export default function PrivacyPage() {
             download
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="shrink-0 bg-[#395886] hover:bg-[#2b4c7e] dark:bg-white/10 dark:hover:bg-white/20 text-white font-extrabold px-5 py-3.5 rounded-xl text-xs border border-white/20 shadow-lg uppercase tracking-wider transition-all inline-flex items-center gap-2"
+            className="shrink-0 bg-[#2E3E41] hover:bg-[#3F5558] dark:bg-white/10 dark:hover:bg-white/20 text-white font-extrabold px-5 py-3.5 rounded-xl text-xs border border-white/20 shadow-lg uppercase tracking-wider transition-all inline-flex items-center gap-2"
           >
             <Download className="w-4 h-4" />
             Download PDF
@@ -327,7 +327,7 @@ export default function PrivacyPage() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-xl bg-gradient-to-br from-[#395886] to-[#2b4c7e] dark:from-[#F59E0B] dark:to-[#D97706] text-white shadow-xl hover:shadow-2xl transition-shadow flex items-center justify-center"
+            className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-xl bg-gradient-to-br from-[#2E3E41] to-[#3F5558] dark:from-[#B8EE78] dark:to-[#8FCF45] text-white shadow-xl hover:shadow-2xl transition-shadow flex items-center justify-center"
           >
             <ArrowUp className="w-5 h-5" />
           </motion.button>

@@ -88,12 +88,12 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
+    <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] transition-colors duration-500">
       {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#111A1C] via-[#111A1C] to-[#111A1C]">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#00849A]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
         <div className="relative max-w-6xl mx-auto px-6 py-14">
           <BackButton />
           <motion.div
@@ -105,21 +105,21 @@ export default function ContactPage() {
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                 <MessageSquare className="w-5 h-5 text-white" />
               </div>
-              <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("contact.badge")}</span>
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A] text-sm font-bold uppercase tracking-[0.2em]">{t("contact.badge")}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-[#FF7B00] tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-[#4A7C0F] dark:text-[#A5E65A] tracking-tight leading-tight">
               {t("contact.title")}
               <br />
-              <span className="text-[#FF7B00]">
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A]">
                 {t("contact.title_accent")}
               </span>
             </h1>
-            <p className="text-[#FF7B00] text-base font-semibold mt-3 max-w-xl">
+            <p className="text-[#4A7C0F] dark:text-[#A5E65A] text-base font-semibold mt-3 max-w-xl">
               {t("contact.subtitle")}
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F0F3FA]/20 to-[#F0F3FA] dark:via-[#070b14]/20 dark:to-[#070b14] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F2F6F6]/20 to-[#F2F6F6] dark:via-[#111A1C]/20 dark:to-[#111A1C] pointer-events-none" />
       </div>
 
       {/* ── Content ── */}
@@ -135,25 +135,25 @@ export default function ContactPage() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white dark:bg-[#0f1729] rounded-2xl p-5 border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 shadow-sm"
+                  className="bg-white dark:bg-[#1A2527] rounded-2xl p-5 border border-[#D5E0E1]/30 dark:border-[#253235]/70 shadow-sm"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="shrink-0 w-10 h-10 rounded-xl bg-[#F0F3FA] dark:bg-[#1e293b] flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[#395886] dark:text-[#F39C12]" />
+                    <div className="shrink-0 w-10 h-10 rounded-xl bg-[#F2F6F6] dark:bg-[#253235] flex items-center justify-center">
+                      <Icon className="w-5 h-5 text-[#2E3E41] dark:text-[#A5E65A]" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-[#638ECB]/60 dark:text-[#94A3B8]/60 uppercase tracking-wider mb-0.5">
+                      <p className="text-xs font-bold text-[#00849A]/60 dark:text-[#94A3B8]/60 uppercase tracking-wider mb-0.5">
                         {item.label}
                       </p>
                       {item.href ? (
                         <a
                           href={item.href}
-                          className="text-sm font-bold text-[#395886] dark:text-[#D5DEEF] hover:text-[#F39C12] transition-colors"
+                          className="text-sm font-bold text-[#2E3E41] dark:text-[#D5E0E1] hover:text-[#A5E65A] transition-colors"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <p className="text-sm font-bold text-[#395886] dark:text-[#D5DEEF]">{item.value}</p>
+                        <p className="text-sm font-bold text-[#2E3E41] dark:text-[#D5E0E1]">{item.value}</p>
                       )}
                     </div>
                   </div>
@@ -167,7 +167,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="md:col-span-3 bg-white dark:bg-[#0f1729] rounded-2xl p-6 md:p-8 border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 shadow-sm"
+            className="md:col-span-3 bg-white dark:bg-[#1A2527] rounded-2xl p-6 md:p-8 border border-[#D5E0E1]/30 dark:border-[#253235]/70 shadow-sm"
           >
             {submitted ? (
               <motion.div
@@ -178,14 +178,14 @@ export default function ContactPage() {
                 <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mb-4">
                   <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
                 </div>
-                <h3 className="text-xl font-black text-[#395886] dark:text-[#D5DEEF] mb-2">{t("contact.success_title")}</h3>
-                <p className="text-sm text-[#638ECB]/70 dark:text-[#94A3B8]/70 max-w-md">{t("contact.success_msg")}</p>
+                <h3 className="text-xl font-black text-[#2E3E41] dark:text-[#D5E0E1] mb-2">{t("contact.success_title")}</h3>
+                <p className="text-sm text-[#00849A]/70 dark:text-[#94A3B8]/70 max-w-md">{t("contact.success_msg")}</p>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-xs font-bold text-[#395886] dark:text-[#D5DEEF] mb-1.5 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] mb-1.5 uppercase tracking-wider">
                       {t("contact.form_name")}
                     </label>
                     <input
@@ -194,12 +194,12 @@ export default function ContactPage() {
                       value={form.name}
                       readOnly={!!user}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 rounded-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 bg-[#F2F6F6]/50 dark:bg-[#253235]/30 text-sm font-semibold text-[#2E3E41] dark:text-[#D5E0E1] placeholder:text-[#00849A]/40 focus:outline-none focus:ring-2 focus:ring-[#A5E65A]/30 focus:border-[#A5E65A]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                       placeholder={t("contact.form_name_placeholder")}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#395886] dark:text-[#D5DEEF] mb-1.5 uppercase tracking-wider">
+                    <label className="block text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] mb-1.5 uppercase tracking-wider">
                       {t("contact.form_email")}
                     </label>
                     <input
@@ -208,13 +208,13 @@ export default function ContactPage() {
                       value={form.email}
                       readOnly={!!user}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full px-4 py-3 rounded-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 bg-[#F2F6F6]/50 dark:bg-[#253235]/30 text-sm font-semibold text-[#2E3E41] dark:text-[#D5E0E1] placeholder:text-[#00849A]/40 focus:outline-none focus:ring-2 focus:ring-[#A5E65A]/30 focus:border-[#A5E65A]/50 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                       placeholder={t("contact.form_email_placeholder")}
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#395886] dark:text-[#D5DEEF] mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] mb-1.5 uppercase tracking-wider">
                     {t("contact.form_subject")}
                   </label>
                   <input
@@ -222,12 +222,12 @@ export default function ContactPage() {
                     required
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all"
+                    className="w-full px-4 py-3 rounded-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 bg-[#F2F6F6]/50 dark:bg-[#253235]/30 text-sm font-semibold text-[#2E3E41] dark:text-[#D5E0E1] placeholder:text-[#00849A]/40 focus:outline-none focus:ring-2 focus:ring-[#A5E65A]/30 focus:border-[#A5E65A]/50 transition-all"
                     placeholder={t("contact.form_subject_placeholder")}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#395886] dark:text-[#D5DEEF] mb-1.5 uppercase tracking-wider">
+                  <label className="block text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] mb-1.5 uppercase tracking-wider">
                     {t("contact.form_message")}
                   </label>
                   <textarea
@@ -235,7 +235,7 @@ export default function ContactPage() {
                     rows={5}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 bg-[#F2F6F6]/50 dark:bg-[#253235]/30 text-sm font-semibold text-[#2E3E41] dark:text-[#D5E0E1] placeholder:text-[#00849A]/40 focus:outline-none focus:ring-2 focus:ring-[#A5E65A]/30 focus:border-[#A5E65A]/50 transition-all resize-none"
                     placeholder={t("contact.form_message_placeholder")}
                   />
                 </div>
@@ -250,7 +250,7 @@ export default function ContactPage() {
                   disabled={sending}
                   whileHover={{ scale: sending ? 1 : 1.02 }}
                   whileTap={{ scale: sending ? 1 : 0.98 }}
-                  className="w-full bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white font-extrabold py-3.5 rounded-xl text-sm tracking-wider uppercase shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white font-extrabold py-3.5 rounded-xl text-sm tracking-wider uppercase shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   {sending ? t("contact.form_sending") : t("contact.form_send")}
@@ -265,15 +265,15 @@ export default function ContactPage() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-8 bg-white dark:bg-[#0f1729] rounded-2xl overflow-hidden border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 shadow-sm"
+          className="mt-8 bg-white dark:bg-[#1A2527] rounded-2xl overflow-hidden border border-[#D5E0E1]/30 dark:border-[#253235]/70 shadow-sm"
         >
-          <div className="p-5 border-b border-[#D5DEEF]/30 dark:border-[#1e293b]/70">
+          <div className="p-5 border-b border-[#D5E0E1]/30 dark:border-[#253235]/70">
             <div className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#F39C12]" />
-              <h3 className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF]">{t("contact.map_title")}</h3>
+              <MapPin className="w-4 h-4 text-[#4A7C0F] dark:text-[#A5E65A]" />
+              <h3 className="text-sm font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">{t("contact.map_title")}</h3>
             </div>
           </div>
-          <div className="w-full h-[250px] bg-[#F0F3FA] dark:bg-[#1e293b]/50">
+          <div className="w-full h-[250px] bg-[#F2F6F6] dark:bg-[#253235]/50">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13596.652022069702!2d-8.009416!3d31.629500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdafee8f1f0f1f0f%3A0x0!2zMzHCsDM3JzQ2LjIiTiA4wrAwMCczMy45Ilc!5e0!3m2!1sfr!2sma!4v1"
               width="100%"
@@ -282,7 +282,7 @@ export default function ContactPage() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="CARFORFAR Location"
+              title="CarHere Location"
             />
           </div>
         </motion.div>

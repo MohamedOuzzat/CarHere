@@ -90,16 +90,16 @@ function EyeIcon() {
 // Loading Skeleton Row
 function SkeletonRow() {
   return (
-    <div className="bg-white rounded-3xl border border-[#D5DEEF]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-4 p-4">
-      <div className="w-20 h-20 rounded-2xl bg-[#F0F3FA] shrink-0" />
+    <div className="bg-white rounded-3xl border border-[#D5E0E1]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-4 p-4">
+      <div className="w-20 h-20 rounded-2xl bg-[#F2F6F6] shrink-0" />
       <div className="flex-1 space-y-2">
-        <div className="h-5 bg-[#F0F3FA] rounded-md w-1/4" />
-        <div className="h-4 bg-[#F0F3FA] rounded-md w-1/3" />
+        <div className="h-5 bg-[#F2F6F6] rounded-md w-1/4" />
+        <div className="h-4 bg-[#F2F6F6] rounded-md w-1/3" />
       </div>
       <div className="flex gap-2 shrink-0">
-        <div className="h-9 w-20 rounded-xl bg-[#F0F3FA]" />
-        <div className="h-9 w-20 rounded-xl bg-[#F0F3FA]" />
-        <div className="h-9 w-20 rounded-xl bg-[#F0F3FA]" />
+        <div className="h-9 w-20 rounded-xl bg-[#F2F6F6]" />
+        <div className="h-9 w-20 rounded-xl bg-[#F2F6F6]" />
+        <div className="h-9 w-20 rounded-xl bg-[#F2F6F6]" />
       </div>
     </div>
   );
@@ -109,14 +109,14 @@ function SkeletonRow() {
 function EmptyState({ onCreate, onSeed, seeding, seedProgress }: { onCreate: () => void; onSeed: () => void; seeding: boolean; seedProgress: { done: number; total: number } }) {
   const { t } = useI18n();
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-[#D5DEEF]/60 bg-white p-12 text-center shadow-sm">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#F0F3FA]/50 to-transparent pointer-events-none" />
+    <div className="relative overflow-hidden rounded-3xl border border-[#D5E0E1]/60 bg-white p-12 text-center shadow-sm">
+      <div className="absolute inset-0 bg-gradient-to-br from-[#F2F6F6]/50 to-transparent pointer-events-none" />
       <div className="relative flex flex-col items-center max-w-md mx-auto">
-        <div className="h-20 w-20 rounded-2xl bg-[#F0F3FA] border border-[#D5DEEF] flex items-center justify-center text-3xl mb-6 shadow-sm">
+        <div className="h-20 w-20 rounded-2xl bg-[#F2F6F6] border border-[#D5E0E1] flex items-center justify-center text-3xl mb-6 shadow-sm">
           🚗
         </div>
-        <h3 className="font-extrabold text-[#395886] text-2xl tracking-tight">{t("admin.no_vehicles")}</h3>
-<p className="mt-3 text-[#638ECB] text-sm font-semibold leading-relaxed">
+        <h3 className="font-extrabold text-[#2E3E41] text-2xl tracking-tight">{t("admin.no_vehicles")}</h3>
+<p className="mt-3 text-[#00849A] text-sm font-semibold leading-relaxed">
               {t("admin.no_vehicles_desc")}
             </p>
 
@@ -124,7 +124,7 @@ function EmptyState({ onCreate, onSeed, seeding, seedProgress }: { onCreate: () 
           <button
             type="button"
             onClick={onCreate}
-            className="px-6 py-3 rounded-xl bg-[#395886] hover:bg-[#395886]/90 text-white font-bold text-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-[#2E3E41] hover:bg-[#2E3E41]/90 text-white font-bold text-sm transition-all hover:shadow-md active:scale-95 cursor-pointer"
           >
             ✨ Ajouter un véhicule
           </button>
@@ -132,7 +132,7 @@ function EmptyState({ onCreate, onSeed, seeding, seedProgress }: { onCreate: () 
             type="button"
             onClick={onSeed}
             disabled={seeding}
-            className="px-6 py-3 rounded-xl border border-[#D5DEEF] bg-white hover:bg-[#F0F3FA] text-[#395886] font-bold text-sm transition-all disabled:opacity-50 active:scale-95 cursor-pointer"
+            className="px-6 py-3 rounded-xl border border-[#D5E0E1] bg-white hover:bg-[#F2F6F6] text-[#2E3E41] font-bold text-sm transition-all disabled:opacity-50 active:scale-95 cursor-pointer"
           >
             {seeding ? `Génération ${seedProgress.done}/${seedProgress.total}...` : "⚡ Générer une flotte de démo"}
           </button>
@@ -173,9 +173,9 @@ function VehicleRow({
   const picturePath = vehicle.pictures?.[0]?.path;
 
   return (
-    <div className="group flex items-center gap-4 rounded-3xl border border-[#D5DEEF]/70 bg-white hover:border-[#638ECB]/50 hover:shadow-[0_4px_20px_rgba(99,142,203,0.10)] transition-all duration-300 p-4">
+    <div className="group flex items-center gap-4 rounded-3xl border border-[#D5E0E1]/70 bg-white hover:border-[#00849A]/50 hover:shadow-[0_4px_20px_rgba(0,166,192,0.10)] transition-all duration-300 p-4">
       {/* Small Image */}
-      <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#F0F3FA] border border-[#D5DEEF]/40 shrink-0">
+      <div className="w-20 h-20 rounded-2xl overflow-hidden bg-[#F2F6F6] border border-[#D5E0E1]/40 shrink-0">
         {picturePath ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -184,7 +184,7 @@ function VehicleRow({
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center font-bold text-[#638ECB]/50 text-[10px]">
+          <div className="w-full h-full flex items-center justify-center font-bold text-[#00849A]/50 text-[10px]">
             {t("admin.no_image")}
           </div>
         )}
@@ -193,24 +193,24 @@ function VehicleRow({
       {/* Info */}
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
-          <h4 className="font-extrabold text-[#395886] text-base leading-tight truncate">
+          <h4 className="font-extrabold text-[#2E3E41] text-base leading-tight truncate">
             {vehicle.marque}
           </h4>
-          <span className="text-[10px] font-bold text-[#395886] bg-[#F0F3FA] px-2 py-0.5 rounded-md border border-[#D5DEEF]/50 shrink-0">
+          <span className="text-[10px] font-bold text-[#2E3E41] bg-[#F2F6F6] px-2 py-0.5 rounded-md border border-[#D5E0E1]/50 shrink-0">
             #{vehicle.id}
           </span>
         </div>
-        <div className="flex items-center gap-3 mt-1 text-xs font-semibold text-[#638ECB]">
+        <div className="flex items-center gap-3 mt-1 text-xs font-semibold text-[#00849A]">
           <span>{vehicle.year}</span>
-          <span className="text-[#D5DEEF]">|</span>
+          <span className="text-[#D5E0E1]">|</span>
           <span>{vehicle.km.toLocaleString()} km</span>
-          <span className="text-[#D5DEEF]">|</span>
+          <span className="text-[#D5E0E1]">|</span>
           <span>{vehicle.Occupants && Number(vehicle.Occupants) > 0 ? `${vehicle.Occupants} places` : "–"}</span>
-          <span className="text-[#D5DEEF]">|</span>
+          <span className="text-[#D5E0E1]">|</span>
           <span>⛽ {vehicle.fuelType}</span>
           {!!vehicle.transmission && (
             <>
-              <span className="text-[#D5DEEF]">|</span>
+              <span className="text-[#D5E0E1]">|</span>
               <span>⚙️ {vehicle.transmission}</span>
             </>
           )}
@@ -218,24 +218,24 @@ function VehicleRow({
           {!!vehicle.gps && <span className="text-green-600">📍 GPS</span>}
           {categoryName && (
             <>
-              <span className="text-[#D5DEEF]">|</span>
-              <span className="px-2 py-0.5 rounded-md bg-[#F0F3FA] text-[#395886] text-[10px] font-bold border border-[#D5DEEF]/50">
+              <span className="text-[#D5E0E1]">|</span>
+              <span className="px-2 py-0.5 rounded-md bg-[#F2F6F6] text-[#2E3E41] text-[10px] font-bold border border-[#D5E0E1]/50">
                 {categoryName}
               </span>
             </>
           )}
           {(currentCountryName || currentCityName) && (
             <>
-              <span className="text-[#D5DEEF]">|</span>
-              <span className="px-2 py-0.5 rounded-md bg-[#F0F3FA] text-[#395886] text-[10px] font-bold border border-[#D5DEEF]/50">
+              <span className="text-[#D5E0E1]">|</span>
+              <span className="px-2 py-0.5 rounded-md bg-[#F2F6F6] text-[#2E3E41] text-[10px] font-bold border border-[#D5E0E1]/50">
                 📍 {currentCityName || currentCountryName || ""}{currentCityName && currentCountryName ? `, ${currentCountryName}` : ""}
               </span>
             </>
           )}
         </div>
         <div className="mt-1">
-          <span className="text-lg font-black text-[#395886]">{vehicle.pricePerDay} MAD</span>
-          <span className="text-[10px] font-bold text-[#638ECB] ml-1">{t("admin.price_per_day_label")}</span>
+          <span className="text-lg font-black text-[#2E3E41]">{vehicle.pricePerDay} MAD</span>
+          <span className="text-[10px] font-bold text-[#00849A] ml-1">{t("admin.price_per_day_label")}</span>
         </div>
       </div>
 
@@ -244,7 +244,7 @@ function VehicleRow({
         <button
           type="button"
           onClick={() => onView(vehicle.id)}
-          className="h-9 px-4 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+          className="h-9 px-4 rounded-xl bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <EyeIcon />
           <span>{t("admin.view")}</span>
@@ -252,7 +252,7 @@ function VehicleRow({
         <button
           type="button"
           onClick={() => onEdit(vehicle.id)}
-          className="h-9 px-4 rounded-xl bg-[#638ECB]/10 hover:bg-[#638ECB]/20 text-[#638ECB] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+          className="h-9 px-4 rounded-xl bg-[#00849A]/10 hover:bg-[#00849A]/20 text-[#00849A] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <EditIcon />
           <span>{t("admin.edit")}</span>
@@ -273,18 +273,18 @@ function VehicleRow({
         <button
           type="button"
           onClick={() => setOpenMenu(!openMenu)}
-          className="h-9 w-9 rounded-xl border border-[#D5DEEF] text-[#395886] hover:bg-[#F0F3FA] transition-all flex items-center justify-center cursor-pointer"
+          className="h-9 w-9 rounded-xl border border-[#D5E0E1] text-[#2E3E41] hover:bg-[#F2F6F6] transition-all flex items-center justify-center cursor-pointer"
         >
           <MoreIcon />
         </button>
         {openMenu && (
           <>
             <div className="fixed inset-0 z-10" onClick={() => setOpenMenu(false)} />
-            <div className="absolute right-0 top-full mt-1 z-20 min-w-[160px] bg-white rounded-2xl border border-[#D5DEEF]/70 shadow-lg py-1.5 overflow-hidden">
+            <div className="absolute right-0 top-full mt-1 z-20 min-w-[160px] bg-white rounded-2xl border border-[#D5E0E1]/70 shadow-lg py-1.5 overflow-hidden">
               <button
                 type="button"
                 onClick={() => { setOpenMenu(false); onView(vehicle.id); }}
-                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#395886] hover:bg-[#F0F3FA] transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#2E3E41] hover:bg-[#F2F6F6] transition-colors cursor-pointer"
               >
                 <EyeIcon />
                 Voir
@@ -292,7 +292,7 @@ function VehicleRow({
               <button
                 type="button"
                 onClick={() => { setOpenMenu(false); onEdit(vehicle.id); }}
-                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#395886] hover:bg-[#F0F3FA] transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#2E3E41] hover:bg-[#F2F6F6] transition-colors cursor-pointer"
               >
                 <EditIcon />
                 {t("admin.edit")}
@@ -527,8 +527,8 @@ function VehicleCreateEditModal({
     >
       {loading ? (
         <div className="py-20 flex flex-col items-center justify-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#395886]" />
-          <span className="text-[#395886] font-bold text-sm mt-3">{t("admin.loading_details")}</span>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#2E3E41]" />
+          <span className="text-[#2E3E41] font-bold text-sm mt-3">{t("admin.loading_details")}</span>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -541,11 +541,11 @@ function VehicleCreateEditModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Input fields with customized slate theme */}
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.brand")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.brand")}</label>
               <div className="flex items-center gap-3">
                 <select
                   required
-                  className="flex-1 rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                  className="flex-1 rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                   value={marque}
                   onChange={(e) => setMarque(e.target.value)}
                 >
@@ -558,7 +558,7 @@ function VehicleCreateEditModal({
                   const logoSrc = getBrandLogo(marque);
                   if (!logoSrc) return null;
                   return (
-                    <div className="w-9 h-9 rounded-full bg-white border border-[#D5DEEF] flex items-center justify-center p-1.5 shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-white border border-[#D5E0E1] flex items-center justify-center p-1.5 shrink-0">
                       <Image src={logoSrc} alt={marque} width={24} height={24} className="w-full h-full object-contain" unoptimized />
                     </div>
                   );
@@ -567,11 +567,11 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.model")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.model")}</label>
               <input
                 type="text"
                 required
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 placeholder="ex. C-Class"
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
@@ -579,24 +579,24 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.year")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.year")}</label>
               <input
                 type="number"
                 required
                 min={1900}
                 max={new Date().getFullYear()}
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={year}
                 onChange={(e) => setYear(Number(e.target.value))}
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.registration")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.registration")}</label>
               <input
                 type="text"
                 required
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 placeholder="ex. AX-789-BB"
                 value={registration}
                 onChange={(e) => setRegistration(e.target.value)}
@@ -604,51 +604,51 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.km")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.km")}</label>
               <input
                 type="number"
                 required
                 min={0}
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={km}
                 onChange={(e) => setKm(Number(e.target.value))}
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.price_per_day")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.price_per_day")}</label>
               <input
                 type="number"
                 required
                 min={0}
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={pricePerDay}
                 onChange={(e) => setPricePerDay(Number(e.target.value))}
               />
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">
                 Protection Price %
               </label>
               <input
                 type="number"
                 min={0}
                 max={100}
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={protectionPricePercentage}
                 onChange={(e) => setProtectionPricePercentage(Number(e.target.value))}
               />
-              <span className="text-[10px] text-[#638ECB] font-semibold">
+              <span className="text-[10px] text-[#00849A] font-semibold">
                 Gold: 150 + 15% = {Math.round(150 + 150 * protectionPricePercentage / 100)} DH/j &nbsp;|&nbsp; Platinum: 300 + 30% = {Math.round(300 + 300 * protectionPricePercentage / 100)} DH/j
               </span>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.fuel_type")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.fuel_type")}</label>
               <select
                 required
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={fuelType}
                 onChange={(e) => setFuelType(e.target.value)}
               >
@@ -662,9 +662,9 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("transmission")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("transmission")}</label>
               <select
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={transmission}
                 onChange={(e) => setTransmission(e.target.value)}
               >
@@ -675,10 +675,10 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.category")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.category")}</label>
               <select
                 required
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={categoryId || ""}
                 onChange={(e) => setCategoryId(Number(e.target.value))}
               >
@@ -692,12 +692,12 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1 md:col-span-2">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.occupants")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.occupants")}</label>
               <input
                 type="text"
                 required
                 placeholder="ex. 5"
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={occupants}
                 onChange={(e) => setOccupants(e.target.value)}
               />
@@ -709,27 +709,27 @@ function VehicleCreateEditModal({
                   type="checkbox"
                   checked={airConditioner}
                   onChange={(e) => setAirConditioner(e.target.checked)}
-                  className="w-5 h-5 rounded border-[#D5DEEF] text-[#395886] focus:ring-[#638ECB]"
+                  className="w-5 h-5 rounded border-[#D5E0E1] text-[#2E3E41] focus:ring-[#00849A]"
                 />
-                <span className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.air_conditioning")}</span>
+                <span className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.air_conditioning")}</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={gps}
                   onChange={(e) => setGps(e.target.checked)}
-                  className="w-5 h-5 rounded border-[#D5DEEF] text-[#395886] focus:ring-[#638ECB]"
+                  className="w-5 h-5 rounded border-[#D5E0E1] text-[#2E3E41] focus:ring-[#00849A]"
                 />
-                <span className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.gps_checkbox")}</span>
+                <span className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.gps_checkbox")}</span>
               </label>
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.display_order")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.display_order")}</label>
               <input
                 type="number"
                 min={0}
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 placeholder="ex. 1"
                 value={order}
                 onChange={(e) => setOrder(Number(e.target.value))}
@@ -737,10 +737,10 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.gps_device")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.gps_device")}</label>
               <input
                 type="text"
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 placeholder={t("admin.gps_device_placeholder") ?? ""}
                 value={deviceId}
                 onChange={(e) => setDeviceId(e.target.value)}
@@ -748,9 +748,9 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.current_country")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.current_country")}</label>
               <select
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={currentCountryId ?? ""}
                 onChange={(e) => setCurrentCountryId(e.target.value ? Number(e.target.value) : null)}
               >
@@ -762,9 +762,9 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.current_city")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.current_city")}</label>
               <select
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={currentCityId ?? ""}
                 onChange={(e) => setCurrentCityId(e.target.value ? Number(e.target.value) : null)}
                 disabled={!currentCountryId}
@@ -777,9 +777,9 @@ function VehicleCreateEditModal({
             </div>
 
             <div className="flex flex-col gap-1">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">{t("admin.pickup_location_type")}</label>
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">{t("admin.pickup_location_type")}</label>
               <select
-                className="rounded-xl border border-[#D5DEEF] bg-[#F0F3FA]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                className="rounded-xl border border-[#D5E0E1] bg-[#F2F6F6]/30 px-3.5 py-2.5 text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                 value={locationType}
                 onChange={(e) => setLocationType(e.target.value)}
               >
@@ -792,14 +792,14 @@ function VehicleCreateEditModal({
             {/* Existing Pictures (edit mode) */}
             {mode === "edit" && initial?.pictures && initial.pictures.length > 0 && (
               <div className="flex flex-col gap-2 md:col-span-2">
-                  <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
+                  <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">
                     {t("admin.current_images")}
                   </label>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                   {initial.pictures
                     .filter((pic) => !deletedImageIds.includes(pic.id))
                     .map((pic) => (
-                      <div key={pic.id} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#D5DEEF] group">
+                      <div key={pic.id} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#D5E0E1] group">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={vehicleImageUrl(pic.path)}
@@ -833,7 +833,7 @@ function VehicleCreateEditModal({
 
             {/* Drag & Drop File Zone */}
             <div className="flex flex-col gap-1 md:col-span-2">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">
                 {mode === "edit" ? t("admin.replace_images") : t("admin.images")}
               </label>
               <div
@@ -844,8 +844,8 @@ function VehicleCreateEditModal({
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-2xl p-6 transition-all text-center flex flex-col items-center justify-center cursor-pointer ${
                   dragActive
-                    ? "border-[#395886] bg-[#D5DEEF]/40"
-                    : "border-[#D5DEEF] bg-[#F0F3FA]/20 hover:bg-[#F0F3FA]/40"
+                    ? "border-[#2E3E41] bg-[#D5E0E1]/40"
+                    : "border-[#D5E0E1] bg-[#F2F6F6]/20 hover:bg-[#F2F6F6]/40"
                 }`}
               >
                 <input
@@ -857,8 +857,8 @@ function VehicleCreateEditModal({
                   className="hidden"
                 />
                 <span className="text-2xl mb-2">📸</span>
-                <span className="text-sm font-bold text-[#395886]">{t("admin.drag_drop")}</span>
-                <span className="text-xs text-[#638ECB] mt-1">{t("admin.drag_drop_hint")}</span>
+                <span className="text-sm font-bold text-[#2E3E41]">{t("admin.drag_drop")}</span>
+                <span className="text-xs text-[#00849A] mt-1">{t("admin.drag_drop_hint")}</span>
               </div>
 
               {uploadError && (
@@ -871,7 +871,7 @@ function VehicleCreateEditModal({
               {previewUrls.length > 0 && (
                 <div className="mt-3 grid grid-cols-3 sm:grid-cols-6 gap-2">
                   {previewUrls.map((url, idx) => (
-                    <div key={idx} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#D5DEEF] group">
+                    <div key={idx} className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#D5E0E1] group">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={url} alt="Preview" className="w-full h-full object-cover" />
                       <button
@@ -893,11 +893,11 @@ function VehicleCreateEditModal({
 
           {/* Departure Conditions */}
           <div className="flex flex-col gap-2">
-              <label className="text-xs font-bold text-[#395886] uppercase tracking-wider">
+              <label className="text-xs font-bold text-[#2E3E41] uppercase tracking-wider">
                 {t("admin.vehicle_condition")}
               </label>
             {conditionsLoading ? (
-              <div className="text-xs font-bold text-[#638ECB]">{t("admin.loading")}</div>
+              <div className="text-xs font-bold text-[#00849A]">{t("admin.loading")}</div>
             ) : allConditions.length === 0 ? (
               <div className="text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 rounded-xl p-3">
                 {t("admin.no_conditions")}
@@ -919,8 +919,8 @@ function VehicleCreateEditModal({
                       }}
                       className={`px-3 py-2 rounded-xl text-xs font-bold border-2 transition-all cursor-pointer ${
                         selected
-                          ? "border-[#395886] bg-[#F0F3FA] text-[#395886]"
-                          : "border-[#D5DEEF] text-[#638ECB] hover:border-[#638ECB]"
+                          ? "border-[#2E3E41] bg-[#F2F6F6] text-[#2E3E41]"
+                          : "border-[#D5E0E1] text-[#00849A] hover:border-[#00849A]"
                       }`}
                     >
                       {selected ? "✓ " : ""}{cond.name}
@@ -932,19 +932,19 @@ function VehicleCreateEditModal({
           </div>
 
           {/* Buttons */}
-          <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#D5DEEF]/40">
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#D5E0E1]/40">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-5 py-3 rounded-xl border border-[#D5DEEF] bg-white text-[#395886] font-bold text-sm transition-all hover:bg-[#F0F3FA] active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="px-5 py-3 rounded-xl border border-[#D5E0E1] bg-white text-[#2E3E41] font-bold text-sm transition-all hover:bg-[#F2F6F6] active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               Annuler
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-6 py-3 rounded-xl bg-[#395886] text-white font-bold text-sm transition-all hover:bg-[#395886]/90 hover:shadow-md active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-[#2E3E41] text-white font-bold text-sm transition-all hover:bg-[#2E3E41]/90 hover:shadow-md active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               {submitting ? "Enregistrement..." : mode === "create" ? "Ajouter à la flotte" : "Enregistrer"}
             </button>
@@ -997,7 +997,7 @@ function VehicleViewModal({
       maxWidthClassName="max-w-4xl"
     >
       {!vehicle ? (
-        <div className="py-12 text-center text-sm font-bold text-[#638ECB]">
+        <div className="py-12 text-center text-sm font-bold text-[#00849A]">
           {t("admin.no_vehicle_specs")}
         </div>
       ) : (
@@ -1005,7 +1005,7 @@ function VehicleViewModal({
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
             {/* Gallery Section */}
             <div className="lg:col-span-3 flex flex-col gap-3">
-              <div className="bg-[#F0F3FA] rounded-2xl overflow-hidden aspect-[16/10] border border-[#D5DEEF] shadow-inner relative flex items-center justify-center">
+              <div className="bg-[#F2F6F6] rounded-2xl overflow-hidden aspect-[16/10] border border-[#D5E0E1] shadow-inner relative flex items-center justify-center">
                 {pictures.length > 0 ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -1014,7 +1014,7 @@ function VehicleViewModal({
                     className="w-full h-full object-cover transition-all duration-300"
                   />
                 ) : (
-                  <div className="text-sm font-bold text-[#638ECB]/70">{t("admin.no_image_available")}</div>
+                  <div className="text-sm font-bold text-[#00849A]/70">{t("admin.no_image_available")}</div>
                 )}
               </div>
 
@@ -1027,8 +1027,8 @@ function VehicleViewModal({
                       onClick={() => setActiveIdx(idx)}
                       className={`relative w-20 aspect-[4/3] rounded-xl overflow-hidden border-2 cursor-pointer transition-all ${
                         idx === activeIdx
-                          ? "border-[#395886] ring-2 ring-[#638ECB]/50"
-                          : "border-[#D5DEEF] opacity-70 hover:opacity-100"
+                          ? "border-[#2E3E41] ring-2 ring-[#00849A]/50"
+                          : "border-[#D5E0E1] opacity-70 hover:opacity-100"
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1043,70 +1043,70 @@ function VehicleViewModal({
             <div className="lg:col-span-2 flex flex-col justify-between">
               <div className="flex flex-col gap-4">
                 <div>
-                  <span className="px-3 py-1.5 rounded-xl bg-[#F0F3FA] border border-[#D5DEEF]/50 text-xs font-black text-[#395886] inline-block">
+                  <span className="px-3 py-1.5 rounded-xl bg-[#F2F6F6] border border-[#D5E0E1]/50 text-xs font-black text-[#2E3E41] inline-block">
                     {categoryName ?? t("admin.class_standard")}
                   </span>
-                  <h3 className="text-2xl font-black text-[#395886] mt-2 leading-tight">
+                  <h3 className="text-2xl font-black text-[#2E3E41] mt-2 leading-tight">
                     {vehicle.marque}
                   </h3>
-                  <p className="text-sm font-bold text-[#638ECB]">
+                  <p className="text-sm font-bold text-[#00849A]">
                     {vehicle.model} ({vehicle.year})
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#F0F3FA]/40 border border-[#D5DEEF]/40 grid grid-cols-2 gap-3.5">
+                <div className="p-4 rounded-2xl bg-[#F2F6F6]/40 border border-[#D5E0E1]/40 grid grid-cols-2 gap-3.5">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.fuel")}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.fuel")}</span>
                     <span className="text-sm font-bold text-slate-800">{vehicle.fuelType}</span>
                   </div>
                   {!!vehicle.transmission && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("transmission")}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("transmission")}</span>
                       <span className="text-sm font-bold text-slate-800">{vehicle.transmission}</span>
                     </div>
                   )}
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.registration_label")}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.registration_label")}</span>
                     <span className="text-sm font-bold text-slate-800">{vehicle.registration}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.km_label")}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.km_label")}</span>
                     <span className="text-sm font-bold text-slate-800">{vehicle.km.toLocaleString()} km</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.seats_label")}</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.seats_label")}</span>
                     <span className="text-sm font-bold text-slate-800">{vehicle.Occupants} {t("admin.occupants_label")}</span>
                   </div>
                   {!!vehicle.air_conditioner && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.air_conditioning")}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.air_conditioning")}</span>
                       <span className="text-sm font-bold text-green-600">{t("admin.included")}</span>
                     </div>
                   )}
                   {!!vehicle.gps && (
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.gps_checkbox")}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.gps_checkbox")}</span>
                       <span className="text-sm font-bold text-green-600">{t("admin.included")}</span>
                     </div>
                   )}
                   {(currentCountryName || currentCityName) && (
                     <div className="col-span-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.current_position")}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.current_position")}</span>
                       <span className="text-sm font-bold text-slate-800">{currentCityName || ""}{currentCityName && currentCountryName ? ", " : ""}{currentCountryName || ""}</span>
                     </div>
                   )}
                 </div>
 
-                <div className="border-t border-[#D5DEEF]/40 pt-4 flex items-baseline justify-between">
-                  <span className="text-sm font-black text-[#395886]">{t("admin.daily_rate")}</span>
+                <div className="border-t border-[#D5E0E1]/40 pt-4 flex items-baseline justify-between">
+                  <span className="text-sm font-black text-[#2E3E41]">{t("admin.daily_rate")}</span>
                   <div className="text-right">
-                    <span className="text-3xl font-black text-[#395886]">{vehicle.pricePerDay} MAD</span>
-                    <span className="text-[#638ECB] text-xs font-bold ml-1">{t("admin.price_per_day_label")}</span>
+                    <span className="text-3xl font-black text-[#2E3E41]">{vehicle.pricePerDay} MAD</span>
+                    <span className="text-[#00849A] text-xs font-bold ml-1">{t("admin.price_per_day_label")}</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-col gap-2 pt-4 border-t border-[#D5DEEF]/30">
+              <div className="mt-6 flex flex-col gap-2 pt-4 border-t border-[#D5E0E1]/30">
                 <button
                   type="button"
                   disabled={removing}
@@ -1452,14 +1452,14 @@ export default function AdminVehiclesPage() {
   return (
     <div className="w-full max-w-[1500px] mx-auto flex flex-col gap-6">
       {/* ── Header + Filtres fusionné ── */}
-      <div className="bg-white rounded-3xl border border-[#D5DEEF] overflow-hidden">
+      <div className="bg-white rounded-3xl border border-[#D5E0E1] overflow-hidden">
         <div className="p-5 sm:p-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-[#395886] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-[#2E3E41] tracking-tight">
                 {t("admin.vehicle_list_title")}
               </h1>
-              <p className="text-xs font-semibold text-[#638ECB] mt-0.5">
+              <p className="text-xs font-semibold text-[#00849A] mt-0.5">
                 {t("admin.vehicle_count", { count: String(vehicles.length) })}
               </p>
             </div>
@@ -1468,14 +1468,14 @@ export default function AdminVehiclesPage() {
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="h-10 px-4 rounded-xl bg-[#395886] hover:bg-[#395886]/90 text-white font-bold text-xs transition-all hover:shadow-md active:scale-95 cursor-pointer flex items-center gap-1.5"
+                className="h-10 px-4 rounded-xl bg-[#2E3E41] hover:bg-[#2E3E41]/90 text-white font-bold text-xs transition-all hover:shadow-md active:scale-95 cursor-pointer flex items-center gap-1.5"
               >
                 <span className="text-sm leading-none">+</span> Ajouter
               </button>
               <button
                 type="button"
                 onClick={() => setCategoriesManagerOpen(true)}
-                className="h-10 px-4 rounded-xl border border-[#D5DEEF] bg-white hover:bg-[#F0F3FA] text-[#395886] font-bold text-xs transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
+                className="h-10 px-4 rounded-xl border border-[#D5E0E1] bg-white hover:bg-[#F2F6F6] text-[#2E3E41] font-bold text-xs transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
               >
                 <SettingsIcon /> Catégories
               </button>
@@ -1484,8 +1484,8 @@ export default function AdminVehiclesPage() {
                 onClick={() => setFilterOpen(!filterOpen)}
                 className={`h-10 px-4 rounded-xl font-bold text-xs transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 ${
                   filterOpen
-                    ? "bg-[#395886] text-white shadow-sm"
-                    : "border border-[#D5DEEF] bg-white hover:bg-[#F0F3FA] text-[#395886]"
+                    ? "bg-[#2E3E41] text-white shadow-sm"
+                    : "border border-[#D5E0E1] bg-white hover:bg-[#F2F6F6] text-[#2E3E41]"
                 }`}
               >
                 <SearchIcon />
@@ -1495,19 +1495,19 @@ export default function AdminVehiclesPage() {
           </div>
 
           {filterOpen && (
-            <div className="mt-5 pt-5 border-t border-[#D5DEEF]">
+            <div className="mt-5 pt-5 border-t border-[#D5E0E1]">
               {/* Catégories */}
               <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#395886] uppercase tracking-wider">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#2E3E41] uppercase tracking-wider">
                   <span>{t("admin.categories")}</span>
-                  <span className="h-5 px-2 bg-[#F0F3FA] text-[#395886] rounded-md text-[10px] font-black flex items-center justify-center">
+                  <span className="h-5 px-2 bg-[#F2F6F6] text-[#2E3E41] rounded-md text-[10px] font-black flex items-center justify-center">
                     {categories.length}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="text-[10px] font-bold text-[#638ECB] hover:text-[#395886] cursor-pointer px-2 py-1 rounded-lg hover:bg-[#F0F3FA] transition-colors"
+                  className="text-[10px] font-bold text-[#00849A] hover:text-[#2E3E41] cursor-pointer px-2 py-1 rounded-lg hover:bg-[#F2F6F6] transition-colors"
                 >
                   {t("admin.clear")}
                 </button>
@@ -1525,8 +1525,8 @@ export default function AdminVehiclesPage() {
                   onClick={() => setSelectedCategoryId(0)}
                   className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                     selectedCategoryId === 0
-                      ? "bg-[#395886] text-white shadow-md"
-                      : "bg-white text-[#638ECB] border border-[#D5DEEF] hover:bg-[#F0F3FA] hover:text-[#395886]"
+                      ? "bg-[#2E3E41] text-white shadow-md"
+                      : "bg-white text-[#00849A] border border-[#D5E0E1] hover:bg-[#F2F6F6] hover:text-[#2E3E41]"
                   }`}
                 >
                   📁 Toutes
@@ -1539,8 +1539,8 @@ export default function AdminVehiclesPage() {
                     onClick={() => setSelectedCategoryId(cat.id)}
                     className={`whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                       selectedCategoryId === cat.id
-                        ? "bg-[#395886] text-white shadow-md"
-                        : "bg-[#F0F3FA] text-[#638ECB] hover:bg-[#D5DEEF] hover:text-[#395886]"
+                        ? "bg-[#2E3E41] text-white shadow-md"
+                        : "bg-[#F2F6F6] text-[#00849A] hover:bg-[#D5E0E1] hover:text-[#2E3E41]"
                     }`}
                   >
                     📄 {cat.name}
@@ -1548,13 +1548,13 @@ export default function AdminVehiclesPage() {
                 ))}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-[#D5DEEF]">
+              <div className="mt-5 pt-4 border-t border-[#D5E0E1]">
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.brand")}</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#2E3E41]">{t("admin.brand")}</label>
                     <input
                       type="text"
-                      className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                      className="rounded-xl border border-[#D5E0E1] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                       placeholder="ex. BMW"
                       value={filters.marque}
                       onChange={(e) => setFilters({ ...filters, marque: e.target.value })}
@@ -1562,10 +1562,10 @@ export default function AdminVehiclesPage() {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.model")}</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#2E3E41]">{t("admin.model")}</label>
                     <input
                       type="text"
-                      className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+                      className="rounded-xl border border-[#D5E0E1] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
                       placeholder="ex. Clio"
                       value={filters.model}
                       onChange={(e) => setFilters({ ...filters, model: e.target.value })}
@@ -1573,9 +1573,9 @@ export default function AdminVehiclesPage() {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.fuel")}</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#2E3E41]">{t("admin.fuel")}</label>
                     <select
-                      className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#395886]/20 focus:border-[#395886] outline-none transition-colors"
+                      className="rounded-xl border border-[#D5E0E1] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#2E3E41]/20 focus:border-[#2E3E41] outline-none transition-colors"
                       value={filters.fuelType}
                       onChange={(e) => setFilters({ ...filters, fuelType: e.target.value })}
                     >
@@ -1588,9 +1588,9 @@ export default function AdminVehiclesPage() {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("transmission")}</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#2E3E41]">{t("transmission")}</label>
                     <select
-                      className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#395886]/20 focus:border-[#395886] outline-none transition-colors"
+                      className="rounded-xl border border-[#D5E0E1] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#2E3E41]/20 focus:border-[#2E3E41] outline-none transition-colors"
                       value={filters.transmission}
                       onChange={(e) => setFilters({ ...filters, transmission: e.target.value })}
                     >
@@ -1601,10 +1601,10 @@ export default function AdminVehiclesPage() {
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#395886]">{t("admin.seats")}</label>
+                    <label className="text-[9px] font-bold uppercase tracking-wider text-[#2E3E41]">{t("admin.seats")}</label>
                     <input
                       type="text"
-                      className="rounded-xl border border-[#D5DEEF] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#638ECB] outline-none"
+                      className="rounded-xl border border-[#D5E0E1] bg-transparent px-3 py-2 text-slate-800 text-xs font-semibold focus:ring-2 focus:ring-[#00849A] outline-none"
                       placeholder="ex. 5"
                       value={filters.Occupants}
                       onChange={(e) => setFilters({ ...filters, Occupants: e.target.value })}
@@ -1616,7 +1616,7 @@ export default function AdminVehiclesPage() {
                   <button
                     type="button"
                     onClick={applyFilters}
-                    className="h-9 px-5 rounded-xl bg-[#395886] hover:bg-[#395886]/90 text-white font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:shadow-md active:scale-95"
+                    className="h-9 px-5 rounded-xl bg-[#2E3E41] hover:bg-[#2E3E41]/90 text-white font-bold text-xs transition-all flex items-center gap-1.5 cursor-pointer hover:shadow-md active:scale-95"
                   >
                     <SearchIcon /> Appliquer
                   </button>

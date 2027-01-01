@@ -74,15 +74,15 @@ export default function AdminTypeVehiculeEditPage() {
             <button
               type="button"
               onClick={() => router.push("/admin/type-vehicules")}
-              className="h-10 w-10 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] transition-all flex items-center justify-center cursor-pointer"
+              className="h-10 w-10 rounded-xl bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] transition-all flex items-center justify-center cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-[#395886] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-[#2E3E41] tracking-tight">
                 {t("admin.edit_type_vehicule")}
               </h1>
-              <p className="text-xs font-semibold text-[#638ECB] mt-0.5">
+              <p className="text-xs font-semibold text-[#00849A] mt-0.5">
                 {type?.name ?? ""}
               </p>
             </div>
@@ -94,11 +94,11 @@ export default function AdminTypeVehiculeEditPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-white rounded-3xl border border-[#D5DEEF]/60 shadow-sm p-6 sm:p-8 max-w-xl"
+        className="bg-white rounded-3xl border border-[#D5E0E1]/60 shadow-sm p-6 sm:p-8 max-w-xl"
       >
         {loading ? (
-          <div className="flex items-center gap-3 text-sm font-bold text-[#638ECB]">
-            <div className="w-5 h-5 border-2 border-[#638ECB] border-t-transparent rounded-full animate-spin" />
+          <div className="flex items-center gap-3 text-sm font-bold text-[#00849A]">
+            <div className="w-5 h-5 border-2 border-[#00849A] border-t-transparent rounded-full animate-spin" />
             {t("loading")}
           </div>
         ) : (
@@ -118,11 +118,11 @@ export default function AdminTypeVehiculeEditPage() {
             )}
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#638ECB]">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#00849A]">
                 {t("admin.type_vehicule_name")}
               </label>
               <input
-                className="h-11 rounded-xl border border-[#D5DEEF] bg-white px-4 text-sm font-bold text-[#395886] placeholder:text-[#B0C4DE] focus:outline-none focus:ring-2 focus:ring-[#638ECB]/30 focus:border-[#638ECB] transition-all"
+                className="h-11 rounded-xl border border-[#D5E0E1] bg-white px-4 text-sm font-bold text-[#2E3E41] placeholder:text-[#9FB4B7] focus:outline-none focus:ring-2 focus:ring-[#00849A]/30 focus:border-[#00849A] transition-all"
                 placeholder="SUV, Berline, Utilitaire..."
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -134,14 +134,14 @@ export default function AdminTypeVehiculeEditPage() {
               <button
                 type="submit"
                 disabled={!canSubmit || submitting}
-                className="flex-1 h-11 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:bg-[#2D4670] transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="flex-1 h-11 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:bg-[#3B5054] transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {submitting ? t("admin.saving") : t("admin.save_type_vehicule")}
               </button>
               <button
                 type="button"
                 onClick={() => router.push("/admin/type-vehicules")}
-                className="h-11 px-6 rounded-xl border border-[#D5DEEF] text-[#395886] font-extrabold text-sm hover:bg-[#F0F3FA] transition-all active:scale-95 cursor-pointer"
+                className="h-11 px-6 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-extrabold text-sm hover:bg-[#F2F6F6] transition-all active:scale-95 cursor-pointer"
               >
                 {t("admin.cancel")}
               </button>

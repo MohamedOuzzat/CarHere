@@ -150,7 +150,7 @@ function RuleCard({ ruleKey, index }: { ruleKey: string; index: number }) {
         <div className="flex-1" />
 
         {/* Label */}
-        <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] mb-4 text-[#F59E0B]/80 flex items-center gap-2 px-4 py-2 rounded-lg bg-black/40 border border-white/10 backdrop-blur-sm w-fit">
+        <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] mb-4 text-[#B8EE78]/80 flex items-center gap-2 px-4 py-2 rounded-lg bg-black/40 border border-white/10 backdrop-blur-sm w-fit">
           <Icon className="w-4 h-4" />
           {t(`rules.${ruleKey}`)}
         </span>
@@ -173,7 +173,7 @@ function RuleCard({ ruleKey, index }: { ruleKey: string; index: number }) {
           }}
         >
           <p className="text-xs sm:text-sm text-white leading-relaxed flex items-start gap-2">
-            <Info className="w-4 h-4 text-[#F59E0B] shrink-0 mt-0.5" />
+            <Info className="w-4 h-4 text-[#B8EE78] shrink-0 mt-0.5" />
             <span>{t(`rules.${ruleKey}.detail`)}</span>
           </p>
         </div>
@@ -184,9 +184,9 @@ function RuleCard({ ruleKey, index }: { ruleKey: string; index: number }) {
             className="flex items-center justify-center gap-3 w-full py-4 sm:py-5 rounded-xl text-sm sm:text-base font-extrabold uppercase tracking-wider transition-all duration-400"
             style={{
               background: isHovered
-                ? "linear-gradient(135deg, #F59E0B, #D97706)"
+                ? "linear-gradient(135deg, #B8EE78, #8FCF45)"
                 : "linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.1))",
-              color: isHovered ? "#0F172A" : "#F59E0B",
+              color: isHovered ? "#0F172A" : "#B8EE78",
               border: isHovered
                 ? "1px solid rgba(245,158,11,0.5)"
                 : "1px solid rgba(245,158,11,0.25)",
@@ -221,7 +221,7 @@ function Particles() {
       {particles.map((p) => (
         <motion.div
           key={p.id}
-          className="absolute rounded-full bg-white/10 dark:bg-[#F39C12]/10"
+          className="absolute rounded-full bg-white/10 dark:bg-[#A5E65A]/10"
           style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.size, height: p.size }}
           animate={{ y: [0, -30, 0], opacity: [0.3, 0.8, 0.3] }}
           transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: "easeInOut" }}
@@ -238,13 +238,13 @@ export default function ReglesPage() {
 
   return (
     <PageErrorBoundary>
-    <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
+    <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] transition-colors duration-500">
       {/* Premium Header */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#111A1C] via-[#111A1C] to-[#111A1C]">
         <Particles />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#00849A]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
         <div className="relative max-w-7xl mx-auto px-6 py-14">
           <BackButton />
           <motion.div
@@ -256,17 +256,17 @@ export default function ReglesPage() {
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                 <Info className="w-5 h-5 text-white" />
               </div>
-              <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">Informations</span>
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A] text-sm font-bold uppercase tracking-[0.2em]">Informations</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-black text-[#FF7B00] tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-5xl font-black text-[#4A7C0F] dark:text-[#A5E65A] tracking-tight leading-tight">
               {t("rules.title")}
             </h1>
-            <p className="text-[#FF7B00] text-base font-semibold mt-2 max-w-xl">
+            <p className="text-[#4A7C0F] dark:text-[#A5E65A] text-base font-semibold mt-2 max-w-xl">
               {t("rules.subtitle")}
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F0F3FA]/20 to-[#F0F3FA] dark:via-[#070b14]/20 dark:to-[#070b14] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F2F6F6]/20 to-[#F2F6F6] dark:via-[#111A1C]/20 dark:to-[#111A1C] pointer-events-none" />
       </div>
 
       {/* Cards Section */}

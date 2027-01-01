@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "cross-env NEXT_WEBPACK_USEPOLLING=1 next dev",
+    "dev": "next dev",
     "dev:fast": "next dev",
     "build": "next build && next-sitemap --config next-sitemap.config.js",
     "start": "next start",

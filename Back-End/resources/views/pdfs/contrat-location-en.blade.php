@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
     <meta charset="utf-8">
-    <title>Vehicle Rental Contract - CARFORFAR</title>
+    <title>Vehicle Rental Contract - CarHere</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -90,7 +90,7 @@
 </head>
 <body>
 <div class="watermark">
-    <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+    <img src="{{ $logoBase64 }}" alt="CarHere">
 </div>
 <div class="page-frame">
     <div class="top-bar"></div>
@@ -102,10 +102,10 @@
 
     <div class="header">
         <div class="header-logo-cell">
-            <img src="{{ $logoBase64 }}" alt="CARFORFAR"/>        </div>
+            <img src="{{ $logoBase64 }}" alt="CarHere"/>        </div>
         <div class="header-title-cell">
             <div class="header-title">VEHICLE RENTAL CONTRACT</div>
-            <div class="header-company">CARFORFAR</div>
+            <div class="header-company">CarHere</div>
             <div class="header-meta">
                 Contract N&deg; : <strong>{{ str_pad($reservation->id, 6, '0', STR_PAD_LEFT) }}</strong>
                 <span>|</span> Date : <strong>{{ \Carbon\Carbon::now()->format('d/m/Y') }}</strong>
@@ -115,7 +115,7 @@
             </div>
         </div>
         <div class="header-logo-cell">
-            <img src="{{ $logoBase64 }}" alt="CARFORFAR"/>        </div>
+            <img src="{{ $logoBase64 }}" alt="CarHere"/>        </div>
     </div>
 
     @php $u = $reservation->user; @endphp
@@ -318,7 +318,7 @@
         <div class="section-num">11</div>
         <div class="section-title">IN CASE OF ACCIDENT OR BREAKDOWN</div>
     </div>
-    <div class="bilingual-row"><span class="bullet">1.</span> Immediately inform CARFORFAR</div>
+    <div class="bilingual-row"><span class="bullet">1.</span> Immediately inform CarHere</div>
     <div class="bilingual-row"><span class="bullet">2.</span> Notify the competent authorities</div>
     <div class="bilingual-row"><span class="bullet">3.</span> Fill out an accident report</div>
     <div class="bilingual-row"><span class="bullet">4.</span> Submit all documents within 24 hours</div>
@@ -350,8 +350,8 @@
     </div>
     <div class="signatures" style="margin-top:6px;">
         <div class="sig-box" style="width:{{ ($hasExtra || $hasClient) ? '31%' : '48%' }};">
-            <div class="sig-title">The Lessor (CARFORFAR)</div>
-            <div class="sig-name">Name : CARFORFAR</div>
+            <div class="sig-title">The Lessor (CarHere)</div>
+            <div class="sig-name">Name : CarHere</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-hint">Signature</div>
@@ -391,13 +391,13 @@
     </div>
 
     <div class="footer">
-        &copy; {{ date('Y') }} CARFORFAR &mdash; Car rental in Marrakech &nbsp;|&nbsp;
+        &copy; {{ date('Y') }} CarHere &mdash; Car rental in Marrakech &nbsp;|&nbsp;
         Contract generated on {{ \Carbon\Carbon::now()->format('d/m/Y \à H:i') }} &nbsp;|&nbsp;
         contact@carforfar.com
     </div>
 
     <div class="footer-logo">
-        <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+        <img src="{{ $logoBase64 }}" alt="CarHere">
     </div>
 
 </div>

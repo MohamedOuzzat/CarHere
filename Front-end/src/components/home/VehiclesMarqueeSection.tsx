@@ -112,15 +112,15 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
 
             <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-              <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#395886]/70 dark:bg-[#0f1729]/70 backdrop-blur-md px-2.5 py-[5px] rounded-full border border-white/10">
+              <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#2E3E41]/70 dark:bg-[#1A2527]/70 backdrop-blur-md px-2.5 py-[5px] rounded-full border border-white/10">
                 {v.year}
               </span>
-              <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#F39C12]/70 backdrop-blur-md px-2.5 py-[5px] rounded-full border border-[#F39C12]/20 inline-flex items-center gap-1">
+              <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#A5E65A]/70 backdrop-blur-md px-2.5 py-[5px] rounded-full border border-[#A5E65A]/20 inline-flex items-center gap-1">
                 {fuelTypeIcon[v.fuelType]}
                 {v.fuelType}
               </span>
               {v.category && (
-                <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#638ECB]/70 backdrop-blur-md px-2.5 py-[5px] rounded-full border border-white/10">
+                <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#00849A]/70 backdrop-blur-md px-2.5 py-[5px] rounded-full border border-white/10">
                   {v.category.name}
                 </span>
               )}
@@ -151,7 +151,7 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
             <div className="flex-1 p-4 flex flex-col relative z-10">
               <div className="flex items-center gap-2.5 mb-2.5">
                 {item.brandLogoSrc ? (
-                  <div className="w-9 h-9 rounded-[10px] bg-[#F0F3FA] dark:bg-[#1a2438] flex items-center justify-center p-1.5 shrink-0 border border-[#D5DEEF]/30 dark:border-[#1e293b]/50">
+                  <div className="w-9 h-9 rounded-[10px] bg-[#F2F6F6] dark:bg-[#1a2438] flex items-center justify-center p-1.5 shrink-0 border border-[#D5E0E1]/30 dark:border-[#253235]/50">
                     <img
                       src={item.brandLogoSrc}
                       alt={v.marque}
@@ -159,26 +159,26 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
                     />
                   </div>
                 ) : (
-                  <div className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-[#395886] to-[#2d4670] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-[10px] bg-gradient-to-br from-[#2E3E41] to-[#3B5054] flex items-center justify-center shrink-0">
                     <span className="text-xs font-black text-white">
                       {v.marque.charAt(0)}
                     </span>
                   </div>
                 )}
                 <div className="min-w-0">
-                  <h3 className="text-[14px] font-bold text-[#395886] dark:text-[#D5DEEF] leading-tight truncate">
+                  <h3 className="text-[14px] font-bold text-[#2E3E41] dark:text-[#D5E0E1] leading-tight truncate">
                     {v.marque} {v.model}
                   </h3>
-                  <p className="text-[10px] text-[#638ECB] dark:text-[#94A3B8] mt-0.5 font-medium">
+                  <p className="text-[10px] text-[#00849A] dark:text-[#94A3B8] mt-0.5 font-medium">
                     {v.year} &middot; {fuelLabel(v.fuelType)}
                   </p>
                 </div>
               </div>
 
-              <div className="h-px bg-gradient-to-r from-transparent via-[#D5DEEF]/40 dark:via-[#1e293b]/60 to-transparent mb-2.5" />
+              <div className="h-px bg-gradient-to-r from-transparent via-[#D5E0E1]/40 dark:via-[#253235]/60 to-transparent mb-2.5" />
 
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#638ECB] dark:text-[#94A3B8] bg-[#F0F3FA] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5DEEF]/20 dark:border-[#1e293b]/40">
+                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#00849A] dark:text-[#94A3B8] bg-[#F2F6F6] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5E0E1]/20 dark:border-[#253235]/40">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
@@ -187,7 +187,7 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
                   </svg>
                   {v.Occupants && Number(v.Occupants) > 0 ? `${v.Occupants} places` : null}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#638ECB] dark:text-[#94A3B8] bg-[#F0F3FA] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5DEEF]/20 dark:border-[#1e293b]/40">
+                <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#00849A] dark:text-[#94A3B8] bg-[#F2F6F6] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5E0E1]/20 dark:border-[#253235]/40">
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 6v6l4 2" />
@@ -195,7 +195,7 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
                   {v.km.toLocaleString()} km
                 </span>
                 {v.air_conditioner && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#638ECB] dark:text-[#94A3B8] bg-[#F0F3FA] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5DEEF]/20 dark:border-[#1e293b]/40">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#00849A] dark:text-[#94A3B8] bg-[#F2F6F6] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5E0E1]/20 dark:border-[#253235]/40">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M4 7V4h16v3" />
                       <path d="M9 20h6" />
@@ -207,7 +207,7 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
                   </span>
                 )}
                 {v.gps && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#638ECB] dark:text-[#94A3B8] bg-[#F0F3FA] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5DEEF]/20 dark:border-[#1e293b]/40">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#00849A] dark:text-[#94A3B8] bg-[#F2F6F6] dark:bg-[#1a2438] px-2 py-[4px] rounded-md border border-[#D5E0E1]/20 dark:border-[#253235]/40">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="12" cy="10" r="3" />
                       <path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z" />
@@ -224,7 +224,7 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
                   e.stopPropagation();
                   router.push(`/vehicules/${v.id}`);
                 }}
-                className="w-full py-2.5 rounded-xl bg-[#FF7B00] hover:bg-[#e66f00] text-[#1f2124] text-[11px] font-black uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer"
+                className="w-full py-2.5 rounded-xl bg-[#A5E65A] hover:bg-[#8FCF45] text-[#111A1C] text-[11px] font-black uppercase tracking-wider transition-all duration-200 active:scale-95 cursor-pointer"
               >
                 Réserv. →
               </button>
@@ -237,9 +237,9 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
   );
 
   return (
-    <section className="bg-[#F3F3F3] dark:bg-[#070b14] py-28 md:py-32 px-4 sm:px-8 overflow-hidden relative transition-colors duration-500">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#638ECB]/5 dark:bg-[#638ECB]/[0.03] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[300px] bg-[#F39C12]/[0.03] dark:bg-[#F39C12]/[0.02] rounded-full blur-3xl pointer-events-none" />
+    <section className="bg-[#F3F3F3] dark:bg-[#111A1C] py-28 md:py-32 px-4 sm:px-8 overflow-hidden relative transition-colors duration-500">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#00849A]/5 dark:bg-[#00849A]/[0.03] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[600px] h-[300px] bg-[#A5E65A]/[0.03] dark:bg-[#A5E65A]/[0.02] rounded-full blur-3xl pointer-events-none" />
 
       <m.div
         initial={{ opacity: 0, y: 40 }}
@@ -249,14 +249,14 @@ export default function VehiclesMarqueeSection({ vehicles: propVehicles = [], ma
         className="max-w-7xl mx-auto mb-16 relative z-10"
       >
         <div className="text-center">
-          <span className="inline-flex items-center gap-2.5 text-[#F39C12] text-[11px] font-bold tracking-[0.25em] uppercase bg-[#F39C12]/[0.08] px-5 py-2.5 rounded-full border border-[#F39C12]/20 backdrop-blur-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F39C12] animate-pulse" />
+          <span className="inline-flex items-center gap-2.5 text-[#4A7C0F] dark:text-[#A5E65A] text-[11px] font-bold tracking-[0.25em] uppercase bg-[#A5E65A]/[0.08] px-5 py-2.5 rounded-full border border-[#A5E65A]/20 backdrop-blur-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#A5E65A] animate-pulse" />
             {t("home.marquee.badge")}
           </span>
-          <h2 className="text-4xl md:text-5xl lg:text-[56px] font-black text-[#395886] dark:text-[#D5DEEF] mt-6 leading-[1.1] tracking-tight">
+          <h2 className="text-4xl md:text-5xl lg:text-[56px] font-black text-[#2E3E41] dark:text-[#D5E0E1] mt-6 leading-[1.1] tracking-tight">
             {t("home.marquee.title")}
           </h2>
-          <p className="text-[#638ECB] dark:text-[#94A3B8] text-lg md:text-xl mt-5 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#00849A] dark:text-[#94A3B8] text-lg md:text-xl mt-5 max-w-2xl mx-auto leading-relaxed">
             {t("home.marquee.subtitle")}
           </p>
         </div>

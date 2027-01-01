@@ -398,14 +398,14 @@ export default function VehiculesPage() {
         <label className="block text-[10px] uppercase tracking-[0.15em] font-bold text-gray-400 dark:text-[#94A3B8] mb-1.5">
           {t("vehicles.search_label")}
         </label>
-        <div className="h-[44px] bg-white dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl flex items-center px-4">
+        <div className="h-[44px] bg-white dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl flex items-center px-4">
           <Search className="w-[16px] h-[16px] text-gray-400 dark:text-[#64748b]" />
           <input
             type="text"
             placeholder={t("vehicles.search_placeholder")}
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            className="bg-transparent outline-none ml-2.5 w-full text-[14px] text-gray-700 dark:text-[#D5DEEF] placeholder:text-gray-400 dark:placeholder:text-[#64748b]"
+            className="bg-transparent outline-none ml-2.5 w-full text-[14px] text-gray-700 dark:text-[#D5E0E1] placeholder:text-gray-400 dark:placeholder:text-[#64748b]"
           />
         </div>
       </div>
@@ -418,7 +418,7 @@ export default function VehiculesPage() {
         <select
           value={selectedCategories[0] || ""}
           onChange={(e) => setSelectedCategories(e.target.value ? [e.target.value] : [])}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1]"
         >
           <option value="">All categories</option>
           {categories.map((cat) => (
@@ -435,7 +435,7 @@ export default function VehiculesPage() {
         <select
           value={pickupCountryId ?? ""}
           onChange={(e) => setPickupCountryId(e.target.value ? Number(e.target.value) : null)}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1]"
         >
           <option value="">{t("vehicles.all_types")}</option>
           {countries.map((c) => (
@@ -453,7 +453,7 @@ export default function VehiculesPage() {
           value={pickupCityId ?? ""}
           onChange={(e) => setPickupCityId(e.target.value ? Number(e.target.value) : null)}
           disabled={!pickupCountryId}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] disabled:opacity-50"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1] disabled:opacity-50"
         >
           <option value="">{t("vehicles.all_types")}</option>
           {pickupCities.map((c) => (
@@ -470,7 +470,7 @@ export default function VehiculesPage() {
         <select
           value={locationType}
           onChange={(e) => setLocationType(e.target.value)}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1]"
         >
           <option value="">{t("vehicles.all_types")}</option>
           <option value="airport">{t("vehicles.location_airport")}</option>
@@ -486,7 +486,7 @@ export default function VehiculesPage() {
         <div className="space-y-2">
           <Popover open={openDatePopover === "pickup"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "pickup" : null)}>
             <PopoverTrigger className="w-full">
-              <div className="w-full h-[44px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] flex items-center gap-2 cursor-pointer transition-all hover:bg-gray-100 dark:hover:bg-[#1e293b]/80 hover:border-gray-300 dark:hover:border-[#1e293b]">
+              <div className="w-full h-[44px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1] flex items-center gap-2 cursor-pointer transition-all hover:bg-gray-100 dark:hover:bg-[#253235]/80 hover:border-gray-300 dark:hover:border-[#253235]">
                 <CalendarDays className="w-4 h-4 shrink-0 text-gray-400 dark:text-[#94A3B8]" />
                 {pickupDate ? (
                   <span className="font-medium">{new Date(pickupDate + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}</span>
@@ -515,7 +515,7 @@ export default function VehiculesPage() {
           </Popover>
           <Popover open={openDatePopover === "return"} onOpenChange={(open: boolean) => setOpenDatePopover(open ? "return" : null)}>
             <PopoverTrigger disabled={!pickupDate} className="w-full">
-              <div className={`w-full h-[44px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF] flex items-center gap-2 transition-all ${!pickupDate ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:bg-gray-100 dark:hover:bg-[#1e293b]/80 hover:border-gray-300 dark:hover:border-[#1e293b]"}`}>
+              <div className={`w-full h-[44px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-4 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1] flex items-center gap-2 transition-all ${!pickupDate ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:bg-gray-100 dark:hover:bg-[#253235]/80 hover:border-gray-300 dark:hover:border-[#253235]"}`}>
                 <CalendarDays className="w-4 h-4 shrink-0 text-gray-400 dark:text-[#94A3B8]" />
                 {returnDate ? (
                   <span className="font-medium">{new Date(returnDate + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}</span>
@@ -570,7 +570,7 @@ export default function VehiculesPage() {
                         setMinPrice(val);
                       }
                     }}
-                    className="w-full h-[38px] rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-center text-[13px] font-bold text-gray-700 dark:text-white outline-none focus:border-[#99cc00] dark:focus:border-[#99cc00] transition-colors"
+                    className="w-full h-[38px] rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-center text-[13px] font-bold text-gray-700 dark:text-white outline-none focus:border-[#32D9CB] dark:focus:border-[#32D9CB] transition-colors"
                   />
                 </div>
                 <span className="text-gray-300 dark:text-white/20 font-bold">—</span>
@@ -586,13 +586,13 @@ export default function VehiculesPage() {
                         setMaxPrice(val);
                       }
                     }}
-                    className="w-full h-[38px] rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-center text-[13px] font-bold text-gray-700 dark:text-white outline-none focus:border-[#99cc00] dark:focus:border-[#99cc00] transition-colors"
+                    className="w-full h-[38px] rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-center text-[13px] font-bold text-gray-700 dark:text-white outline-none focus:border-[#32D9CB] dark:focus:border-[#32D9CB] transition-colors"
                   />
                 </div>
               </div>
               <div className="relative h-1 w-full bg-gray-200 dark:bg-white/5 rounded-full mb-2">
                 <div
-                  className="absolute h-full bg-[#99cc00] rounded-full"
+                  className="absolute h-full bg-[#32D9CB] rounded-full"
                   style={{ left: `${leftPct}%`, right: `${rightPct}%` }}
                 />
                 <input
@@ -633,7 +633,7 @@ export default function VehiculesPage() {
         <select
           value={selectedBrands[0] || ""}
           onChange={(e) => setSelectedBrands(e.target.value ? [e.target.value] : [])}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1]"
         >
           <option value="">All brands</option>
           {brands.map((brand) => (
@@ -650,7 +650,7 @@ export default function VehiculesPage() {
         <select
           value={selectedModel}
           onChange={(e) => setSelectedModel(e.target.value)}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1]"
         >
           <option value="">All models</option>
           {models.map((model) => (
@@ -667,7 +667,7 @@ export default function VehiculesPage() {
         <select
           value={selectedFuelTypes[0] || ""}
           onChange={(e) => setSelectedFuelTypes(e.target.value ? [e.target.value] : [])}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1]"
         >
           <option value="">All fuel types</option>
           {fuelTypes.map((type) => (
@@ -684,7 +684,7 @@ export default function VehiculesPage() {
         <select
           value={selectedSeats[0] || ""}
           onChange={(e) => setSelectedSeats(e.target.value ? [e.target.value] : [])}
-          className="w-full h-[42px] bg-gray-50 dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5DEEF]"
+          className="w-full h-[42px] bg-gray-50 dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 rounded-xl px-3 outline-none text-[14px] text-gray-700 dark:text-[#D5E0E1]"
         >
           <option value="">All seats</option>
           {seatsOptions.map((s) => (
@@ -697,7 +697,7 @@ export default function VehiculesPage() {
       {hasActiveFilters && (
         <button
           onClick={clearFilters}
-          className="w-full h-11 rounded-xl border border-gray-200 dark:border-[#475569] text-gray-400 dark:text-[#94A3B8] text-[12px] font-semibold hover:bg-gray-50 dark:hover:bg-[#1e293b]/60 transition-all duration-200 flex items-center justify-center gap-2"
+          className="w-full h-11 rounded-xl border border-gray-200 dark:border-[#475569] text-gray-400 dark:text-[#94A3B8] text-[12px] font-semibold hover:bg-gray-50 dark:hover:bg-[#253235]/60 transition-all duration-200 flex items-center justify-center gap-2"
         >
           <X className="w-4 h-4" />
           {t("vehicles.clear_filters")}
@@ -707,11 +707,11 @@ export default function VehiculesPage() {
   );
 
   return (
-    <div className="bg-gray-50/50 dark:bg-[#070b14] transition-colors duration-500">
+    <div className="bg-gray-50/50 dark:bg-[#111A1C] transition-colors duration-500">
       <JsonLd
         id="ld-breadcrumb-vehicules"
         data={breadcrumbLD([
-          { name: "CARFORFAR", url: SITE_URL },
+          { name: "CarHere", url: SITE_URL },
           { name: "Véhicules", url: `${SITE_URL}/vehicules` },
         ])}
       />
@@ -785,7 +785,7 @@ export default function VehiculesPage() {
                 transition={{ duration: 0.5, delay: 0.1 }}
               >
                 <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md text-white/80 text-[11px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full border border-white/15 mb-5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#F39C12] animate-[glow-pulse_2s_ease-in-out_infinite]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#A5E65A] animate-[glow-pulse_2s_ease-in-out_infinite]" />
                   {t("vehicles.featured_subtitle")}
                 </span>
               </motion.div>
@@ -815,7 +815,7 @@ export default function VehiculesPage() {
                 initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scaleX: 0 }}
                 animate={{ opacity: 1, scaleX: 1 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="origin-left mt-6 h-1 w-20 bg-gradient-to-r from-[#F39C12] to-transparent rounded-full"
+                className="origin-left mt-6 h-1 w-20 bg-gradient-to-r from-[#A5E65A] to-transparent rounded-full"
               />
             </div>
           </div>
@@ -830,7 +830,7 @@ export default function VehiculesPage() {
             </p>
             <button
               onClick={() => setSidebarOpen(true)}
-              className="h-10 px-4 rounded-xl bg-white dark:bg-[#1e293b]/60 border border-gray-200 dark:border-[#1e293b]/80 text-gray-700 dark:text-[#D5DEEF] text-[13px] font-semibold flex items-center gap-2 shadow-sm"
+              className="h-10 px-4 rounded-xl bg-white dark:bg-[#253235]/60 border border-gray-200 dark:border-[#253235]/80 text-gray-700 dark:text-[#D5E0E1] text-[13px] font-semibold flex items-center gap-2 shadow-sm"
             >
               <SlidersHorizontal className="w-4 h-4" />
               {t("vehicles.filters")}
@@ -840,9 +840,9 @@ export default function VehiculesPage() {
           <div className="flex gap-8">
             {/* Desktop sidebar */}
             <aside className="hidden lg:block w-[280px] xl:w-[320px] shrink-0">
-              <div className="sticky top-28 bg-white dark:bg-[#0f1729]/60 rounded-2xl border border-gray-200/80 dark:border-[#1e293b]/80 p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:shadow-sm">
+              <div className="sticky top-28 bg-white dark:bg-[#1A2527]/60 rounded-2xl border border-gray-200/80 dark:border-[#253235]/80 p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:shadow-sm">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-[11px] font-bold text-gray-500 dark:text-[#D5DEEF] uppercase tracking-[0.15em] flex items-center gap-2">
+                  <h3 className="text-[11px] font-bold text-gray-500 dark:text-[#D5E0E1] uppercase tracking-[0.15em] flex items-center gap-2">
                     <SlidersHorizontal className="w-4 h-4" />
                     {t("vehicles.filters")}
                   </h3>
@@ -855,13 +855,13 @@ export default function VehiculesPage() {
             {sidebarOpen && (
               <div className="fixed inset-0 z-50 lg:hidden">
                 <div className="absolute inset-0 bg-black/40" onClick={() => setSidebarOpen(false)} />
-                <div className="absolute right-0 top-0 bottom-0 w-[320px] max-w-[90vw] bg-white dark:bg-[#0f1729] shadow-2xl overflow-y-auto p-6 border-l border-gray-100 dark:border-[#1e293b]/60">
+                <div className="absolute right-0 top-0 bottom-0 w-[320px] max-w-[90vw] bg-white dark:bg-[#1A2527] shadow-2xl overflow-y-auto p-6 border-l border-gray-100 dark:border-[#253235]/60">
                   <div className="flex items-center justify-between mb-5">
-                    <h3 className="text-[11px] font-bold text-gray-500 dark:text-[#D5DEEF] uppercase tracking-[0.15em] flex items-center gap-2">
+                    <h3 className="text-[11px] font-bold text-gray-500 dark:text-[#D5E0E1] uppercase tracking-[0.15em] flex items-center gap-2">
                       <SlidersHorizontal className="w-4 h-4" />
                       {t("vehicles.filters")}
                     </h3>
-                    <button onClick={() => setSidebarOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-[#1e293b]/60">
+                    <button onClick={() => setSidebarOpen(false)} className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-[#253235]/60">
                       <X className="w-5 h-5 text-gray-500 dark:text-[#94A3B8]" />
                     </button>
                   </div>
@@ -900,16 +900,16 @@ export default function VehiculesPage() {
                       initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.06 }}
-                       className="bg-white dark:bg-[#0f1729] rounded-[18px] overflow-hidden border border-gray-100/60 dark:border-[#1e293b]/60"
+                       className="bg-white dark:bg-[#1A2527] rounded-[18px] overflow-hidden border border-gray-100/60 dark:border-[#253235]/60"
                     >
-                      <div className="h-[200px] sm:h-[240px] bg-gray-200/60 dark:bg-[#1e293b]/60 animate-pulse" />
+                      <div className="h-[200px] sm:h-[240px] bg-gray-200/60 dark:bg-[#253235]/60 animate-pulse" />
                       <div className="p-5 space-y-3">
-                        <div className="h-6 bg-gray-200/60 dark:bg-[#1e293b]/60 rounded-lg animate-pulse w-3/4" />
-                        <div className="h-4 bg-gray-200/60 dark:bg-[#1e293b]/60 rounded-lg animate-pulse w-1/3" />
-                        <div className="h-4 bg-gray-200/60 dark:bg-[#1e293b]/60 rounded-lg animate-pulse w-1/2" />
-                        <div className="border-t border-[#d5deeF]/40 dark:border-[#1e293b]/60 pt-4 flex justify-between">
-                          <div className="h-7 bg-gray-200/60 dark:bg-[#1e293b]/60 rounded-lg animate-pulse w-1/3" />
-                          <div className="h-10 w-24 bg-gray-200/60 dark:bg-[#1e293b]/60 rounded-xl animate-pulse" />
+                        <div className="h-6 bg-gray-200/60 dark:bg-[#253235]/60 rounded-lg animate-pulse w-3/4" />
+                        <div className="h-4 bg-gray-200/60 dark:bg-[#253235]/60 rounded-lg animate-pulse w-1/3" />
+                        <div className="h-4 bg-gray-200/60 dark:bg-[#253235]/60 rounded-lg animate-pulse w-1/2" />
+                        <div className="border-t border-[#D5E0E1]/40 dark:border-[#253235]/60 pt-4 flex justify-between">
+                          <div className="h-7 bg-gray-200/60 dark:bg-[#253235]/60 rounded-lg animate-pulse w-1/3" />
+                          <div className="h-10 w-24 bg-gray-200/60 dark:bg-[#253235]/60 rounded-xl animate-pulse" />
                         </div>
                       </div>
                     </motion.div>
@@ -921,7 +921,7 @@ export default function VehiculesPage() {
                   animate={{ opacity: 1, y: 0 }}
                   className="text-center py-20"
                 >
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white dark:bg-[#1e293b] border border-gray-100 dark:border-[#1e293b]/60 mb-6 shadow-sm">
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-white dark:bg-[#253235] border border-gray-100 dark:border-[#253235]/60 mb-6 shadow-sm">
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-gray-400 dark:text-[#64748b]">
                       <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
                     </svg>
@@ -943,14 +943,14 @@ export default function VehiculesPage() {
                         whileInView={{ opacity: 1, y: 0, scale: 1 }}
                         viewport={{ once: true, margin: "-40px" }}
                         transition={{ duration: 0.5, delay: Math.min(idx * 0.06, 0.3), ease: [0.22, 1, 0.36, 1] }}
-                        whileHover={prefersReducedMotion ? {} : { y: -8, boxShadow: "0 25px 60px rgba(31,66,118,0.15)" }}
+                        whileHover={prefersReducedMotion ? {} : { y: -8, boxShadow: "0 25px 60px rgba(46,62,65,0.15)" }}
                         onClick={() => router.push(`/vehicules/${v.id}`)}
-                        className="group bg-white dark:bg-[#0f1729] rounded-[18px] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-gray-100/80 dark:border-[#1e293b]/60 hover:shadow-[0_12px_40px_rgba(31,66,118,0.08)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.4)] hover:-translate-y-1 cursor-pointer relative flex flex-col transition-all duration-300"
+                        className="group bg-white dark:bg-[#1A2527] rounded-[18px] overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)] border border-gray-100/80 dark:border-[#253235]/60 hover:shadow-[0_12px_40px_rgba(46,62,65,0.08)] dark:hover:shadow-[0_25px_60px_rgba(0,0,0,0.4)] hover:-translate-y-1 cursor-pointer relative flex flex-col transition-all duration-300"
                         style={{ contentVisibility: 'auto', contain: 'layout style paint' }}
                       >
                         {/* Shimmer border overlay on hover */}
                         <div className="absolute inset-0 rounded-[18px] p-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-20" style={{
-                          background: 'linear-gradient(135deg, transparent, #F39C12, #1f4276, transparent)',
+                          background: 'linear-gradient(135deg, transparent, #A5E65A, #3A5256, transparent)',
                           backgroundSize: '300% 300%',
                           animation: 'border-shimmer 3s ease infinite',
                           WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
@@ -972,7 +972,7 @@ export default function VehiculesPage() {
                             whileHover={prefersReducedMotion ? {} : { scale: 1.15 }}
                             transition={{ duration: 0.6, ease: "easeOut" }}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-white/95 dark:from-[#0f1729]/95 via-transparent to-transparent pointer-events-none" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-white/95 dark:from-[#1A2527]/95 via-transparent to-transparent pointer-events-none" />
 
                           <div className="flex gap-2 absolute top-4 right-4 z-10">
                             {isNew && (
@@ -989,7 +989,7 @@ export default function VehiculesPage() {
                               initial={prefersReducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
                               animate={{ opacity: 1, scale: 1 }}
                               transition={{ delay: idx * 0.06 + 0.3, type: "spring", stiffness: 300 }}
-                              className="px-3 py-1 rounded-full bg-white/95 dark:bg-[#1e293b]/90 backdrop-blur-sm text-gray-500 dark:text-[#94A3B8] text-[10px] font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] border border-gray-100/60 dark:border-transparent"
+                              className="px-3 py-1 rounded-full bg-white/95 dark:bg-[#253235]/90 backdrop-blur-sm text-gray-500 dark:text-[#94A3B8] text-[10px] font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.2)] border border-gray-100/60 dark:border-transparent"
                             >
                               {v.currentCountry?.name && v.currentCity?.name
                                 ? `${t("vehicles.available_badge")} ${v.currentCity.name}, ${v.currentCountry.name}`
@@ -1004,9 +1004,9 @@ export default function VehiculesPage() {
                               initial={prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                               whileInView={{ opacity: 1, x: 0 }}
                               transition={{ delay: idx * 0.06 + 0.3 }}
-                              className="bg-white/95 dark:bg-[#1e293b]/90 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3)] border border-white/60 dark:border-transparent"
+                              className="bg-white/95 dark:bg-[#253235]/90 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.3)] border border-white/60 dark:border-transparent"
                             >
-                              <span className="text-[18px] font-extrabold text-[#1f4276] dark:text-[#F39C12]">{v.pricePerDay.toLocaleString()} DH</span>
+                              <span className="text-[18px] font-extrabold text-[#3A5256] dark:text-[#A5E65A]">{v.pricePerDay.toLocaleString()} DH</span>
                             </motion.div>
                           </div>
 
@@ -1048,7 +1048,7 @@ export default function VehiculesPage() {
                           )}
                           <div className="flex items-center gap-2 relative z-10">
                             {marqueImg(v.marque) ? (
-                              <div className="w-9 h-9 rounded-full bg-gray-50 dark:bg-[#1f4276] flex items-center justify-center p-1.5 shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.04)] dark:shadow-sm ring-1 ring-gray-100 dark:ring-transparent">
+                              <div className="w-9 h-9 rounded-full bg-gray-50 dark:bg-[#3A5256] flex items-center justify-center p-1.5 shrink-0 shadow-[0_2px_6px_rgba(0,0,0,0.04)] dark:shadow-sm ring-1 ring-gray-100 dark:ring-transparent">
                                 <Image
                                   src={marqueImg(v.marque)!}
                                   alt={v.marque}
@@ -1059,9 +1059,9 @@ export default function VehiculesPage() {
                                 />
                               </div>
                             ) : (
-                              <span className="text-[18px] font-bold text-[#1f4276] dark:text-[#D5DEEF] shrink-0">{v.marque}</span>
+                              <span className="text-[18px] font-bold text-[#3A5256] dark:text-[#D5E0E1] shrink-0">{v.marque}</span>
                             )}
-                            <h3 className="text-[22px] font-extrabold text-[#1f4276] dark:text-[#D5DEEF] leading-tight transition-colors duration-300 group-hover:text-[#F39C12]">
+                            <h3 className="text-[22px] font-extrabold text-[#3A5256] dark:text-[#D5E0E1] leading-tight transition-colors duration-300 group-hover:text-[#A5E65A]">
                               {v.model}
                             </h3>
                           </div>
@@ -1069,20 +1069,20 @@ export default function VehiculesPage() {
                             {v.year} &bull; {t("vehicles.automatic")}
                           </p>
                           <div className="flex items-center gap-2 mt-4 text-[13px] text-gray-600 dark:text-[#94A3B8] flex-wrap flex-1">
-                            <span className="flex items-center gap-1.5 bg-blue-50/60 dark:bg-[#1e293b]/80 text-blue-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-blue-100/60 dark:border-transparent">
+                            <span className="flex items-center gap-1.5 bg-blue-50/60 dark:bg-[#253235]/80 text-blue-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-blue-100/60 dark:border-transparent">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-blue-500 dark:text-[#94A3B8]">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
                               </svg>
                               {v.Occupants && Number(v.Occupants) > 0 ? <>{v.Occupants} {t("vehicles.seats")}</> : null}
                             </span>
-                            <span className="flex items-center gap-1.5 bg-amber-50/60 dark:bg-[#1e293b]/80 text-amber-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-amber-100/60 dark:border-transparent">
+                            <span className="flex items-center gap-1.5 bg-amber-50/60 dark:bg-[#253235]/80 text-amber-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-amber-100/60 dark:border-transparent">
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-amber-500 dark:text-[#94A3B8]">
                                 <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
                               </svg>
                               {v.fuelType}
                             </span>
                             {!!v.air_conditioner && (
-                              <span className="flex items-center gap-1.5 bg-sky-50/60 dark:bg-[#1e293b]/80 text-sky-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-sky-100/60 dark:border-transparent">
+                              <span className="flex items-center gap-1.5 bg-sky-50/60 dark:bg-[#253235]/80 text-sky-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-sky-100/60 dark:border-transparent">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-sky-500 dark:text-[#94A3B8]">
                                   <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
                                 </svg>
@@ -1090,7 +1090,7 @@ export default function VehiculesPage() {
                               </span>
                             )}
                             {!!v.gps && (
-                              <span className="flex items-center gap-1.5 bg-violet-50/60 dark:bg-[#1e293b]/80 text-violet-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-violet-100/60 dark:border-transparent">
+                              <span className="flex items-center gap-1.5 bg-violet-50/60 dark:bg-[#253235]/80 text-violet-700 dark:text-[#94A3B8] px-3 py-1.5 rounded-lg text-[13px] border border-violet-100/60 dark:border-transparent">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-violet-500 dark:text-[#94A3B8]">
                                   <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z" /><circle cx="12" cy="10" r="3" />
                                 </svg>
@@ -1100,22 +1100,22 @@ export default function VehiculesPage() {
                           </div>
 
                           <motion.div
-                            className="mt-4 border-t border-gray-100/80 dark:border-[#1e293b]/80 pt-4 flex items-center justify-between relative overflow-hidden"
+                            className="mt-4 border-t border-gray-100/80 dark:border-[#253235]/80 pt-4 flex items-center justify-between relative overflow-hidden"
                           >
                             <motion.div
-                              className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#F39C12] to-[#e67e22]"
+                              className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-[#A5E65A] to-[#e67e22]"
                               initial={prefersReducedMotion ? { width: '100%' } : { width: '0%' }}
                               whileHover={{ width: '100%' }}
                               transition={{ duration: 0.4, ease: "easeOut" }}
                             />
                             <motion.button
-                              whileHover={prefersReducedMotion ? {} : { scale: 1.06, boxShadow: "0 8px 20px rgba(243,156,18,0.3)" }}
+                              whileHover={prefersReducedMotion ? {} : { scale: 1.06, boxShadow: "0 8px 20px rgba(165,230,90,0.3)" }}
                               whileTap={prefersReducedMotion ? {} : { scale: 0.95 }}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 router.push(`/vehicules/${v.id}`);
                               }}
-                              className="relative overflow-hidden h-10 px-6 rounded-xl bg-gradient-to-r from-[#F39C12] to-[#e67e22] text-white dark:text-[#0f1729] text-[13px] font-bold tracking-wide transition-all duration-300 shadow-[0_4px_12px_rgba(243,156,18,0.2)] dark:shadow-[0_4px_12px_rgba(243,156,18,0.3)] hover:shadow-[0_8px_25px_rgba(243,156,18,0.35)] shimmer-btn"
+                              className="relative overflow-hidden h-10 px-6 rounded-xl bg-gradient-to-r from-[#A5E65A] to-[#e67e22] text-[#1D2B2E] dark:text-[#1A2527] text-[13px] font-bold tracking-wide transition-all duration-300 shadow-[0_4px_12px_rgba(165,230,90,0.2)] dark:shadow-[0_4px_12px_rgba(165,230,90,0.3)] hover:shadow-[0_8px_25px_rgba(165,230,90,0.35)] shimmer-btn"
                             >
                               <span className="relative z-10">{t("vehicles.book_button")}</span>
                             </motion.button>
@@ -1133,7 +1133,7 @@ export default function VehiculesPage() {
         {/* Floating mobile filter FAB */}
         <button
           onClick={() => setSidebarOpen(true)}
-          className="fixed bottom-6 right-6 z-40 lg:hidden h-14 w-14 rounded-full bg-gradient-to-r from-[#F39C12] to-[#e67e22] text-white shadow-[0_6px_20px_rgba(243,156,18,0.35)] flex items-center justify-center active:scale-95 transition-transform"
+          className="fixed bottom-6 right-6 z-40 lg:hidden h-14 w-14 rounded-full bg-gradient-to-r from-[#A5E65A] to-[#e67e22] text-[#1D2B2E] shadow-[0_6px_20px_rgba(165,230,90,0.35)] flex items-center justify-center active:scale-95 transition-transform"
         >
           <SlidersHorizontal className="w-5 h-5" />
         </button>

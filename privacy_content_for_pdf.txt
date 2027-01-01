@@ -1,5 +1,5 @@
 ================================================================================
-  CARFORFAR - PRIVACY POLICY
+  CarHere - PRIVACY POLICY
   Document: PP v1.0 | Last Updated: June 2026
 ================================================================================
 
@@ -7,7 +7,7 @@
   SECTION 1: INTRODUCTION
 ================================================================================
 
-At Carforfar, we take the protection of your personal data very seriously.
+At CarHere, we take the protection of your personal data very seriously.
 This privacy policy explains what information we collect, how we use it, and
 what your rights are regarding your data.
 
@@ -65,7 +65,7 @@ for which it was collected or in accordance with applicable legal obligations.
   SECTION 5: DATA SHARING
 ================================================================================
 
-Carforfar does not sell or rent its users' personal data.
+CarHere does not sell or rent its users' personal data.
 
 Data may only be disclosed to:
 
@@ -110,7 +110,7 @@ Any request may be sent to: contact@carforfar.com
   SECTION 9: POLICY CHANGES
 ================================================================================
 
-Carforfar reserves the right to modify this privacy policy at any time.
+CarHere reserves the right to modify this privacy policy at any time.
 Changes will be published on this page.
 
 ================================================================================
@@ -120,7 +120,7 @@ Changes will be published on this page.
 For any questions regarding this privacy policy or the processing of your
 personal data:
 
-  Carforfar
+  CarHere
   contact@carforfar.com
 
 ================================================================================

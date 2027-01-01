@@ -43,7 +43,7 @@ export default function AdminSettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#395886]" />
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#2E3E41]" />
       </div>
     );
   }
@@ -51,10 +51,10 @@ export default function AdminSettingsPage() {
   return (
     <div className="max-w-2xl">
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl font-black text-[#395886] dark:text-[#D5DEEF] tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black text-[#2E3E41] dark:text-[#D5E0E1] tracking-tight">
           {t("admin.settings_title")}
         </h1>
-        <p className="text-sm font-semibold text-[#638ECB] dark:text-[#94A3B8] mt-1">
+        <p className="text-sm font-semibold text-[#00849A] dark:text-[#94A3B8] mt-1">
           {t("admin.settings_description")}
         </p>
       </div>
@@ -71,12 +71,12 @@ export default function AdminSettingsPage() {
         </div>
       )}
 
-      <form onSubmit={handleSave} className="bg-white dark:bg-[#0f1729] rounded-3xl border border-[#D5DEEF]/60 dark:border-[#1e293b]/60 p-6 sm:p-8 shadow-sm flex flex-col gap-5">
+      <form onSubmit={handleSave} className="bg-white dark:bg-[#1A2527] rounded-3xl border border-[#D5E0E1]/60 dark:border-[#253235]/60 p-6 sm:p-8 shadow-sm flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] uppercase tracking-wider">{t("admin.address")}</label>
+          <label className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] uppercase tracking-wider">{t("admin.address")}</label>
           <input
             type="text"
-            className="rounded-xl border border-[#D5DEEF] dark:border-[#475569] bg-[#F0F3FA]/30 dark:bg-[#1e293b]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5DEEF] focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+            className="rounded-xl border border-[#D5E0E1] dark:border-[#475569] bg-[#F2F6F6]/30 dark:bg-[#253235]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5E0E1] focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
             value={address}
             onChange={(e) => { setAddress(e.target.value); setDirty(true); }}
             placeholder="Marrakech, Morocco"
@@ -84,10 +84,10 @@ export default function AdminSettingsPage() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] uppercase tracking-wider">{t("admin.phone")}</label>
+          <label className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] uppercase tracking-wider">{t("admin.phone")}</label>
           <input
             type="text"
-            className="rounded-xl border border-[#D5DEEF] dark:border-[#475569] bg-[#F0F3FA]/30 dark:bg-[#1e293b]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5DEEF] focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+            className="rounded-xl border border-[#D5E0E1] dark:border-[#475569] bg-[#F2F6F6]/30 dark:bg-[#253235]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5E0E1] focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
             value={phone}
             onChange={(e) => { setPhone(e.target.value); setDirty(true); }}
             placeholder="+212 5XX XX XX XX"
@@ -95,21 +95,21 @@ export default function AdminSettingsPage() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-[#395886] dark:text-[#D5DEEF] uppercase tracking-wider">Email</label>
+          <label className="text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1] uppercase tracking-wider">Email</label>
           <input
             type="email"
-            className="rounded-xl border border-[#D5DEEF] dark:border-[#475569] bg-[#F0F3FA]/30 dark:bg-[#1e293b]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5DEEF] focus:ring-2 focus:ring-[#638ECB] focus:border-[#638ECB] outline-none"
+            className="rounded-xl border border-[#D5E0E1] dark:border-[#475569] bg-[#F2F6F6]/30 dark:bg-[#253235]/70 px-3.5 py-2.5 text-sm font-semibold text-slate-800 dark:text-[#D5E0E1] focus:ring-2 focus:ring-[#00849A] focus:border-[#00849A] outline-none"
             value={email}
             onChange={(e) => { setEmail(e.target.value); setDirty(true); }}
             placeholder="contact@carforfar.ma"
           />
         </div>
 
-        <div className="flex justify-end pt-3 border-t border-[#D5DEEF]/40 dark:border-[#1e293b]/60">
+        <div className="flex justify-end pt-3 border-t border-[#D5E0E1]/40 dark:border-[#253235]/60">
           <button
             type="submit"
             disabled={saving || !dirty}
-            className="px-6 py-3 rounded-xl bg-[#395886] text-white font-bold text-sm transition-all hover:bg-[#395886]/90 hover:shadow-md active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-[#2E3E41] text-white font-bold text-sm transition-all hover:bg-[#2E3E41]/90 hover:shadow-md active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {saving ? t("admin.saving") : t("admin.save")}
           </button>

@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
     <meta charset="utf-8">
-    <title>{!! arabic('عقد تأجير سيارة - CARFORFAR') !!}</title>
+    <title>{!! arabic('عقد تأجير سيارة - CarHere') !!}</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -90,7 +90,7 @@
 </head>
 <body>
 <div class="watermark">
-    <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+    <img src="{{ $logoBase64 }}" alt="CarHere">
 </div>
 <div class="page-frame">
     <div class="top-bar"></div>
@@ -102,10 +102,10 @@
 
     <div class="header">
         <div class="header-logo-cell">
-            <img src="{{ $logoBase64 }}" alt="CARFORFAR"/>        </div>
+            <img src="{{ $logoBase64 }}" alt="CarHere"/>        </div>
         <div class="header-title-cell">
             <div class="header-title">{!! arabic('عقد تأجير سيارة') !!}</div>
-            <div class="header-company">CARFORFAR</div>
+            <div class="header-company">CarHere</div>
             <div class="header-meta">
                 {!! arabic('رقم العقد :') !!} <strong>{{ str_pad($reservation->id, 6, '0', STR_PAD_LEFT) }}</strong>
                 <span>|</span> {!! arabic('التاريخ :') !!} <strong>{{ \Carbon\Carbon::now()->format('d/m/Y') }}</strong>
@@ -115,7 +115,7 @@
             </div>
         </div>
         <div class="header-logo-cell">
-            <img src="{{ $logoBase64 }}" alt="CARFORFAR"/>        </div>
+            <img src="{{ $logoBase64 }}" alt="CarHere"/>        </div>
     </div>
 
     @php $startDate = \Carbon\Carbon::parse($reservation->start_date); $endDate = \Carbon\Carbon::parse($reservation->end_date); $days = max(1, $startDate->diffInDays($endDate)); $extrasTotalPerDay = $reservation->extras ? $reservation->extras->sum('price_per_day') : 0; $client = null; @endphp
@@ -318,7 +318,7 @@
         <div class="section-num">11</div>
         <div class="section-title">{!! arabic('في حالة الحادث أو العطل') !!}</div>
     </div>
-    <div class="bilingual-row"><span class="bullet">1.</span> {!! arabic('الإبلاغ الفوري عن CARFORFAR') !!}</div>
+    <div class="bilingual-row"><span class="bullet">1.</span> {!! arabic('الإبلاغ الفوري عن CarHere') !!}</div>
     <div class="bilingual-row"><span class="bullet">2.</span> {!! arabic('إبلاغ السلطات المختصة') !!}</div>
     <div class="bilingual-row"><span class="bullet">3.</span> {!! arabic('تحرير محضر ودي للحادث') !!}</div>
     <div class="bilingual-row"><span class="bullet">4.</span> {!! arabic('إرسال جميع الوثائق في غضون 24 ساعة') !!}</div>
@@ -350,8 +350,8 @@
     </div>
     <div class="signatures" style="margin-top:6px;">
         <div class="sig-box" style="width:{{ ($hasExtra || $hasClient) ? '31%' : '48%' }};">
-            <div class="sig-title">{!! arabic('المؤجر (CARFORFAR)') !!}</div>
-            <div class="sig-name">{!! arabic('الاسم :') !!} CARFORFAR</div>
+            <div class="sig-title">{!! arabic('المؤجر (CarHere)') !!}</div>
+            <div class="sig-name">{!! arabic('الاسم :') !!} CarHere</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-hint">{!! arabic('التوقيع') !!}</div>
@@ -391,13 +391,13 @@
     </div>
 
     <div class="footer">
-        &copy; {{ date('Y') }} CARFORFAR &mdash; {!! arabic('تأجير السيارات بمراكش') !!} &nbsp;|&nbsp;
+        &copy; {{ date('Y') }} CarHere &mdash; {!! arabic('تأجير السيارات بمراكش') !!} &nbsp;|&nbsp;
         {!! arabic('تم إنشاء العقد في') !!} {{ \Carbon\Carbon::now()->format('d/m/Y \à H:i') }} &nbsp;|&nbsp;
         contact@carforfar.com
     </div>
 
     <div class="footer-logo">
-        <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+        <img src="{{ $logoBase64 }}" alt="CarHere">
     </div>
 
 </div>

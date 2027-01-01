@@ -25,7 +25,7 @@ class SendVerificationCode extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Votre code de vérification CARFORFAR',
+            subject: 'Votre code de vérification CarHere',
         );
     }
 

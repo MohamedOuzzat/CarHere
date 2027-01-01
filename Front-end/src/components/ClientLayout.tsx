@@ -18,10 +18,10 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
   if (isAdmin) {
     return (
-      <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] flex flex-col font-sans transition-colors duration-500">
+      <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] flex flex-col font-sans transition-colors duration-500">
         <Header />
         <main className="flex-1 pt-16 md:pt-20 flex items-center justify-center">
-          <div className="animate-pulse text-[#395886] dark:text-[#D5DEEF] font-bold">
+          <div className="animate-pulse text-[#2E3E41] dark:text-[#D5E0E1] font-bold">
             Redirection vers le bureau admin...
           </div>
         </main>
@@ -30,9 +30,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   }
 
   return (
-    <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] flex flex-col font-sans transition-colors duration-500">
+    <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] flex flex-col font-sans transition-colors duration-500">
       <Header />
-      <main className="flex-1 pt-16 md:pt-20">{children}</main>
+      <main id="main-content" className="flex-1 pt-16 md:pt-20">{children}</main>
     </div>
   );
 }

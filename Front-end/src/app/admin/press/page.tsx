@@ -12,15 +12,15 @@ import { formatDate } from "@/lib/dateUtils";
 
 function SkeletonRow() {
   return (
-    <div className="bg-white rounded-3xl border border-[#D5DEEF]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-4 p-4">
-      <div className="w-12 h-12 rounded-2xl bg-[#F0F3FA] shrink-0" />
+    <div className="bg-white rounded-3xl border border-[#D5E0E1]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-4 p-4">
+      <div className="w-12 h-12 rounded-2xl bg-[#F2F6F6] shrink-0" />
       <div className="flex-1 space-y-2">
-        <div className="h-5 bg-[#F0F3FA] rounded-md w-1/4" />
-        <div className="h-4 bg-[#F0F3FA] rounded-md w-1/3" />
+        <div className="h-5 bg-[#F2F6F6] rounded-md w-1/4" />
+        <div className="h-4 bg-[#F2F6F6] rounded-md w-1/3" />
       </div>
       <div className="flex gap-2 shrink-0">
-        <div className="h-9 w-20 rounded-xl bg-[#F0F3FA]" />
-        <div className="h-9 w-20 rounded-xl bg-[#F0F3FA]" />
+        <div className="h-9 w-20 rounded-xl bg-[#F2F6F6]" />
+        <div className="h-9 w-20 rounded-xl bg-[#F2F6F6]" />
       </div>
     </div>
   );
@@ -33,20 +33,20 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden rounded-3xl border border-[#D5DEEF]/60 bg-white p-12 text-center shadow-sm"
+      className="relative overflow-hidden rounded-3xl border border-[#D5E0E1]/60 bg-white p-12 text-center shadow-sm"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-[#F0F3FA]/50 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#F2F6F6]/50 to-transparent pointer-events-none" />
       <div className="relative flex flex-col items-center max-w-md mx-auto">
-        <div className="h-20 w-20 rounded-2xl bg-[#F0F3FA] border border-[#D5DEEF] flex items-center justify-center text-3xl mb-6 shadow-sm">
-          <Newspaper className="w-8 h-8 text-[#638ECB]" />
+        <div className="h-20 w-20 rounded-2xl bg-[#F2F6F6] border border-[#D5E0E1] flex items-center justify-center text-3xl mb-6 shadow-sm">
+          <Newspaper className="w-8 h-8 text-[#00849A]" />
         </div>
-        <h3 className="text-lg font-black text-[#395886] mb-2">
+        <h3 className="text-lg font-black text-[#2E3E41] mb-2">
           {t("admin.no_press")}
         </h3>
         <button
           type="button"
           onClick={onAdd}
-          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:bg-[#2D4670] transition-all active:scale-95 shadow-sm cursor-pointer"
+          className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:bg-[#3B5054] transition-all active:scale-95 shadow-sm cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           {t("admin.add_press")}
@@ -109,7 +109,7 @@ export default function AdminPressPage() {
       >
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#395886] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#2E3E41] tracking-tight">
               {t("admin.press")}
             </h1>
           </div>
@@ -117,7 +117,7 @@ export default function AdminPressPage() {
             <button
               type="button"
               onClick={() => router.push("/admin/press/new")}
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:bg-[#2D4670] transition-all active:scale-95 shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:bg-[#3B5054] transition-all active:scale-95 shadow-sm cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               {t("admin.add_press")}
@@ -132,15 +132,15 @@ export default function AdminPressPage() {
         transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         className="flex items-center gap-4 flex-wrap"
       >
-        <div className="flex items-center gap-3 bg-white rounded-2xl border border-[#D5DEEF]/60 px-5 py-3 shadow-sm">
-          <div className="w-10 h-10 rounded-xl bg-[#F0F3FA] flex items-center justify-center">
-            <Newspaper className="w-5 h-5 text-[#395886]" />
+        <div className="flex items-center gap-3 bg-white rounded-2xl border border-[#D5E0E1]/60 px-5 py-3 shadow-sm">
+          <div className="w-10 h-10 rounded-xl bg-[#F2F6F6] flex items-center justify-center">
+            <Newspaper className="w-5 h-5 text-[#2E3E41]" />
           </div>
           <div>
-            <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#B0C4DE]">
+            <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#5F7174] dark:text-[#9FB4B7]">
               Total press releases
             </div>
-            <div className="text-xl font-black text-[#395886] tabular-nums">
+            <div className="text-xl font-black text-[#2E3E41] tabular-nums">
               {totalPress}
             </div>
           </div>
@@ -180,24 +180,24 @@ export default function AdminPressPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97, y: -8 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex items-center gap-4 rounded-3xl border border-[#D5DEEF]/70 bg-white hover:border-[#638ECB]/50 hover:shadow-[0_4px_20px_rgba(99,142,203,0.10)] transition-all duration-300 p-4"
+                className="group flex items-center gap-4 rounded-3xl border border-[#D5E0E1]/70 bg-white hover:border-[#00849A]/50 hover:shadow-[0_4px_20px_rgba(0,166,192,0.10)] transition-all duration-300 p-4"
               >
-                <div className="w-12 h-12 rounded-2xl overflow-hidden bg-[#F0F3FA] border border-[#D5DEEF]/40 shrink-0 flex items-center justify-center">
-                  <Newspaper className="w-5 h-5 text-[#638ECB]" />
+                <div className="w-12 h-12 rounded-2xl overflow-hidden bg-[#F2F6F6] border border-[#D5E0E1]/40 shrink-0 flex items-center justify-center">
+                  <Newspaper className="w-5 h-5 text-[#00849A]" />
                 </div>
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <h4 className="font-extrabold text-[#395886] text-base leading-tight truncate">
+                    <h4 className="font-extrabold text-[#2E3E41] text-base leading-tight truncate">
                       {press.title}
                     </h4>
-                    <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F0F3FA] text-[#638ECB] border border-[#D5DEEF]/50">
+                    <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F2F6F6] text-[#00849A] border border-[#D5E0E1]/50">
                       #{press.id}
                     </span>
                   </div>
                   <div className="flex items-center gap-3 mt-1">
                     {press.category && (
-                      <span className="text-xs font-semibold text-[#638ECB]">
+                      <span className="text-xs font-semibold text-[#00849A]">
                         {press.category}
                       </span>
                     )}
@@ -209,7 +209,7 @@ export default function AdminPressPage() {
                       {press.status === "published" ? t("admin.press_published") : t("admin.press_draft")}
                     </span>
                     {press.published_at && (
-                      <span className="text-[10px] font-bold text-[#B0C4DE]">
+                      <span className="text-[10px] font-bold text-[#5F7174] dark:text-[#9FB4B7]">
                         {formatDate(press.published_at)}
                       </span>
                     )}
@@ -221,7 +221,7 @@ export default function AdminPressPage() {
                   <button
                     type="button"
                     onClick={() => router.push(`/admin/press/${press.id}/edit`)}
-                    className="h-9 px-4 rounded-xl border border-[#D5DEEF] text-[#395886] font-extrabold text-xs hover:bg-[#F0F3FA] hover:border-[#638ECB]/30 transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="h-9 px-4 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-extrabold text-xs hover:bg-[#F2F6F6] hover:border-[#00849A]/30 transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     {t("admin.edit")}
@@ -242,21 +242,21 @@ export default function AdminPressPage() {
                   <button
                     type="button"
                     onClick={() => setOpenMenuId(openMenuId === press.id ? null : press.id)}
-                    className="h-9 w-9 rounded-xl border border-[#D5DEEF] text-[#395886] hover:bg-[#F0F3FA] transition-all flex items-center justify-center cursor-pointer"
+                    className="h-9 w-9 rounded-xl border border-[#D5E0E1] text-[#2E3E41] hover:bg-[#F2F6F6] transition-all flex items-center justify-center cursor-pointer"
                   >
                     <MoreHorizontal className="w-4 h-4" />
                   </button>
                   {openMenuId === press.id && (
                     <>
                       <div className="fixed inset-0 z-10" onClick={() => setOpenMenuId(null)} />
-                      <div className="absolute right-0 top-full mt-1 z-20 min-w-[160px] bg-white rounded-2xl border border-[#D5DEEF]/70 shadow-lg py-1.5 overflow-hidden">
+                      <div className="absolute right-0 top-full mt-1 z-20 min-w-[160px] bg-white rounded-2xl border border-[#D5E0E1]/70 shadow-lg py-1.5 overflow-hidden">
                         <button
                           type="button"
                           onClick={() => {
                             setOpenMenuId(null);
                             router.push(`/admin/press/${press.id}/edit`);
                           }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#395886] hover:bg-[#F0F3FA] transition-colors cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#2E3E41] hover:bg-[#F2F6F6] transition-colors cursor-pointer"
                         >
                           <Pencil className="w-4 h-4" />
                           {t("admin.edit")}

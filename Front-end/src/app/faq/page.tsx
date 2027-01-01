@@ -61,20 +61,20 @@ function FAQCard({
       className={`flex flex-col gap-3 text-left w-full h-full cursor-pointer group ${isRtl ? "text-right" : ""}`}
     >
       <div className="flex items-center gap-3">
-        <div className="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-[#F39C12] to-[#FF7B00] flex items-center justify-center shadow-lg shadow-[#F39C12]/20 group-hover:scale-110 transition-transform duration-200">
+        <div className="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-[#A5E65A] to-[#A5E65A] flex items-center justify-center shadow-lg shadow-[#A5E65A]/20 group-hover:scale-110 transition-transform duration-200">
           <MessageCircleQuestion className="w-5 h-5 text-white" />
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#F39C12]">
+          <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#4A7C0F] dark:text-[#A5E65A]">
             Question
           </span>
-          <span className="text-[10px] font-extrabold text-[#638ECB]/40 dark:text-[#94A3B8]/40">
+          <span className="text-[10px] font-extrabold text-[#00849A]/40 dark:text-[#94A3B8]/40">
             {String(index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
           </span>
         </div>
       </div>
 
-      <h3 className="text-base md:text-lg font-black text-[#395886] dark:text-white leading-snug group-hover:text-[#F39C12] transition-colors duration-200">
+      <h3 className="text-base md:text-lg font-black text-[#2E3E41] dark:text-white leading-snug group-hover:text-[#A5E65A] transition-colors duration-200">
         {item.q}
       </h3>
 
@@ -83,7 +83,7 @@ function FAQCard({
       </p>
 
       <div className="mt-auto pt-1">
-        <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#F39C12]/60 group-hover:text-[#F39C12] transition-colors duration-200">
+        <span className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#4A7C0F] dark:text-[#A5E65A]/60 group-hover:text-[#A5E65A] transition-colors duration-200">
           {isRtl ? "اضغط للتفاصيل" : "Cliquez pour plus de détails"} →
         </span>
       </div>
@@ -141,12 +141,12 @@ export default function FaqPage() {
   }, [filtered.length]);
 
   return (
-    <div className="min-h-screen bg-[#F0F3FA] dark:bg-[#070b14] transition-colors duration-500">
+    <div className="min-h-screen bg-[#F2F6F6] dark:bg-[#111A1C] transition-colors duration-500">
       {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2124] via-[#1f2124] to-[#1f2124]">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#111A1C] via-[#111A1C] to-[#111A1C]">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-white/5 blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#638ECB]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-[#00849A]/10 blur-3xl -translate-x-1/4 translate-y-1/3" />
         <div className="relative max-w-6xl mx-auto px-6 py-14">
           <JsonLd id="faq-ld" data={faqLD as unknown as Record<string, unknown>} />
           <BackButton />
@@ -159,21 +159,21 @@ export default function FaqPage() {
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/10">
                 <HelpCircle className="w-5 h-5 text-white" />
               </div>
-              <span className="text-[#FF7B00] text-sm font-bold uppercase tracking-[0.2em]">{t("faq.badge")}</span>
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A] text-sm font-bold uppercase tracking-[0.2em]">{t("faq.badge")}</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-black text-[#FF7B00] tracking-tight leading-tight">
+            <h1 className="text-4xl md:text-6xl font-black text-[#4A7C0F] dark:text-[#A5E65A] tracking-tight leading-tight">
               {t("faq.title")}
               <br />
-              <span className="text-[#FF7B00]">
+              <span className="text-[#4A7C0F] dark:text-[#A5E65A]">
                 {t("faq.title_accent")}
               </span>
             </h1>
-            <p className="text-[#FF7B00] text-base font-semibold mt-3 max-w-xl">
+            <p className="text-[#4A7C0F] dark:text-[#A5E65A] text-base font-semibold mt-3 max-w-xl">
               {t("faq.subtitle")}
             </p>
           </motion.div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F0F3FA]/20 to-[#F0F3FA] dark:via-[#070b14]/20 dark:to-[#070b14] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent via-[#F2F6F6]/20 to-[#F2F6F6] dark:via-[#111A1C]/20 dark:to-[#111A1C] pointer-events-none" />
       </div>
 
       {/* ── Search ── */}
@@ -184,13 +184,13 @@ export default function FaqPage() {
           transition={{ delay: 0.3 }}
           className="relative mb-4"
         >
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#638ECB]/50 dark:text-[#94A3B8]/50" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#00849A]/50 dark:text-[#94A3B8]/50" />
           <input
             type="text"
             value={search}
             onChange={(e) => { setSearch(e.target.value); setActiveIndex(0); }}
             placeholder={t("faq.search_placeholder")}
-            className={`w-full pl-11 pr-4 py-3.5 rounded-xl border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 bg-white dark:bg-[#0f1729] text-sm font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 focus:outline-none focus:ring-2 focus:ring-[#F39C12]/30 focus:border-[#F39C12]/50 shadow-sm transition-all ${isRtl ? "text-right" : "text-left"}`}
+            className={`w-full pl-11 pr-4 py-3.5 rounded-xl border border-[#D5E0E1]/30 dark:border-[#253235]/70 bg-white dark:bg-[#1A2527] text-sm font-semibold text-[#2E3E41] dark:text-[#D5E0E1] placeholder:text-[#00849A]/40 focus:outline-none focus:ring-2 focus:ring-[#A5E65A]/30 focus:border-[#A5E65A]/50 shadow-sm transition-all ${isRtl ? "text-right" : "text-left"}`}
           />
         </motion.div>
       </div>
@@ -198,8 +198,8 @@ export default function FaqPage() {
       {/* ── Card Stack ── */}
       {filtered.length === 0 ? (
         <div className="text-center py-16">
-          <HelpCircle className="w-12 h-12 mx-auto text-[#638ECB]/30 dark:text-[#94A3B8]/30 mb-3" />
-          <p className="text-sm font-bold text-[#638ECB]/60 dark:text-[#94A3B8]/60">{t("faq.no_results")}</p>
+          <HelpCircle className="w-12 h-12 mx-auto text-[#00849A]/30 dark:text-[#94A3B8]/30 mb-3" />
+          <p className="text-sm font-bold text-[#00849A]/60 dark:text-[#94A3B8]/60">{t("faq.no_results")}</p>
         </div>
       ) : (
         <div className="max-w-4xl mx-auto px-6">
@@ -210,8 +210,8 @@ export default function FaqPage() {
               disabled={activeIndex === 0}
               className={`absolute -left-2 md:-left-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full border shadow-lg flex items-center justify-center transition-all duration-200 ${
                 activeIndex === 0
-                  ? "bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 border-[#D5DEEF]/20 dark:border-[#1e293b]/40 text-[#638ECB]/30 dark:text-[#94A3B8]/30 cursor-not-allowed"
-                  : "bg-white dark:bg-[#0f1729] border-[#D5DEEF]/40 dark:border-[#1e293b]/80 text-[#395886] dark:text-[#D5DEEF] hover:bg-[#F39C12] hover:text-white hover:border-[#F39C12] hover:scale-110"
+                  ? "bg-[#F2F6F6]/50 dark:bg-[#253235]/30 border-[#D5E0E1]/20 dark:border-[#253235]/40 text-[#00849A]/30 dark:text-[#94A3B8]/30 cursor-not-allowed"
+                  : "bg-white dark:bg-[#1A2527] border-[#D5E0E1]/40 dark:border-[#253235]/80 text-[#2E3E41] dark:text-[#D5E0E1] hover:bg-[#A5E65A] hover:text-white hover:border-[#A5E65A] hover:scale-110"
               }`}
             >
               {isRtl ? <ChevronRight className="w-4 h-4 md:w-5 md:h-5" /> : <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" />}
@@ -223,8 +223,8 @@ export default function FaqPage() {
               disabled={activeIndex === filtered.length - 1}
               className={`absolute -right-2 md:-right-14 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full border shadow-lg flex items-center justify-center transition-all duration-200 ${
                 activeIndex === filtered.length - 1
-                  ? "bg-[#F0F3FA]/50 dark:bg-[#1e293b]/30 border-[#D5DEEF]/20 dark:border-[#1e293b]/40 text-[#638ECB]/30 dark:text-[#94A3B8]/30 cursor-not-allowed"
-                  : "bg-white dark:bg-[#0f1729] border-[#D5DEEF]/40 dark:border-[#1e293b]/80 text-[#395886] dark:text-[#D5DEEF] hover:bg-[#F39C12] hover:text-white hover:border-[#F39C12] hover:scale-110"
+                  ? "bg-[#F2F6F6]/50 dark:bg-[#253235]/30 border-[#D5E0E1]/20 dark:border-[#253235]/40 text-[#00849A]/30 dark:text-[#94A3B8]/30 cursor-not-allowed"
+                  : "bg-white dark:bg-[#1A2527] border-[#D5E0E1]/40 dark:border-[#253235]/80 text-[#2E3E41] dark:text-[#D5E0E1] hover:bg-[#A5E65A] hover:text-white hover:border-[#A5E65A] hover:scale-110"
               }`}
             >
               {isRtl ? <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" /> : <ChevronRight className="w-4 h-4 md:w-5 md:h-5" />}
@@ -263,8 +263,8 @@ export default function FaqPage() {
                   onClick={() => setActiveIndex(idx)}
                   className={`rounded-full transition-all duration-300 ${
                     idx === activeIndex
-                      ? "w-6 h-2 bg-[#F39C12]"
-                      : "w-2 h-2 bg-[#638ECB]/30 dark:bg-[#94A3B8]/30 hover:bg-[#638ECB]/50 dark:hover:bg-[#94A3B8]/50"
+                      ? "w-6 h-2 bg-[#A5E65A]"
+                      : "w-2 h-2 bg-[#00849A]/30 dark:bg-[#94A3B8]/30 hover:bg-[#00849A]/50 dark:hover:bg-[#94A3B8]/50"
                   }`}
                 />
               ))}
@@ -291,12 +291,12 @@ export default function FaqPage() {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-lg rounded-3xl border border-[#D5DEEF]/30 dark:border-[#1e293b]/80 bg-white dark:bg-[#0f1729] shadow-2xl overflow-hidden"
+              className="relative w-full max-w-lg rounded-3xl border border-[#D5E0E1]/30 dark:border-[#253235]/80 bg-white dark:bg-[#1A2527] shadow-2xl overflow-hidden"
             >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#F39C12] to-[#FF7B00]" />
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#A5E65A] to-[#A5E65A]" />
               <button
                 onClick={() => setExpandedIndex(null)}
-                className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#F0F3FA] dark:bg-[#1e293b] flex items-center justify-center text-[#638ECB] dark:text-[#94A3B8] hover:bg-[#D5DEEF] dark:hover:bg-[#2d3a50] transition-colors z-10"
+                className="absolute top-4 right-4 w-8 h-8 rounded-lg bg-[#F2F6F6] dark:bg-[#253235] flex items-center justify-center text-[#00849A] dark:text-[#94A3B8] hover:bg-[#D5E0E1] dark:hover:bg-[#2d3a50] transition-colors z-10"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -304,7 +304,7 @@ export default function FaqPage() {
               {expandedIndex > 0 && (
                 <button
                   onClick={(e) => { e.stopPropagation(); expandPrev(); }}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 dark:bg-[#1e293b]/80 backdrop-blur-sm border border-[#D5DEEF]/30 dark:border-[#1e293b]/80 flex items-center justify-center text-[#395886] dark:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#2d3a50] hover:scale-110 transition-all z-10 shadow-lg"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 dark:bg-[#253235]/80 backdrop-blur-sm border border-[#D5E0E1]/30 dark:border-[#253235]/80 flex items-center justify-center text-[#2E3E41] dark:text-[#D5E0E1] hover:bg-[#F2F6F6] dark:hover:bg-[#2d3a50] hover:scale-110 transition-all z-10 shadow-lg"
                 >
                   {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
                 </button>
@@ -312,7 +312,7 @@ export default function FaqPage() {
               {expandedIndex < filtered.length - 1 && (
                 <button
                   onClick={(e) => { e.stopPropagation(); expandNext(); }}
-                  className="absolute right-14 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 dark:bg-[#1e293b]/80 backdrop-blur-sm border border-[#D5DEEF]/30 dark:border-[#1e293b]/80 flex items-center justify-center text-[#395886] dark:text-[#D5DEEF] hover:bg-[#F0F3FA] dark:hover:bg-[#2d3a50] hover:scale-110 transition-all z-10 shadow-lg"
+                  className="absolute right-14 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/80 dark:bg-[#253235]/80 backdrop-blur-sm border border-[#D5E0E1]/30 dark:border-[#253235]/80 flex items-center justify-center text-[#2E3E41] dark:text-[#D5E0E1] hover:bg-[#F2F6F6] dark:hover:bg-[#2d3a50] hover:scale-110 transition-all z-10 shadow-lg"
                 >
                   {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                 </button>
@@ -320,24 +320,24 @@ export default function FaqPage() {
 
               <div className={`p-6 md:p-8 ${isRtl ? "text-right" : "text-left"}`}>
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[#F39C12] to-[#FF7B00] flex items-center justify-center shadow-lg shadow-[#F39C12]/20">
+                  <div className="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-[#A5E65A] to-[#A5E65A] flex items-center justify-center shadow-lg shadow-[#A5E65A]/20">
                     <MessageCircleQuestion className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#F39C12]">
+                    <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#4A7C0F] dark:text-[#A5E65A]">
                       Question
                     </span>
-                    <p className="text-[10px] font-extrabold text-[#638ECB]/40 dark:text-[#94A3B8]/40">
+                    <p className="text-[10px] font-extrabold text-[#00849A]/40 dark:text-[#94A3B8]/40">
                       {String(expandedIndex + 1).padStart(2, "0")}/{String(filtered.length).padStart(2, "0")}
                     </p>
                   </div>
                 </div>
 
-                <h2 className="text-xl md:text-2xl font-black text-[#395886] dark:text-white leading-snug mb-4">
+                <h2 className="text-xl md:text-2xl font-black text-[#2E3E41] dark:text-white leading-snug mb-4">
                   {filtered[expandedIndex].q}
                 </h2>
 
-                <div className="border-t border-[#D5DEEF]/30 dark:border-[#1e293b]/60 pt-4">
+                <div className="border-t border-[#D5E0E1]/30 dark:border-[#253235]/60 pt-4">
                   <p className="text-sm font-semibold leading-relaxed text-slate-600 dark:text-[#94A3B8]/80 whitespace-pre-line max-h-[50vh] overflow-y-auto pr-1 custom-scrollbar">
                     {filtered[expandedIndex].a}
                   </p>
@@ -356,10 +356,10 @@ export default function FaqPage() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/60 dark:bg-[#0f1729]/60 border border-[#D5DEEF]/30 dark:border-[#1e293b]/70 text-xs text-[#638ECB]/60 dark:text-[#94A3B8]/60">
+          <div className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/60 dark:bg-[#1A2527]/60 border border-[#D5E0E1]/30 dark:border-[#253235]/70 text-xs text-[#00849A]/60 dark:text-[#94A3B8]/60">
             <HelpCircle className="w-3.5 h-3.5" />
             {t("faq.more_help")}
-            <a href="/contact" className="text-[#F39C12] hover:underline font-bold ml-1">
+            <a href="/contact" className="text-[#4A7C0F] dark:text-[#A5E65A] hover:underline font-bold ml-1">
               {t("faq.contact_link")}
             </a>
           </div>

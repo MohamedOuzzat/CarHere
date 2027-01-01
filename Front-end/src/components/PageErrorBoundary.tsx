@@ -28,7 +28,7 @@ export default class PageErrorBoundary extends Component<Props, State> {
           </p>
           <a
             href="/"
-            className="px-6 py-3 rounded-xl bg-[#395886] text-white font-bold hover:bg-[#2b4c7e] transition-colors"
+            className="px-6 py-3 rounded-xl bg-[#2E3E41] text-white font-bold hover:bg-[#3F5558] transition-colors"
           >
             Retour à l'accueil
           </a>

@@ -42,7 +42,7 @@ function StatCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-      className="relative rounded-2xl bg-white/70 dark:bg-[#0f1729]/80 backdrop-blur-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 group hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500 overflow-hidden"
+      className="relative rounded-2xl bg-white/70 dark:bg-[#1A2527]/80 backdrop-blur-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 group hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500 overflow-hidden"
     >
       <div className="absolute -top-12 -right-12 w-24 h-24 rounded-full opacity-[0.06] dark:opacity-[0.10] group-hover:scale-[2] transition-transform duration-700" style={{ backgroundColor: accent }} />
       <div className="flex items-center gap-4 relative">
@@ -53,10 +53,10 @@ function StatCard({
           {icon}
         </div>
         <div className="min-w-0">
-          <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#B0C4DE] dark:text-[#64748B]">
+          <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#9FB4B7] dark:text-[#64748B]">
             {label}
           </div>
-          <div className="text-2xl font-black text-[#395886] dark:text-[#D5DEEF] mt-0.5 tabular-nums tracking-tight">
+          <div className="text-2xl font-black text-[#2E3E41] dark:text-[#D5E0E1] mt-0.5 tabular-nums tracking-tight">
             <CountUp value={value} locale={locale} />
           </div>
         </div>
@@ -67,7 +67,7 @@ function StatCard({
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`rounded-2xl bg-white/70 dark:bg-[#0f1729]/80 backdrop-blur-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 sm:p-6 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500 ${className}`}>
+    <div className={`rounded-2xl bg-white/70 dark:bg-[#1A2527]/80 backdrop-blur-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 sm:p-6 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500 ${className}`}>
       {children}
     </div>
   );
@@ -78,28 +78,28 @@ function Skeleton() {
     <div className="space-y-5 animate-pulse">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="rounded-2xl bg-white/70 dark:bg-[#0f1729]/80 border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 p-5">
+          <div key={i} className="rounded-2xl bg-white/70 dark:bg-[#1A2527]/80 border border-[#D5E0E1]/40 dark:border-[#253235]/70 p-5">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#F0F3FA] dark:bg-[#1e293b]" />
+              <div className="w-12 h-12 rounded-2xl bg-[#F2F6F6] dark:bg-[#253235]" />
               <div className="flex-1 space-y-2">
-                <div className="h-3 bg-[#F0F3FA] dark:bg-[#1e293b] rounded-md w-2/3" />
-                <div className="h-6 bg-[#F0F3FA] dark:bg-[#1e293b] rounded-md w-1/2" />
+                <div className="h-3 bg-[#F2F6F6] dark:bg-[#253235] rounded-md w-2/3" />
+                <div className="h-6 bg-[#F2F6F6] dark:bg-[#253235] rounded-md w-1/2" />
               </div>
             </div>
           </div>
         ))}
       </div>
-      <div className="rounded-2xl bg-white/70 dark:bg-[#0f1729]/80 border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 p-5">
-        <div className="h-4 bg-[#F0F3FA] dark:bg-[#1e293b] rounded-md w-1/4 mb-5" />
-        <div className="h-44 bg-[#F0F3FA] dark:bg-[#1e293b] rounded-xl" />
+      <div className="rounded-2xl bg-white/70 dark:bg-[#1A2527]/80 border border-[#D5E0E1]/40 dark:border-[#253235]/70 p-5">
+        <div className="h-4 bg-[#F2F6F6] dark:bg-[#253235] rounded-md w-1/4 mb-5" />
+        <div className="h-44 bg-[#F2F6F6] dark:bg-[#253235] rounded-xl" />
       </div>
       <div className="flex flex-col gap-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="rounded-3xl bg-white/70 dark:bg-[#0f1729]/80 border border-[#D5DEEF]/70 dark:border-[#1e293b]/70 p-4 animate-pulse flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#F0F3FA] dark:bg-[#1e293b] shrink-0" />
+          <div key={i} className="rounded-3xl bg-white/70 dark:bg-[#1A2527]/80 border border-[#D5E0E1]/70 dark:border-[#253235]/70 p-4 animate-pulse flex items-center gap-4">
+            <div className="w-12 h-12 rounded-full bg-[#F2F6F6] dark:bg-[#253235] shrink-0" />
             <div className="flex-1 space-y-2">
-              <div className="h-4 bg-[#F0F3FA] dark:bg-[#1e293b] rounded-md w-1/4" />
-              <div className="h-3 bg-[#F0F3FA] dark:bg-[#1e293b] rounded-md w-1/3" />
+              <div className="h-4 bg-[#F2F6F6] dark:bg-[#253235] rounded-md w-1/4" />
+              <div className="h-3 bg-[#F2F6F6] dark:bg-[#253235] rounded-md w-1/3" />
             </div>
           </div>
         ))}
@@ -111,8 +111,8 @@ function Skeleton() {
 function MonthTooltip({ active, payload, label, t, locale }: any) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl bg-white/90 dark:bg-[#0f1729]/90 backdrop-blur-md border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 px-3.5 py-2.5 shadow-lg text-xs font-bold text-[#395886] dark:text-[#D5DEEF]">
-      <p className="text-[#638ECB] dark:text-[#94A3B8] mb-0.5">{label}</p>
+    <div className="rounded-xl bg-white/90 dark:bg-[#1A2527]/90 backdrop-blur-md border border-[#D5E0E1]/40 dark:border-[#253235]/70 px-3.5 py-2.5 shadow-lg text-xs font-bold text-[#2E3E41] dark:text-[#D5E0E1]">
+      <p className="text-[#00849A] dark:text-[#94A3B8] mb-0.5">{label}</p>
       <p>{fmt(payload[0].value, locale)} {t("admin_users.inscriptions")}</p>
     </div>
   );
@@ -120,7 +120,7 @@ function MonthTooltip({ active, payload, label, t, locale }: any) {
 
 function EmptyState({ message }: { message: string }) {
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-[#B0C4DE] dark:text-[#64748B]">
+    <div className="flex flex-col items-center justify-center py-12 text-[#9FB4B7] dark:text-[#64748B]">
       <svg className="w-10 h-10 mb-3 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
@@ -138,13 +138,13 @@ function UserAvatar({ user }: { user: AdminUser }) {
       <img
         src={url}
         alt={user.name}
-        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#D5DEEF]/40 dark:border-[#334155]/60"
+        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#D5E0E1]/40 dark:border-[#334155]/60"
       />
     );
   }
 
   return (
-    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[#638ECB] to-[#395886] flex items-center justify-center text-white font-extrabold text-sm border-2 border-[#D5DEEF]/20 dark:border-[#334155]/60 shrink-0">
+    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[#00849A] to-[#2E3E41] flex items-center justify-center text-white font-extrabold text-sm border-2 border-[#D5E0E1]/20 dark:border-[#334155]/60 shrink-0">
       {initial}
     </div>
   );
@@ -164,13 +164,13 @@ function UserCard({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.035, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex items-center gap-4 rounded-3xl border border-[#D5DEEF]/70 dark:border-[#1e293b]/70 bg-white dark:bg-[#0f1729]/80 hover:border-[#638ECB]/50 hover:shadow-[0_4px_20px_rgba(99,142,203,0.10)] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-300 p-4"
+      className="group flex items-center gap-4 rounded-3xl border border-[#D5E0E1]/70 dark:border-[#253235]/70 bg-white dark:bg-[#1A2527]/80 hover:border-[#00849A]/50 hover:shadow-[0_4px_20px_rgba(0,166,192,0.10)] dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-300 p-4"
     >
       <UserAvatar user={user} />
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
-          <span className="font-extrabold text-[#395886] dark:text-[#D5DEEF] text-base leading-tight truncate">
+          <span className="font-extrabold text-[#2E3E41] dark:text-[#D5E0E1] text-base leading-tight truncate">
             {user.name}
           </span>
           {user.email_verified_at && (
@@ -179,23 +179,23 @@ function UserCard({
             </span>
           )}
         </div>
-        <div className="flex items-center gap-3 mt-1 text-xs font-semibold text-[#638ECB] dark:text-[#94A3B8] flex-wrap">
+        <div className="flex items-center gap-3 mt-1 text-xs font-semibold text-[#00849A] dark:text-[#94A3B8] flex-wrap">
           <span>{user.email}</span>
-          <span className="text-[#D5DEEF] dark:text-[#334155]">|</span>
+          <span className="text-[#D5E0E1] dark:text-[#334155]">|</span>
           <span className="flex items-center gap-1.5">
             <svg className="w-3.5 h-3.5 text-[#0284C7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             {user.reservations_count ?? 0} {t("admin_users.reservations")}
           </span>
-          <span className="text-[#D5DEEF] dark:text-[#334155]">|</span>
+          <span className="text-[#D5E0E1] dark:text-[#334155]">|</span>
           <span className="flex items-center gap-1.5">
             <svg className="w-3.5 h-3.5 text-[#059669]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             {new Intl.NumberFormat(moneyLocale, { style: "currency", currency: "MAD", maximumFractionDigits: 0 }).format(user.total_spent ?? 0)}
           </span>
-          <span className="text-[#D5DEEF] dark:text-[#334155]">|</span>
+          <span className="text-[#D5E0E1] dark:text-[#334155]">|</span>
           <span className="flex items-center gap-1.5">
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -255,10 +255,10 @@ export default function AdminUsersPage() {
         className="flex items-center justify-between gap-4 mb-6 flex-wrap"
       >
         <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#395886] dark:text-[#D5DEEF] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#2E3E41] dark:text-[#D5E0E1] tracking-tight">
             {t("admin_users.title")}
           </h1>
-          <p className="text-sm font-bold text-[#638ECB] dark:text-[#94A3B8] mt-1">
+          <p className="text-sm font-bold text-[#00849A] dark:text-[#94A3B8] mt-1">
             {t("admin_users.subtitle")}
           </p>
         </div>
@@ -266,7 +266,7 @@ export default function AdminUsersPage() {
           type="button"
           onClick={() => void load()}
           disabled={loading}
-          className="h-10 px-4 rounded-xl bg-white/70 dark:bg-[#0f1729]/80 border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 text-[#395886] dark:text-[#D5DEEF] font-bold text-xs hover:bg-white dark:hover:bg-[#1e293b] transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2 shadow-sm cursor-pointer backdrop-blur-md"
+          className="h-10 px-4 rounded-xl bg-white/70 dark:bg-[#1A2527]/80 border border-[#D5E0E1]/40 dark:border-[#253235]/70 text-[#2E3E41] dark:text-[#D5E0E1] font-bold text-xs hover:bg-white dark:hover:bg-[#253235] transition-all active:scale-95 disabled:opacity-50 flex items-center gap-2 shadow-sm cursor-pointer backdrop-blur-md"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -304,7 +304,7 @@ export default function AdminUsersPage() {
             />
             <StatCard
               label={t("admin_users.new_month")} value={stats.newThisMonth}
-              accent="#D97706" delay={0.15} locale={locale}
+              accent="#8FCF45" delay={0.15} locale={locale}
               icon={<svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>}
             />
             <StatCard
@@ -321,13 +321,13 @@ export default function AdminUsersPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-2xl bg-white/70 dark:bg-[#0f1729]/80 backdrop-blur-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 sm:p-6 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500"
+              className="rounded-2xl bg-white/70 dark:bg-[#1A2527]/80 backdrop-blur-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 sm:p-6 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500"
             >
               <div className="flex items-center justify-between mb-5">
-                <h3 className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF] tracking-tight">
+                <h3 className="text-sm font-extrabold text-[#2E3E41] dark:text-[#D5E0E1] tracking-tight">
                   {t("admin_users.monthly")}
                 </h3>
-                <span className="text-[10px] font-bold text-[#B0C4DE] dark:text-[#64748B] uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-[#9FB4B7] dark:text-[#64748B] uppercase tracking-wider">
                   {regChartData.length} {t("admin_users.months")}
                 </span>
               </div>
@@ -342,10 +342,10 @@ export default function AdminUsersPage() {
                         <stop offset="100%" stopColor="#8B5CF6" stopOpacity={0.3} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#D5DEEF" strokeOpacity={0.2} vertical={false} />
-                    <XAxis dataKey="month" tick={{ fontSize: 11, fontWeight: 700, fill: "#B0C4DE" }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fontSize: 11, fontWeight: 700, fill: "#B0C4DE" }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
-                    <Tooltip content={<MonthTooltip t={t} locale={locale} />} cursor={{ fill: "#F0F3FA", fillOpacity: 0.4 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#D5E0E1" strokeOpacity={0.2} vertical={false} />
+                    <XAxis dataKey="month" tick={{ fontSize: 11, fontWeight: 700, fill: "#9FB4B7" }} axisLine={false} tickLine={false} />
+                    <YAxis tick={{ fontSize: 11, fontWeight: 700, fill: "#9FB4B7" }} axisLine={false} tickLine={false} allowDecimals={false} width={28} />
+                    <Tooltip content={<MonthTooltip t={t} locale={locale} />} cursor={{ fill: "#F2F6F6", fillOpacity: 0.4 }} />
                     <Bar dataKey="inscriptions" radius={[2, 2, 0, 0]} maxBarSize={64} fill="url(#regBar)" />
                   </BarChart>
                 </ResponsiveContainer>
@@ -357,20 +357,20 @@ export default function AdminUsersPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-2xl bg-white/70 dark:bg-[#0f1729]/80 backdrop-blur-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 sm:p-6 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500"
+              className="rounded-2xl bg-white/70 dark:bg-[#1A2527]/80 backdrop-blur-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 shadow-lg shadow-black/5 dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] p-5 sm:p-6 hover:shadow-xl dark:hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)] transition-all duration-500"
             >
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#F39C12]/15 flex items-center justify-center">
-                    <svg className="w-4 h-4 text-[#F39C12]" fill="currentColor" viewBox="0 0 24 24">
+                  <div className="w-8 h-8 rounded-lg bg-[#A5E65A]/15 flex items-center justify-center">
+                    <svg className="w-4 h-4 text-[#4A7C0F] dark:text-[#A5E65A]" fill="currentColor" viewBox="0 0 24 24">
                       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                     </svg>
                   </div>
-                  <h3 className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF] tracking-tight">
+                  <h3 className="text-sm font-extrabold text-[#2E3E41] dark:text-[#D5E0E1] tracking-tight">
                     {t("admin_users.top_users")}
                   </h3>
                 </div>
-                <span className="text-[10px] font-bold text-[#B0C4DE] dark:text-[#64748B] uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-[#9FB4B7] dark:text-[#64748B] uppercase tracking-wider">
                   {t("admin_users.by_reservations")}
                 </span>
               </div>
@@ -381,27 +381,27 @@ export default function AdminUsersPage() {
                   {stats.topUsers.map((u, i) => {
                     const max = stats.topUsers[0]?.reservations_count || 1;
                     const pct = Math.max(2, (u.reservations_count / max) * 100);
-                    const medals = ["text-[#F39C12]", "text-[#A0AEC0]", "text-[#CD7F32]"];
+                    const medals = ["text-[#4A7C0F] dark:text-[#A5E65A]", "text-[#A0AEC0]", "text-[#CD7F32]"];
                     const bgBars = [
-                      "from-[#F39C12] to-[#f59e0b]/70",
+                      "from-[#A5E65A] to-[#B8EE78]/70",
                       "from-[#A0AEC0] to-[#A0AEC0]/70",
                       "from-[#CD7F32] to-[#CD7F32]/70",
-                      "from-[#638ECB] to-[#638ECB]/60",
+                      "from-[#00849A] to-[#00849A]/60",
                     ];
                     const barGrad = bgBars[Math.min(i, bgBars.length - 1)];
                     const moneyLocale = locale === "ar" ? "ar-DZ" : locale === "en" ? "en-US" : "fr-FR";
                     return (
                       <div key={u.id} className="flex items-center gap-3 group">
-                        <span className={`w-5 text-center text-xs font-black shrink-0 ${i < 3 ? medals[i] : "text-[#B0C4DE] dark:text-[#64748B]"}`}>
+                        <span className={`w-5 text-center text-xs font-black shrink-0 ${i < 3 ? medals[i] : "text-[#9FB4B7] dark:text-[#64748B]"}`}>
                           {i < 3 ? ["🥇", "🥈", "🥉"][i] : `#${i + 1}`}
                         </span>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-xs font-extrabold text-[#395886] dark:text-[#D5DEEF] truncate">
+                            <span className="text-xs font-extrabold text-[#2E3E41] dark:text-[#D5E0E1] truncate">
                               {u.name}
                             </span>
                             <div className="flex items-center gap-2 shrink-0 ml-2">
-                              <span className="text-[11px] font-black text-[#395886] dark:text-[#D5DEEF] tabular-nums">
+                              <span className="text-[11px] font-black text-[#2E3E41] dark:text-[#D5E0E1] tabular-nums">
                                 {u.reservations_count}
                               </span>
                               <span className="text-[10px] font-bold text-[#059669] tabular-nums">
@@ -409,7 +409,7 @@ export default function AdminUsersPage() {
                               </span>
                             </div>
                           </div>
-                          <div className="h-2.5 rounded-full bg-[#F0F3FA] dark:bg-[#1e293b] overflow-hidden">
+                          <div className="h-2.5 rounded-full bg-[#F2F6F6] dark:bg-[#253235] overflow-hidden">
                             <motion.div
                               initial={{ width: 0 }}
                               animate={{ width: `${pct}%` }}
@@ -434,12 +434,12 @@ export default function AdminUsersPage() {
               transition={{ duration: 0.3, delay: 0.3 }}
               className="flex items-center justify-between gap-4 mb-4 flex-wrap"
             >
-              <h3 className="text-sm font-extrabold text-[#395886] dark:text-[#D5DEEF] tracking-tight">
+              <h3 className="text-sm font-extrabold text-[#2E3E41] dark:text-[#D5E0E1] tracking-tight">
                 {t("admin_users.all")}
               </h3>
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#B0C4DE] dark:text-[#64748B] pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9FB4B7] dark:text-[#64748B] pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
                   <input
@@ -447,10 +447,10 @@ export default function AdminUsersPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={t("admin_users.search_placeholder")}
-                    className="w-56 pl-9 pr-3 py-2 rounded-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/70 bg-white/70 dark:bg-[#0f1729]/80 text-xs font-semibold text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#B0C4DE] dark:placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#F39C12]/20 focus:border-[#F39C12]/40 transition-all"
+                    className="w-56 pl-9 pr-3 py-2 rounded-xl border border-[#D5E0E1]/40 dark:border-[#253235]/70 bg-white/70 dark:bg-[#1A2527]/80 text-xs font-semibold text-[#2E3E41] dark:text-[#D5E0E1] placeholder:text-[#9FB4B7] dark:placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#A5E65A]/20 focus:border-[#A5E65A]/40 transition-all"
                   />
                 </div>
-                <span className="text-[11px] font-bold text-[#B0C4DE] dark:text-[#64748B] whitespace-nowrap">
+                <span className="text-[11px] font-bold text-[#9FB4B7] dark:text-[#64748B] whitespace-nowrap">
                   {t("admin_users.count", { count: String(users.length) }).replace("{s}", users.length !== 1 ? "s" : "")}
                 </span>
               </div>

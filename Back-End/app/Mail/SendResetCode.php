@@ -25,7 +25,7 @@ class SendResetCode extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Code de réinitialisation de mot de passe CARFORFAR',
+            subject: 'Code de réinitialisation de mot de passe CarHere',
         );
     }
 

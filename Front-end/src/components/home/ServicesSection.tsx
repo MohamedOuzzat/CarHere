@@ -80,14 +80,14 @@ export default function ServicesSection() {
   }, []);
 
   return (
-    <section className="bg-[#F0F3FA] dark:bg-[#070b14] py-28 px-8 relative overflow-hidden transition-colors duration-500">
+    <section className="bg-[#F2F6F6] dark:bg-[#111A1C] py-28 px-8 relative overflow-hidden transition-colors duration-500">
       {/* Subtle background pattern */}
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(#395886 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(#2E3E41 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
       
       {/* Floating decorative icons */}
-      <div className="absolute top-20 left-10 text-[#638ECB]/10 dark:text-[#638ECB]/5 text-6xl pointer-events-none" style={{ animation: 'float-slow 7s ease-in-out infinite' }}>&#9670;</div>
-      <div className="absolute bottom-40 right-16 text-[#F39C12]/10 dark:text-[#F39C12]/5 text-4xl pointer-events-none" style={{ animation: 'float-drift 12s ease-in-out infinite' }}>&#9679;</div>
-      <div className="absolute top-60 right-20 text-[#395886]/8 dark:text-[#395886]/5 text-5xl pointer-events-none" style={{ animation: 'float-slow 9s ease-in-out infinite 2s' }}>&#9641;</div>
+      <div className="absolute top-20 left-10 text-[#00849A]/10 dark:text-[#00849A]/5 text-6xl pointer-events-none" style={{ animation: 'float-slow 7s ease-in-out infinite' }}>&#9670;</div>
+      <div className="absolute bottom-40 right-16 text-[#A5E65A]/10 dark:text-[#A5E65A]/5 text-4xl pointer-events-none" style={{ animation: 'float-drift 12s ease-in-out infinite' }}>&#9679;</div>
+      <div className="absolute top-60 right-20 text-[#2E3E41]/8 dark:text-[#2E3E41]/5 text-5xl pointer-events-none" style={{ animation: 'float-slow 9s ease-in-out infinite 2s' }}>&#9641;</div>
 
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -98,11 +98,11 @@ export default function ServicesSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="inline-flex items-center gap-2 text-[#F39C12] text-xs font-bold tracking-[0.25em] uppercase bg-[#F39C12]/10 px-4 py-2 rounded-full border border-[#F39C12]/20">{t("home.services.badge")}</span>
-          <h2 className="text-4xl md:text-5xl font-black text-[#395886] dark:text-[#D5DEEF] mt-6 leading-tight">
+          <span className="inline-flex items-center gap-2 text-[#4A7C0F] dark:text-[#A5E65A] text-xs font-bold tracking-[0.25em] uppercase bg-[#A5E65A]/10 px-4 py-2 rounded-full border border-[#A5E65A]/20">{t("home.services.badge")}</span>
+          <h2 className="text-4xl md:text-5xl font-black text-[#2E3E41] dark:text-[#D5E0E1] mt-6 leading-tight">
             {t("home.services.title")}
           </h2>
-          <p className="text-[#638ECB] dark:text-[#94A3B8] text-lg mt-4 max-w-xl mx-auto">
+          <p className="text-[#00849A] dark:text-[#94A3B8] text-lg mt-4 max-w-xl mx-auto">
             {t("home.services.subtitle")}
           </p>
         </m.div>
@@ -116,11 +116,11 @@ export default function ServicesSection() {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.12, ease: "easeOut" }}
-              whileHover={{ boxShadow: "0 30px 70px rgba(57,88,134,0.18)" }}
-              className="group gradient-border-card bg-white dark:bg-[#0f1729] rounded-3xl p-8 border border-[#D5DEEF]/40 dark:border-[#1e293b]/60 transition-all duration-500 hover:border-transparent dark:hover:border-transparent cursor-default dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
+              whileHover={{ boxShadow: "0 30px 70px rgba(46,62,65,0.18)" }}
+              className="group gradient-border-card bg-white dark:bg-[#1A2527] rounded-3xl p-8 border border-[#D5E0E1]/40 dark:border-[#253235]/60 transition-all duration-500 hover:border-transparent dark:hover:border-transparent cursor-default dark:shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
               style={{ transformStyle: 'preserve-3d' }}
             >
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D5DEEF] to-[#c5d0e4] dark:from-[#1e293b] dark:to-[#253249] flex items-center justify-center text-[#395886] dark:text-[#D5DEEF] mb-6 transition-all duration-500 group-hover:from-[#395886] group-hover:to-[#2d4670] dark:group-hover:from-[#F39C12] dark:group-hover:to-[#d68910] group-hover:text-white group-hover:shadow-[0_8px_25px_rgba(57,88,134,0.3)] dark:group-hover:shadow-[0_8px_25px_rgba(243,156,18,0.3)]">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D5E0E1] to-[#c5d0e4] dark:from-[#253235] dark:to-[#253249] flex items-center justify-center text-[#2E3E41] dark:text-[#D5E0E1] mb-6 transition-all duration-500 group-hover:from-[#2E3E41] group-hover:to-[#3B5054] dark:group-hover:from-[#A5E65A] dark:group-hover:to-[#8FCF45] group-hover:text-white group-hover:shadow-[0_8px_25px_rgba(46,62,65,0.3)] dark:group-hover:shadow-[0_8px_25px_rgba(165,230,90,0.3)]">
                 <m.div
                   initial={{ rotate: 0 }}
                   whileHover={{ rotate: [0, -15, 15, -15, 0] }}
@@ -129,9 +129,9 @@ export default function ServicesSection() {
                   {svc.icon}
                 </m.div>
               </div>
-              <h3 className="text-lg font-bold text-[#395886] dark:text-[#D5DEEF] mb-3 transition-all duration-300 group-hover:text-[#F39C12] group-hover:translate-x-1">{t(svc.titleKey)}</h3>
-              <p className="text-sm text-[#638ECB] dark:text-[#94A3B8] leading-relaxed mb-4">{t(svc.descKey)}</p>
-              <div className="flex items-center gap-2 text-[#F39C12] text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 group-hover:translate-x-0">
+              <h3 className="text-lg font-bold text-[#2E3E41] dark:text-[#D5E0E1] mb-3 transition-all duration-300 group-hover:text-[#A5E65A] group-hover:translate-x-1">{t(svc.titleKey)}</h3>
+              <p className="text-sm text-[#00849A] dark:text-[#94A3B8] leading-relaxed mb-4">{t(svc.descKey)}</p>
+              <div className="flex items-center gap-2 text-[#4A7C0F] dark:text-[#A5E65A] text-xs font-bold opacity-0 group-hover:opacity-100 transition-all duration-300 -translate-x-2 group-hover:translate-x-0">
                 <span>{t("home.services.learn_more")}</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7" />

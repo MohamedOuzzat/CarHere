@@ -31,7 +31,7 @@
             </p>
         </div>
         <div class="footer">
-            &copy; {{ date('Y') }} CARFORFAR &mdash; Location de voitures à Marrakech
+            &copy; {{ date('Y') }} CarHere &mdash; Location de voitures à Marrakech
         </div>
     </div>
 </body>

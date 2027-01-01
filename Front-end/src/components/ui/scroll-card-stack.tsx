@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils"
 const cardVariants = cva("absolute will-change-transform", {
   variants: {
     variant: {
-      dark: "flex size-full flex-col items-center justify-center gap-6 rounded-2xl border border-stone-700/50 bg-[#0f1729]/90 p-6 backdrop-blur-md",
+      dark: "flex size-full flex-col items-center justify-center gap-6 rounded-2xl border border-stone-700/50 bg-[#1A2527]/90 p-6 backdrop-blur-md",
       light:
-        "flex size-full flex-col items-center justify-center gap-6 rounded-2xl border border-[#D5DEEF]/40 bg-white/80 p-6 backdrop-blur-md",
+        "flex size-full flex-col items-center justify-center gap-6 rounded-2xl border border-[#D5E0E1]/40 bg-white/80 p-6 backdrop-blur-md",
     },
   },
   defaultVariants: {

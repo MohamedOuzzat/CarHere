@@ -17,7 +17,7 @@ self.addEventListener("fetch", (e) => {
 });
 
 self.addEventListener("push", (e) => {
-  let data = { title: "CARFORFAR", body: "", url: "/admin/messages", icon: "/pwa-icon-192.png" };
+  let data = { title: "CarHere", body: "", url: "/admin/messages", icon: "/pwa-icon-192.png" };
   if (e.data) {
     try { data = { ...data, ...e.data.json() }; } catch { data.body = e.data.text(); }
   }

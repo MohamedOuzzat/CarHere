@@ -1,5 +1,5 @@
 ================================================================================
-  CARFORFAR - TERMS OF USE
+  CarHere - TERMS OF USE
   Document: ToU v2.1 | Last Updated: June 2026
 ================================================================================
 
@@ -7,7 +7,7 @@
   SECTION 1: PURPOSE
 ================================================================================
 
-These Terms of Use govern access to and use of the Carforfar platform,
+These Terms of Use govern access to and use of the CarHere platform,
 accessible via the website and mobile application. By using our services,
 you unreservedly accept all of these terms.
 
@@ -17,14 +17,14 @@ you unreservedly accept all of these terms.
 
 The user acknowledges having read these Terms and fully accepts them. In
 case of non-acceptance, the user must refrain from using the platform.
-Carforfar reserves the right to modify the Terms at any time, with changes
+CarHere reserves the right to modify the Terms at any time, with changes
 taking effect upon publication.
 
 ================================================================================
   SECTION 3: SERVICES OFFERED
 ================================================================================
 
-Carforfar offers a service connecting customers wishing to rent a vehicle
+CarHere offers a service connecting customers wishing to rent a vehicle
 with a fleet of passenger cars. Services include:
 
   ✓ Online vehicle search and booking
@@ -70,7 +70,7 @@ the user.
   ✓ The reservation is confirmed after document validation and payment.
   ✓ Any cancellation made at least 48 hours before pickup is free of charge.
   ✓ Late cancellations or no-shows may incur fees.
-  ✓ Carforfar reserves the right to cancel a reservation if terms are not
+  ✓ CarHere reserves the right to cancel a reservation if terms are not
     respected.
 
 ================================================================================
@@ -98,7 +98,7 @@ the user.
   SECTION 9: LIABILITY
 ================================================================================
 
-Carforfar disclaims all liability for damages caused by the user's failure
+CarHere disclaims all liability for damages caused by the user's failure
 to comply with these terms. Basic insurance is included, but certain
 deductibles may apply according to the rental contract terms.
 
@@ -114,7 +114,7 @@ The user has the right to access, rectify, and delete their data.
 ================================================================================
 
 All content on the platform (texts, images, logos, trademarks) is the
-exclusive property of Carforfar. Any reproduction or use without
+exclusive property of CarHere. Any reproduction or use without
 authorization is prohibited.
 
 ================================================================================

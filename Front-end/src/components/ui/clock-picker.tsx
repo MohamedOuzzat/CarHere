@@ -105,11 +105,11 @@ export default function ClockPicker({
     <div className="select-none flex flex-col items-center gap-4 w-[260px] py-2">
       {/* Digital display */}
       <div className="text-center">
-        <span className="text-[36px] font-extrabold text-[#16386b] dark:text-white tracking-tight">
+        <span className="text-[36px] font-extrabold text-[#34464A] dark:text-white tracking-tight">
           {String(selHour).padStart(2, "0")}:
           {String(selMinute).padStart(2, "0")}
         </span>
-        <span className="text-[18px] font-bold text-[#16386b] dark:text-white ml-1.5 tracking-wider">
+        <span className="text-[18px] font-bold text-[#34464A] dark:text-white ml-1.5 tracking-wider">
           {selAmPm}
         </span>
       </div>
@@ -130,9 +130,9 @@ export default function ClockPicker({
           cy={CY}
           r={R}
           fill="white"
-          stroke="#D5DEEF"
+          stroke="#D5E0E1"
           strokeWidth="1.5"
-          className="dark:fill-[#1e293b] dark:stroke-[#334155]"
+          className="dark:fill-[#253235] dark:stroke-[#334155]"
         />
 
         {/* Minute/5-minute ticks */}
@@ -147,10 +147,10 @@ export default function ClockPicker({
               y1={CY + inner * Math.sin(a)}
               x2={CX + R * Math.cos(a)}
               y2={CY + R * Math.sin(a)}
-              stroke={i % 5 === 0 ? "#16386b" : "#94A3B8"}
+              stroke={i % 5 === 0 ? "#34464A" : "#94A3B8"}
               strokeWidth={i % 5 === 0 ? 2 : 1}
               strokeLinecap="round"
-              className="dark:stroke-[#D5DEEF]/60"
+              className="dark:stroke-[#D5E0E1]/60"
             />
           );
         })}
@@ -168,8 +168,8 @@ export default function ClockPicker({
               dominantBaseline="central"
               className={`text-[15px] font-extrabold ${
                 selHour === h
-                  ? "fill-[#16386b] dark:fill-white"
-                  : "fill-[#395886] dark:fill-[#D5DEEF]"
+                  ? "fill-[#34464A] dark:fill-white"
+                  : "fill-[#2E3E41] dark:fill-[#D5E0E1]"
               }`}
               style={{ fontFamily: "inherit" }}
             >
@@ -184,7 +184,7 @@ export default function ClockPicker({
           cy={CY}
           r={R * 0.42}
           fill="none"
-          stroke="#D5DEEF"
+          stroke="#D5E0E1"
           strokeWidth="0.5"
           strokeDasharray="4,4"
           className="dark:stroke-[#334155]"
@@ -196,7 +196,7 @@ export default function ClockPicker({
           y1={CY}
           x2={CX + 38 * Math.sin((hourAngle * Math.PI) / 180)}
           y2={CY - 38 * Math.cos((hourAngle * Math.PI) / 180)}
-          stroke="#16386b"
+          stroke="#34464A"
           strokeWidth="4.5"
           strokeLinecap="round"
           className="dark:stroke-white"
@@ -212,7 +212,7 @@ export default function ClockPicker({
           y1={CY}
           x2={CX + 62 * Math.sin((minuteAngle * Math.PI) / 180)}
           y2={CY - 62 * Math.cos((minuteAngle * Math.PI) / 180)}
-          stroke="#16386b"
+          stroke="#34464A"
           strokeWidth="3"
           strokeLinecap="round"
           className="dark:stroke-white"
@@ -223,18 +223,18 @@ export default function ClockPicker({
         />
 
         {/* Center cap */}
-        <circle cx={CX} cy={CY} r={5} fill="#16386b" className="dark:fill-white" />
+        <circle cx={CX} cy={CY} r={5} fill="#34464A" className="dark:fill-white" />
       </svg>
 
       {/* AM/PM Toggle */}
-      <div className="flex items-center bg-[#F0F3FA] dark:bg-[#1e293b] rounded-full p-1">
+      <div className="flex items-center bg-[#F2F6F6] dark:bg-[#253235] rounded-full p-1">
         <button
           type="button"
           onClick={() => { if (selAmPm !== "AM") toggleAmPm(); }}
           className={`px-6 py-1.5 rounded-full text-[14px] font-extrabold transition-all duration-200 ${
             selAmPm === "AM"
-              ? "bg-[#16386b] dark:bg-[#2b4c7e] text-white shadow-sm"
-              : "text-[#94A3B8] dark:text-[#64748B] hover:text-[#395886] dark:hover:text-[#D5DEEF]"
+              ? "bg-[#34464A] dark:bg-[#3F5558] text-white shadow-sm"
+              : "text-[#94A3B8] dark:text-[#64748B] hover:text-[#2E3E41] dark:hover:text-[#D5E0E1]"
           }`}
         >
           AM
@@ -244,8 +244,8 @@ export default function ClockPicker({
           onClick={() => { if (selAmPm !== "PM") toggleAmPm(); }}
           className={`px-6 py-1.5 rounded-full text-[14px] font-extrabold transition-all duration-200 ${
             selAmPm === "PM"
-              ? "bg-[#16386b] dark:bg-[#2b4c7e] text-white shadow-sm"
-              : "text-[#94A3B8] dark:text-[#64748B] hover:text-[#395886] dark:hover:text-[#D5DEEF]"
+              ? "bg-[#34464A] dark:bg-[#3F5558] text-white shadow-sm"
+              : "text-[#94A3B8] dark:text-[#64748B] hover:text-[#2E3E41] dark:hover:text-[#D5E0E1]"
           }`}
         >
           PM

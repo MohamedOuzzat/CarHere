@@ -22,14 +22,14 @@ type Props = {
 
 const defaultIcon = L.divIcon({
   className: "",
-  html: `<div style="width:32px;height:32px;background:#395886;border:3px solid white;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:14px">📍</div>`,
+  html: `<div style="width:32px;height:32px;background:#2E3E41;border:3px solid white;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:14px">📍</div>`,
   iconSize: [32, 32],
   iconAnchor: [16, 16],
 });
 
 const selectedIcon = L.divIcon({
   className: "",
-  html: `<div style="width:40px;height:40px;background:#F39C12;border:3px solid white;border-radius:50%;box-shadow:0 2px 12px rgba(243,156,18,.5);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:16px">📍</div>`,
+  html: `<div style="width:40px;height:40px;background:#A5E65A;border:3px solid white;border-radius:50%;box-shadow:0 2px 12px rgba(165,230,90,.5);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:16px">📍</div>`,
   iconSize: [40, 40],
   iconAnchor: [20, 20],
 });

@@ -43,13 +43,13 @@ export default function MarquesSection({ marques: propMarques = [] }: { marques?
         <ShaderBackground className="w-full h-full" />
       </div>
       <div className="absolute top-0 left-0 right-0 h-64 pointer-events-none z-[15]">
-        <div className="block dark:hidden absolute inset-0 bg-gradient-to-b from-[#F0F3FA] via-white/60 to-transparent" />
-        <div className="hidden dark:block absolute inset-0 bg-gradient-to-b from-[#070b14] via-[#6B7280]/60 to-transparent" />
+        <div className="block dark:hidden absolute inset-0 bg-gradient-to-b from-[#F2F6F6] via-white/60 to-transparent" />
+        <div className="hidden dark:block absolute inset-0 bg-gradient-to-b from-[#111A1C] via-[#6B7280]/60 to-transparent" />
         <div className="hidden dark:block absolute inset-0 bg-[radial-gradient(ellipse_100%_60%_at_50%_0%,rgba(128,128,128,0.6),transparent)]" />
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-64 pointer-events-none z-[15]">
-        <div className="block dark:hidden absolute inset-0 bg-gradient-to-t from-[#F0F3FA] via-white/60 to-transparent" />
-        <div className="hidden dark:block absolute inset-0 bg-gradient-to-t from-[#070b14] via-[#6B7280]/60 to-transparent" />
+        <div className="block dark:hidden absolute inset-0 bg-gradient-to-t from-[#F2F6F6] via-white/60 to-transparent" />
+        <div className="hidden dark:block absolute inset-0 bg-gradient-to-t from-[#111A1C] via-[#6B7280]/60 to-transparent" />
         <div className="hidden dark:block absolute inset-0 bg-[radial-gradient(ellipse_100%_60%_at_50%_100%,rgba(128,128,128,0.6),transparent)]" />
       </div>
       <m.div
@@ -60,13 +60,13 @@ export default function MarquesSection({ marques: propMarques = [] }: { marques?
         className="max-w-6xl mx-auto mb-6 relative z-10"
       >
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 text-[#F39C12] text-xs font-bold tracking-[0.25em] uppercase bg-[#F39C12]/10 px-4 py-2 rounded-full">
+          <span className="inline-flex items-center gap-2 text-[#4A7C0F] dark:text-[#A5E65A] text-xs font-bold tracking-[0.25em] uppercase bg-[#A5E65A]/10 px-4 py-2 rounded-full">
             {t("home.brands.badge")}
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-[#395886] mt-6 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-black text-[#2E3E41] mt-6 leading-tight">
             {t("home.brands.title")}
           </h2>
-          <p className="text-[#638ECB] text-lg mt-4 max-w-xl mx-auto">
+          <p className="text-[#00849A] text-lg mt-4 max-w-xl mx-auto">
             {t("home.brands.subtitle")}
           </p>
         </div>

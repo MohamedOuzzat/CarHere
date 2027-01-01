@@ -61,9 +61,12 @@ export async function apiRequest<T = unknown>({
 
   let res: Response;
   try {
+    // Server-side renders must never hang on a slow backend: cap at 8s.
+    const effectiveSignal =
+      signal ?? (typeof window === "undefined" ? AbortSignal.timeout(8000) : undefined);
     res = await fetch(url, {
       method,
-      signal,
+      signal: effectiveSignal,
       cache: "no-store",
       headers: {
         Accept: "application/json",

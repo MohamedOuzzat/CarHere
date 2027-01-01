@@ -139,7 +139,7 @@ function GlassCard({ card, index }: { card: CardData; index: number }) {
         <div className="flex-1" />
 
         {/* Label */}
-        <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] mb-4 text-[#F59E0B]/80 px-4 py-2 rounded-lg bg-black/40 border border-white/10 backdrop-blur-sm">
+        <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] mb-4 text-[#B8EE78]/80 px-4 py-2 rounded-lg bg-black/40 border border-white/10 backdrop-blur-sm">
           {card.label}
         </span>
 
@@ -159,9 +159,9 @@ function GlassCard({ card, index }: { card: CardData; index: number }) {
             className="flex items-center justify-center gap-3 w-full py-4 sm:py-5 rounded-xl text-sm sm:text-base font-extrabold uppercase tracking-wider transition-all duration-400"
             style={{
               background: isHovered
-                ? "linear-gradient(135deg, #F59E0B, #D97706)"
+                ? "linear-gradient(135deg, #B8EE78, #8FCF45)"
                 : "linear-gradient(135deg, rgba(245,158,11,0.2), rgba(245,158,11,0.1))",
-              color: isHovered ? "#0F172A" : "#F59E0B",
+              color: isHovered ? "#0F172A" : "#B8EE78",
               border: isHovered
                 ? "1px solid rgba(245,158,11,0.5)"
                 : "1px solid rgba(245,158,11,0.25)",

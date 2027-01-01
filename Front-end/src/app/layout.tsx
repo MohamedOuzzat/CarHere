@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, Cinzel, Bebas_Neue } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Cinzel, Bebas_Neue, Outfit } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import HtmlLangSync from "@/components/HtmlLangSync";
@@ -11,7 +11,7 @@ import { organizationLD, websiteLD, localBusinessLD } from "@/lib/json-ld";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#395886",
+  themeColor: "#2E3E41",
 };
 
 
@@ -28,6 +28,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-headings",
   subsets: ["latin"],
   weight: ["600", "700"],
+  display: "swap",
+  preload: true,
+});
+
+const outfit = Outfit({
+  variable: "--font-brand",
+  subsets: ["latin"],
+  weight: ["500", "700"],
   display: "swap",
   preload: true,
 });
@@ -49,16 +57,16 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
-      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
-      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
-      { url: '/favicon-192.png', type: 'image/png', sizes: '192x192' },
-      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+      { url: '/favicon.svg?v=2', type: 'image/svg+xml', sizes: 'any' },
+      { url: '/favicon-32x32.png?v=2', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon-16x16.png?v=2', type: 'image/png', sizes: '16x16' },
+      { url: '/favicon-192.png?v=2', type: 'image/png', sizes: '192x192' },
+      { url: '/icon.png?v=2', type: 'image/png', sizes: '512x512' },
     ],
     apple: [
-      { url: '/apple-icon.png', sizes: '180x180' },
+      { url: '/apple-icon.png?v=2', sizes: '180x180' },
     ],
-    shortcut: { url: '/favicon.ico', type: 'image/x-icon' },
+    shortcut: { url: '/favicon.ico?v=2', type: 'image/x-icon' },
   },
   
   metadataBase: new URL(SITE_URL),
@@ -66,7 +74,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} – ${SITE_TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: "CARFORFAR – Location de voitures de luxe à Marrakech. Réservez votre berline, SUV ou sportive Premium. Livraison aéroport, chauffeur privé. Meilleur rapport qualité-prix.",
+  description: "CarHere – Location de voitures de luxe à Marrakech. Réservez votre berline, SUV ou sportive Premium. Livraison aéroport, chauffeur privé. Meilleur rapport qualité-prix.",
   keywords: [
     "location voiture Marrakech",
     "location voiture luxe Marrakech", 
@@ -76,7 +84,7 @@ export const metadata: Metadata = {
     "voiture avec chauffeur Marrakech",
     "location berline Marrakech",
     "SUV luxe Marrakech",
-    "carforfar",
+    "carhere",
     "agence location voiture Marrakech",
     "voiture sportive Marrakech",
     "location voiture aéroport Marrakech",
@@ -99,8 +107,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_MA",
     alternateLocale: ["en_US", "ar_AE"],
-    siteName: "CARFORFAR",
-    title: "CARFORFAR – Location de Voitures de Luxe à Marrakech",
+    siteName: "CarHere",
+    title: "CarHere – Location de Voitures de Luxe à Marrakech",
     description: "Location de voitures premium à Marrakech. Berlines, SUV, sportives. Livraison aéroport disponible.",
     url: SITE_URL,
     images: [
@@ -108,7 +116,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "CARFORFAR – Location de Voitures de Luxe à Marrakech",
+        alt: "CarHere – Location de Voitures de Luxe à Marrakech",
       },
     ],
   },
@@ -135,7 +143,7 @@ export const metadata: Metadata = {
     "mobile-web-app-capable": "yes",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
-    "apple-mobile-web-app-title": "CARFORFAR",
+    "apple-mobile-web-app-title": "CarHere",
   },
 };
 
@@ -147,7 +155,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${plusJakartaSans.variable} ${cinzel.variable} ${bebasNeue.variable} h-full antialiased`}
+      className={`${inter.variable} ${plusJakartaSans.variable} ${cinzel.variable} ${bebasNeue.variable} ${outfit.variable} h-full antialiased`}
     >
       <head>
         {/* DNS prefetch & preconnect for external origins */}
@@ -160,6 +168,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Providers>
           <HtmlLangSync />
+          <a href="#main-content" className="skip-link">Aller au contenu</a>
           <div className="flex-1">{children}</div>
           <Footer />
         </Providers>

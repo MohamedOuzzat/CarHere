@@ -27,6 +27,7 @@ import { useI18n } from "@/lib/i18n/LanguageProvider";
 
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AboutDropdown from "@/components/AboutDropdown";
+import BrandLogo from "@/components/BrandLogo";
 
 function Logo({ onClick, scrolled, dark, isHomePage }: { onClick: () => void; scrolled: boolean; dark: boolean; isHomePage: boolean }) {
   const showDark = true;
@@ -43,14 +44,7 @@ function Logo({ onClick, scrolled, dark, isHomePage }: { onClick: () => void; sc
         whileTap={{ scale: 0.98 }}
         className="flex items-center justify-center"
       >
-        <Image
-          src={showDark ? "/logo-dark.png" : "/logo.png"}
-          alt="CARFORFAR logo"
-          width={160}
-          height={64}
-          priority
-          className="h-8 sm:h-14 md:h-20 w-auto object-contain select-none"
-        />
+        <BrandLogo />
       </motion.div>
     </motion.div>
   );
@@ -76,8 +70,8 @@ function NavLink({
       onClick={onClick}
       className={`relative flex items-center gap-2 rounded-full text-sm font-bold tracking-wide transition-all duration-300 ${
         active
-          ? "border-2 border-[#FF7B00] px-4 py-2 text-white"
-          : "border-2 border-transparent px-4 py-2 text-white/70 hover:text-white"
+          ? "border-2 border-[#A5E65A] px-3.5 py-1.5 text-white"
+          : "border-2 border-transparent px-3.5 py-1.5 text-white/70 hover:text-white"
       }`}
     >
       <span className="relative z-10 flex items-center gap-2">
@@ -141,20 +135,20 @@ function AccountDropdown({
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold tracking-wide transition-all ${
+        className={`relative flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-bold tracking-wide transition-all ${
           transparent
             ? isActive
               ? "text-white"
               : "text-white/70 hover:text-white"
             : isActive
               ? "text-white"
-              : "text-[#395886]/70 dark:text-[#94A3B8]/70 hover:text-[#395886] dark:hover:text-[#D5DEEF] hover:bg-[#F0F3FA]/80 dark:hover:bg-[#1e293b]/50"
+              : "text-[#2E3E41]/70 dark:text-[#94A3B8]/70 hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] hover:bg-[#F2F6F6]/80 dark:hover:bg-[#253235]/50"
         }`}
       >
         {isActive && (
           <motion.div
             layoutId="nav-pill"
-            className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#395886] to-[#2b4c7e] shadow-lg shadow-[#395886]/20"
+            className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#2E3E41] to-[#3F5558] shadow-lg shadow-[#2E3E41]/20"
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
           />
         )}
@@ -180,7 +174,7 @@ function AccountDropdown({
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             role="menu"
             aria-label={t("nav.my_account")}
-            className="absolute right-0 mt-2 w-56 origin-top-right rounded-2xl bg-white/90 dark:bg-[#0f1729]/95 backdrop-blur-xl border border-[#D5DEEF]/40 dark:border-[#1e293b]/80 shadow-xl shadow-black/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-2 z-[9999]"
+            className="absolute right-0 mt-2 w-56 origin-top-right rounded-2xl bg-white/90 dark:bg-[#1A2527]/95 backdrop-blur-xl border border-[#D5E0E1]/40 dark:border-[#253235]/80 shadow-xl shadow-black/5 dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)] p-2 z-[9999]"
           >
             {items.map((item) => {
               const active =
@@ -195,8 +189,8 @@ function AccountDropdown({
                   }}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all text-left ${
                     active
-                      ? "bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-md"
-                      : "text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50"
+                      ? "bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-md"
+                      : "text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50"
                   }`}
                 >
                   <item.icon className="w-4 h-4" />
@@ -205,7 +199,7 @@ function AccountDropdown({
               );
             })}
 
-            <div className="border-t border-[#D5DEEF]/40 dark:border-[#1e293b]/60 my-1.5" />
+            <div className="border-t border-[#D5E0E1]/40 dark:border-[#253235]/60 my-1.5" />
 
             <button
               role="menuitem"
@@ -367,8 +361,8 @@ export default function Header() {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed top-0 left-0 right-0 z-[9999] transition-all duration-700 ${headerClasses}`}
       >
-        <div dir="ltr" className="max-w-7xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
-          <div className="-ml-6">
+        <div dir="ltr" className="max-w-7xl mx-auto px-4 sm:px-6 h-14 md:h-16 flex items-center justify-between">
+          <div>
             <Logo onClick={() => router.push(isAdminUser ? adminDashboardHref : "/vehicules")} scrolled={scrolled} dark={dark} isHomePage={isHomePage} />
           </div>
 
@@ -402,17 +396,17 @@ export default function Header() {
               <AccountDropdown pathname={pathname} router={router} onLogout={handleLogout} t={t} transparent={isTransparentState} />
             )}
             <LanguageSwitcher transparent={isTransparentState} />
-            <div className="w-px h-8 bg-white/20 mx-3" />
+            <div className="w-px h-6 bg-white/20 mx-2" />
             <motion.button
               whileHover={{ scale: 1.1, rotate: dark ? -15 : 15 }}
               whileTap={{ scale: 0.9 }}
               onClick={toggleDark}
               className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
                 dark
-                  ? "bg-[#1e293b] text-[#FF7B00] border border-[#FF7B00]/20"
+                  ? "bg-[#253235] text-[#A5E65A] border border-[#A5E65A]/20"
                   : isTransparentState
                     ? "bg-white/10 text-white border border-white/20 hover:bg-white/20"
-                    : "bg-[#F0F3FA] text-[#395886] border border-[#D5DEEF]/40 hover:bg-[#e4e8f0]"
+                    : "bg-[#F2F6F6] text-[#2E3E41] border border-[#D5E0E1]/40 hover:bg-[#e4e8f0]"
               }`}
               aria-label={dark ? t("theme.light") : t("theme.dark")}
             >
@@ -420,15 +414,15 @@ export default function Header() {
             </motion.button>
             {!isAuthenticated && (
               <>
-                <div className="w-px h-8 bg-white/20 mx-3" />
+                <div className="w-px h-6 bg-white/20 mx-2" />
                 <motion.button
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
                   onClick={() => router.push("/login")}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all ${
                     isTransparentState
                       ? "text-white/90 hover:text-white"
-                      : "text-[#395886] dark:text-white hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50"
+                      : "text-[#2E3E41] dark:text-white hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50"
                   }`}
                 >
                   <LogIn className="w-4 h-4" />
@@ -438,10 +432,10 @@ export default function Header() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => router.push("/register")}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all ${
                     isTransparentState
                       ? "bg-white/20 hover:bg-white/30 text-white border border-white/30 backdrop-blur-sm"
-                      : "bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-lg shadow-[#395886]/20 hover:shadow-xl"
+                      : "bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-lg shadow-[#2E3E41]/20 hover:shadow-xl"
                   }`}
                 >
                   <UserPlus className="w-4 h-4" />
@@ -454,10 +448,10 @@ export default function Header() {
           <motion.button
             whileTap={{ scale: 0.9 }}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`md:hidden w-10 h-10 rounded-xl flex items-center justify-center ${
+            className={`md:hidden w-9 h-9 rounded-xl flex items-center justify-center ${
               isTransparentState
                 ? "bg-white/10 text-white"
-                : "bg-[#F0F3FA] text-[#395886]"
+                : "bg-[#F2F6F6] text-[#2E3E41]"
             }`}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -472,7 +466,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed inset-0 top-16 z-[9998] md:hidden"
+            className="fixed inset-0 top-14 z-[9998] md:hidden"
           >
             <motion.div
               initial={{ opacity: 0 }}
@@ -486,12 +480,12 @@ export default function Header() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative bg-white/90 dark:bg-[#0f1729]/95 backdrop-blur-xl border-b border-[#D5DEEF]/40 dark:border-[#1e293b]/80 shadow-xl mx-4 mt-2 rounded-2xl p-3 overflow-y-auto max-h-[calc(100vh-5rem)]"
+              className="relative bg-white/90 dark:bg-[#1A2527]/95 backdrop-blur-xl border-b border-[#D5E0E1]/40 dark:border-[#253235]/80 shadow-xl mx-4 mt-2 rounded-2xl p-3 overflow-y-auto max-h-[calc(100vh-4.5rem)]"
             >
               <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-[#D5DEEF]/40 dark:border-[#1e293b]/60 mb-1">
-                  <img src={dark ? "/logo-dark.png" : "/logo-light.png"} alt="CARFORFAR" className="h-8 w-auto object-contain" />
-                  <p className="text-[11px] font-semibold text-[#638ECB]/60 dark:text-[#94A3B8]/60 leading-tight">
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-[#D5E0E1]/40 dark:border-[#253235]/60 mb-1">
+                  <BrandLogo tone="adaptive" markClassName="h-10 w-10" textClassName="text-[1.35rem]" />
+                  <p className="text-[11px] font-semibold text-[#00849A]/60 dark:text-[#94A3B8]/60 leading-tight">
                     {t("footer.description")}
                   </p>
                 </div>
@@ -502,9 +496,9 @@ export default function Header() {
                     className={`flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
                       pathname === item.href
                         ? item.href === "/"
-                          ? "bg-gradient-to-r from-[#FF7B00] to-[#e66f00] text-[#1f2124] shadow-md"
-                          : "bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-md"
-                        : "text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50"
+                          ? "bg-gradient-to-r from-[#A5E65A] to-[#8FCF45] text-[#111A1C] shadow-md"
+                          : "bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-md"
+                        : "text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50"
                     }`}
                   >
                     <item.icon className="w-4 h-4" />
@@ -520,8 +514,8 @@ export default function Header() {
                       aria-controls="mobile-account-panel"
                       className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
                         accountActive
-                          ? "bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-md"
-                          : "text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50"
+                          ? "bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-md"
+                          : "text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50"
                       }`}
                     >
                       <span className="flex items-center gap-3">
@@ -559,8 +553,8 @@ export default function Header() {
                                   onClick={() => router.push(item.href)}
                                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                                     active
-                                      ? "bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-md"
-                                      : "text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50"
+                                      ? "bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-md"
+                                      : "text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50"
                                   }`}
                                 >
                     <item.icon className={`w-4 h-4 ${pathname === item.href && item.href === "/" ? "border border-[#4A5C6A] rounded-md p-[1px]" : ""}`} />
@@ -599,8 +593,8 @@ export default function Header() {
                     aria-expanded={mobileResourcesOpen}
                     className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all ${
                       mobileResourcesOpen
-                        ? "bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-md"
-                        : "text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50"
+                        ? "bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-md"
+                        : "text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50"
                     }`}
                   >
                     <span className="flex items-center gap-3">
@@ -626,18 +620,18 @@ export default function Header() {
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col gap-1 pt-1 pb-1 pl-4">
-                          <button onClick={() => router.push("/a-propos")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("nav.about")}</button>
-                          <button onClick={() => router.push("/regles")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("nav.rules")}</button>
-                          <button onClick={() => router.push("/company/careers")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.careers")}</button>
-                          <button onClick={() => router.push("/company/press")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.press")}</button>
-                          <button onClick={() => router.push("/company/blog")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.blog")}</button>
-                          <button onClick={() => router.push("/support/help-center")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.help_center")}</button>
-                          <button onClick={() => router.push("/contact")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.contact_us")}</button>
-                          <button onClick={() => router.push("/faq")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.faq")}</button>
-                          <button onClick={() => router.push("/support/cancellation")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.cancellation")}</button>
-                          <button onClick={() => router.push("/privacy")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.privacy")}</button>
-                          <button onClick={() => router.push("/terms")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.terms")}</button>
-                          <button onClick={() => router.push("/insurance")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-[#94A3B8] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all">{t("footer.insurance")}</button>
+                          <button onClick={() => router.push("/a-propos")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("nav.about")}</button>
+                          <button onClick={() => router.push("/regles")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("nav.rules")}</button>
+                          <button onClick={() => router.push("/company/careers")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.careers")}</button>
+                          <button onClick={() => router.push("/company/press")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.press")}</button>
+                          <button onClick={() => router.push("/company/blog")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.blog")}</button>
+                          <button onClick={() => router.push("/support/help-center")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.help_center")}</button>
+                          <button onClick={() => router.push("/contact")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.contact_us")}</button>
+                          <button onClick={() => router.push("/faq")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.faq")}</button>
+                          <button onClick={() => router.push("/support/cancellation")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.cancellation")}</button>
+                          <button onClick={() => router.push("/privacy")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.privacy")}</button>
+                          <button onClick={() => router.push("/terms")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.terms")}</button>
+                          <button onClick={() => router.push("/insurance")} className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-[#94A3B8] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all">{t("footer.insurance")}</button>
                         </div>
                       </motion.div>
                     )}
@@ -645,17 +639,17 @@ export default function Header() {
                 </div>
                 )}
 
-                <div className="border-t border-[#D5DEEF]/40 dark:border-[#1e293b]/60 my-2" />
+                <div className="border-t border-[#D5E0E1]/40 dark:border-[#253235]/60 my-2" />
                 <div className="flex items-center justify-center gap-4 py-2">
                   <LanguageSwitcher />
-                  <div className="w-px h-6 bg-[#D5DEEF]/40 dark:bg-[#1e293b]/60" />
+                  <div className="w-px h-6 bg-[#D5E0E1]/40 dark:bg-[#253235]/60" />
                   <motion.button
                     whileTap={{ scale: 0.9 }}
                     onClick={toggleDark}
                     className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
                       dark
-                        ? "bg-[#1e293b] text-[#FF7B00] border border-[#FF7B00]/20"
-                        : "bg-[#F0F3FA] text-[#395886] border border-[#D5DEEF]/40"
+                        ? "bg-[#253235] text-[#A5E65A] border border-[#A5E65A]/20"
+                        : "bg-[#F2F6F6] text-[#2E3E41] border border-[#D5E0E1]/40"
                     }`}
                     aria-label={dark ? t("theme.light") : t("theme.dark")}
                   >
@@ -664,11 +658,11 @@ export default function Header() {
                 </div>
                 {!isInstalled && (
                   <>
-                    <div className="border-t border-[#D5DEEF]/40 dark:border-[#1e293b]/60 my-2" />
+                    <div className="border-t border-[#D5E0E1]/40 dark:border-[#253235]/60 my-2" />
                     <div className="px-4 py-2">
                       <button
                         onClick={handleInstall}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-lg transition-all"
+                        className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-lg transition-all"
                       >
                         <Download className="w-4 h-4" />
 {t("nav.download")}
@@ -678,18 +672,18 @@ export default function Header() {
                 )}
                 {!isAuthenticated && (
                   <>
-                    <div className="border-t border-[#D5DEEF]/40 dark:border-[#1e293b]/60 my-2" />
+                    <div className="border-t border-[#D5E0E1]/40 dark:border-[#253235]/60 my-2" />
                     <div className="flex flex-col gap-2 px-4 py-2">
                       <button
                         onClick={() => router.push("/login")}
-                        className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-[#395886] dark:text-white border border-[#D5DEEF] dark:border-[#1e293b] hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b]/50 transition-all"
+                        className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-[#2E3E41] dark:text-white border border-[#D5E0E1] dark:border-[#253235] hover:bg-[#F2F6F6] dark:hover:bg-[#253235]/50 transition-all"
                       >
                         <LogIn className="w-4 h-4" />
                         {t("nav.login")}
                       </button>
                       <button
                         onClick={() => router.push("/register")}
-                        className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-lg transition-all"
+                        className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-lg transition-all"
                       >
                         <UserPlus className="w-4 h-4" />
                         {t("nav.signup")}
@@ -719,58 +713,58 @@ export default function Header() {
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 20, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-[#0f1729] rounded-2xl shadow-2xl p-6 max-w-sm w-full border border-[#D5DEEF] dark:border-[#1e293b]"
+              className="bg-white dark:bg-[#1A2527] rounded-2xl shadow-2xl p-6 max-w-sm w-full border border-[#D5E0E1] dark:border-[#253235]"
             >
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base font-extrabold text-[#395886] dark:text-[#D5DEEF]">
+                <h3 className="text-base font-extrabold text-[#2E3E41] dark:text-[#D5E0E1]">
                   {isIOSDevice ? "Ajouter à l'écran d'accueil" : "Installer l'application"}
                 </h3>
                 <button
                   onClick={() => setShowInstallHelper(false)}
-                  className="w-8 h-8 rounded-lg hover:bg-[#F0F3FA] dark:hover:bg-[#1e293b] flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-lg hover:bg-[#F2F6F6] dark:hover:bg-[#253235] flex items-center justify-center transition-colors"
                 >
-                  <X className="w-4 h-4 text-[#638ECB] dark:text-[#94A3B8]" />
+                  <X className="w-4 h-4 text-[#00849A] dark:text-[#94A3B8]" />
                 </button>
               </div>
 
               {isIOSDevice ? (
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-[#638ECB] dark:text-[#94A3B8]">
-                    Sur iPhone ou iPad, ouvrez ce site dans <strong className="text-[#395886] dark:text-[#D5DEEF]">Safari</strong>, puis :
+                  <p className="text-sm font-semibold text-[#00849A] dark:text-[#94A3B8]">
+                    Sur iPhone ou iPad, ouvrez ce site dans <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">Safari</strong>, puis :
                   </p>
-                  <ol className="space-y-2.5 text-sm text-[#395886] dark:text-[#94A3B8]">
+                  <ol className="space-y-2.5 text-sm text-[#2E3E41] dark:text-[#94A3B8]">
                     <li className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#395886] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                      <span>Appuyez sur le bouton <strong className="text-[#395886] dark:text-[#D5DEEF]">Partager</strong> en bas de l'écran</span>
+                      <span className="w-5 h-5 rounded-full bg-[#2E3E41] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                      <span>Appuyez sur le bouton <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">Partager</strong> en bas de l'écran</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#395886] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                      <span>Descendez et tapez <strong className="text-[#395886] dark:text-[#D5DEEF]">« Ajouter à l'écran d'accueil »</strong></span>
+                      <span className="w-5 h-5 rounded-full bg-[#2E3E41] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                      <span>Descendez et tapez <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">« Ajouter à l'écran d'accueil »</strong></span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#395886] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-                      <span>Appuyez sur <strong className="text-[#395886] dark:text-[#D5DEEF]">« Ajouter »</strong> en haut à droite</span>
+                      <span className="w-5 h-5 rounded-full bg-[#2E3E41] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                      <span>Appuyez sur <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">« Ajouter »</strong> en haut à droite</span>
                     </li>
                   </ol>
-                  <div className="bg-[#F0F3FA] dark:bg-[#1e293b]/50 rounded-xl p-3 mt-3">
-                    <p className="text-[11px] font-semibold text-[#638ECB] dark:text-[#94A3B8] text-center">
-                      L'apparaçoir CARFORFAR apparaîtra sur votre écran d'accueil
+                  <div className="bg-[#F2F6F6] dark:bg-[#253235]/50 rounded-xl p-3 mt-3">
+                    <p className="text-[11px] font-semibold text-[#00849A] dark:text-[#94A3B8] text-center">
+                      L'apparaçoir CarHere apparaîtra sur votre écran d'accueil
                     </p>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-[#638ECB] dark:text-[#94A3B8]">
-                    Dans <strong className="text-[#395886] dark:text-[#D5DEEF]">Chrome</strong>, appuyez sur le menu <strong className="text-[#395886] dark:text-[#D5DEEF]">⋮</strong> puis :
+                  <p className="text-sm font-semibold text-[#00849A] dark:text-[#94A3B8]">
+                    Dans <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">Chrome</strong>, appuyez sur le menu <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">⋮</strong> puis :
                   </p>
-                  <ol className="space-y-2.5 text-sm text-[#395886] dark:text-[#94A3B8]">
+                  <ol className="space-y-2.5 text-sm text-[#2E3E41] dark:text-[#94A3B8]">
                     <li className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#395886] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-                      <span>Sélectionnez <strong className="text-[#395886] dark:text-[#D5DEEF]">« Installer l'application »</strong> ou <strong className="text-[#395886] dark:text-[#D5DEEF]">« Ajouter à l'écran d'accueil »</strong></span>
+                      <span className="w-5 h-5 rounded-full bg-[#2E3E41] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                      <span>Sélectionnez <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">« Installer l'application »</strong> ou <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">« Ajouter à l'écran d'accueil »</strong></span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#395886] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-                      <span>Confirmez en appuyant sur <strong className="text-[#395886] dark:text-[#D5DEEF]">« Installer »</strong></span>
+                      <span className="w-5 h-5 rounded-full bg-[#2E3E41] text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                      <span>Confirmez en appuyant sur <strong className="text-[#2E3E41] dark:text-[#D5E0E1]">« Installer »</strong></span>
                     </li>
                   </ol>
                 </div>
@@ -778,7 +772,7 @@ export default function Header() {
 
               <button
                 onClick={() => setShowInstallHelper(false)}
-                className="w-full mt-5 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-[#395886] to-[#2b4c7e] text-white shadow-lg transition-all"
+                className="w-full mt-5 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-[#2E3E41] to-[#3F5558] text-white shadow-lg transition-all"
               >
                 Compris
               </button>

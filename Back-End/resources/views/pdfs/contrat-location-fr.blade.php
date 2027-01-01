@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
     <meta charset="utf-8">
-    <title>Contrat de Location - CARFORFAR</title>
+    <title>Contrat de Location - CarHere</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -90,7 +90,7 @@
 </head>
 <body>
 <div class="watermark">
-    <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+    <img src="{{ $logoBase64 }}" alt="CarHere">
 </div>
 <div class="page-frame">
     <div class="top-bar"></div>
@@ -102,11 +102,11 @@
 
     <div class="header">
         <div class="header-logo-cell">
-        <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+        <img src="{{ $logoBase64 }}" alt="CarHere">
     </div>
         <div class="header-title-cell">
             <div class="header-title">CONTRAT DE LOCATION DE V&Eacute;HICULE</div>
-            <div class="header-company">CARFORFAR</div>
+            <div class="header-company">CarHere</div>
             <div class="header-meta">
                 Contrat N&deg; : <strong>{{ str_pad($reservation->id, 6, '0', STR_PAD_LEFT) }}</strong>
                 <span>|</span> Date : <strong>{{ \Carbon\Carbon::now()->format('d/m/Y') }}</strong>
@@ -116,7 +116,7 @@
             </div>
         </div>
         <div class="header-logo-cell">
-            <img src="{{ $logoBase64 }}" alt="CARFORFAR"/>        </div>
+            <img src="{{ $logoBase64 }}" alt="CarHere"/>        </div>
     </div>
 
     <div class="section-header">
@@ -322,7 +322,7 @@
         <div class="section-num">11</div>
         <div class="section-title">EN CAS D'ACCIDENT OU PANNE</div>
     </div>
-    <div class="bilingual-row"><span class="bullet">1.</span> Informer imm&eacute;diatement CARFORFAR</div>
+    <div class="bilingual-row"><span class="bullet">1.</span> Informer imm&eacute;diatement CarHere</div>
     <div class="bilingual-row"><span class="bullet">2.</span> Pr&eacute;venir les autorit&eacute;s comp&eacute;tentes</div>
     <div class="bilingual-row"><span class="bullet">3.</span> &Eacute;tablir un constat amiable</div>
     <div class="bilingual-row"><span class="bullet">4.</span> Transmettre tous les documents sous 24h</div>
@@ -354,8 +354,8 @@
     </div>
     <div class="signatures" style="margin-top:6px;">
         <div class="sig-box" style="width:{{ ($hasExtra || $hasClient) ? '31%' : '48%' }};">
-            <div class="sig-title">Le Loueur (CARFORFAR)</div>
-            <div class="sig-name">Nom : CARFORFAR</div>
+            <div class="sig-title">Le Loueur (CarHere)</div>
+            <div class="sig-name">Nom : CarHere</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-line">&nbsp;</div>
             <div class="sig-hint">Signature</div>
@@ -395,13 +395,13 @@
     </div>
 
     <div class="footer">
-        &copy; {{ date('Y') }} CARFORFAR &mdash; Location de voitures &agrave; Marrakech &nbsp;|&nbsp;
+        &copy; {{ date('Y') }} CarHere &mdash; Location de voitures &agrave; Marrakech &nbsp;|&nbsp;
         Contrat g&eacute;n&eacute;r&eacute; le {{ \Carbon\Carbon::now()->format('d/m/Y \à H:i') }} &nbsp;|&nbsp;
         contact@carforfar.com
     </div>
 
     <div class="footer-logo">
-        <img src="{{ $logoBase64 }}" alt="CARFORFAR">
+        <img src="{{ $logoBase64 }}" alt="CarHere">
     </div>
 
 </div>

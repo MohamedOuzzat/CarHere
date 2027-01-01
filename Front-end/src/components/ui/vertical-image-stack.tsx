@@ -100,7 +100,7 @@ export function VerticalImageStack({ items, cardWidth = 320, cardHeight = 500 }:
   return (
     <div className="relative flex w-full items-center justify-center overflow-hidden">
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F39C12]/[0.03] blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A5E65A]/[0.03] blur-3xl" />
       </div>
 
       <div
@@ -159,12 +159,12 @@ export function VerticalImageStack({ items, cardWidth = 320, cardHeight = 500 }:
 
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                     {item.year && (
-                      <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#395886]/80 backdrop-blur-sm px-2 py-1 rounded-full">
+                      <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#2E3E41]/80 backdrop-blur-sm px-2 py-1 rounded-full">
                         {item.year}
                       </span>
                     )}
                     {item.fuelType && (
-                      <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#F39C12]/80 backdrop-blur-sm px-2 py-1 rounded-full inline-flex items-center gap-1">
+                      <span className="text-[10px] font-bold tracking-wide uppercase text-white bg-[#A5E65A]/80 backdrop-blur-sm px-2 py-1 rounded-full inline-flex items-center gap-1">
                         <Fuel size={10} />
                         {item.fuelType}
                       </span>
@@ -197,7 +197,7 @@ export function VerticalImageStack({ items, cardWidth = 320, cardHeight = 500 }:
                   </div>
                   <a
                     href={item.href}
-                    className="block w-full py-2.5 mt-3 rounded-xl bg-[#FF7B00] hover:bg-[#e66f00] text-[#1f2124] text-xs font-black uppercase tracking-wider text-center transition-colors"
+                    className="block w-full py-2.5 mt-3 rounded-xl bg-[#A5E65A] hover:bg-[#8FCF45] text-[#111A1C] text-xs font-black uppercase tracking-wider text-center transition-colors"
                   >
                     Réserver
                   </a>
@@ -218,7 +218,7 @@ export function VerticalImageStack({ items, cardWidth = 320, cardHeight = 500 }:
               }
             }}
             className={`h-2 w-2 rounded-full transition-all duration-300 ${
-              index === currentIndex ? "h-6 bg-[#F39C12]" : "bg-white/30 hover:bg-white/50"
+              index === currentIndex ? "h-6 bg-[#A5E65A]" : "bg-white/30 hover:bg-white/50"
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />

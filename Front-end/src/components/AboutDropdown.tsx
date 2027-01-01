@@ -60,20 +60,20 @@ export default function AboutDropdown({ variant, scrolled, isActive }: { variant
 
   const linkClass = variant === "visitor"
     ? `flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${
-        scrolled ? "text-black/70 dark:text-[#94A3B8]/70 hover:text-black dark:hover:text-[#D5DEEF]" : "text-white/70 hover:text-white"
+        scrolled ? "text-black/70 dark:text-[#94A3B8]/70 hover:text-black dark:hover:text-[#D5E0E1]" : "text-white/70 hover:text-white"
       }`
-    : "flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-[#395886]/70 dark:text-[#94A3B8]/70 hover:text-[#395886] dark:hover:text-[#D5DEEF] hover:bg-[#F0F3FA]/80 dark:hover:bg-[#1e293b]/50";
+    : "flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-[#2E3E41]/70 dark:text-[#94A3B8]/70 hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] hover:bg-[#F2F6F6]/80 dark:hover:bg-[#253235]/50";
 
   const triggerClass = variant === "visitor"
     ? `relative flex items-center gap-1.5 rounded-full text-sm font-bold tracking-wide transition-all duration-300 ${
         isActive
-          ? "border-2 border-[#F39C12] px-4 py-2 text-white"
+          ? "border-2 border-[#A5E65A] px-4 py-2 text-white"
           : "border-2 border-transparent px-4 py-2 text-white/70 hover:text-white"
       }`
     : `relative flex items-center gap-1.5 rounded-full text-sm font-bold tracking-wide transition-all duration-300 ${
         isActive
-          ? "border-2 border-[#F39C12] px-4 py-2 text-white"
-          : "border-2 border-transparent px-4 py-2 text-[#395886]/70 dark:text-[#94A3B8]/70 hover:text-[#395886] dark:hover:text-[#D5DEEF] hover:bg-[#F0F3FA]/80 dark:hover:bg-[#1e293b]/50"
+          ? "border-2 border-[#A5E65A] px-4 py-2 text-white"
+          : "border-2 border-transparent px-4 py-2 text-[#2E3E41]/70 dark:text-[#94A3B8]/70 hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] hover:bg-[#F2F6F6]/80 dark:hover:bg-[#253235]/50"
       }`;
 
   return (
@@ -100,8 +100,8 @@ export default function AboutDropdown({ variant, scrolled, isActive }: { variant
             transition={{ duration: 0.15, ease: "easeOut" }}
             className={`absolute top-full right-0 mt-2 w-64 rounded-2xl shadow-2xl border overflow-hidden z-[9999] ${
               variant === "visitor"
-                ? "bg-white/95 dark:bg-[#0f1729]/95 backdrop-blur-2xl border-white/30 dark:border-[#1e293b]/80"
-                : "bg-white dark:bg-[#0f1729] border-[#D5DEEF]/40 dark:border-[#1e293b]/80"
+                ? "bg-white/95 dark:bg-[#1A2527]/95 backdrop-blur-2xl border-white/30 dark:border-[#253235]/80"
+                : "bg-white dark:bg-[#1A2527] border-[#D5E0E1]/40 dark:border-[#253235]/80"
             }`}
           >
             <div className="p-2">
@@ -115,11 +115,11 @@ export default function AboutDropdown({ variant, scrolled, isActive }: { variant
                     className={`flex items-center gap-2.5 w-full px-3.5 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${
                       isLinkActive
                         ? variant === "visitor"
-                          ? "bg-[#D5DEEF]/50 dark:bg-[#1e293b]/80 text-black dark:text-[#F39C12]"
-                          : "bg-[#F0F3FA] dark:bg-[#1e293b]/80 text-[#395886] dark:text-[#D5DEEF]"
+                          ? "bg-[#D5E0E1]/50 dark:bg-[#253235]/80 text-black dark:text-[#A5E65A]"
+                          : "bg-[#F2F6F6] dark:bg-[#253235]/80 text-[#2E3E41] dark:text-[#D5E0E1]"
                         : variant === "visitor"
-                          ? "text-black/60 dark:text-[#94A3B8] hover:bg-[#D5DEEF]/30 dark:hover:bg-[#1e293b]/50 hover:text-black dark:hover:text-[#D5DEEF]"
-                          : "text-[#395886]/70 dark:text-[#94A3B8] hover:bg-[#F0F3FA]/80 dark:hover:bg-[#1e293b]/50 hover:text-[#395886] dark:hover:text-[#D5DEEF]"
+                          ? "text-black/60 dark:text-[#94A3B8] hover:bg-[#D5E0E1]/30 dark:hover:bg-[#253235]/50 hover:text-black dark:hover:text-[#D5E0E1]"
+                          : "text-[#2E3E41]/70 dark:text-[#94A3B8] hover:bg-[#F2F6F6]/80 dark:hover:bg-[#253235]/50 hover:text-[#2E3E41] dark:hover:text-[#D5E0E1]"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -129,7 +129,7 @@ export default function AboutDropdown({ variant, scrolled, isActive }: { variant
               })}
             </div>
 
-            <div className="border-t border-[#D5DEEF]/30 dark:border-[#1e293b]/60 mx-2" />
+            <div className="border-t border-[#D5E0E1]/30 dark:border-[#253235]/60 mx-2" />
 
             <div className="p-2 space-y-1">
               {footerGroups.map((group) => (
@@ -137,7 +137,7 @@ export default function AboutDropdown({ variant, scrolled, isActive }: { variant
                   <p className={`px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.12em] ${
                     variant === "visitor"
                       ? "text-black/40 dark:text-[#64748b]"
-                      : "text-[#395886]/50 dark:text-[#64748b]"
+                      : "text-[#2E3E41]/50 dark:text-[#64748b]"
                   }`}>
                     {t(group.labelKey)}
                   </p>
@@ -149,8 +149,8 @@ export default function AboutDropdown({ variant, scrolled, isActive }: { variant
                         onClick={() => { router.push(item.href); setOpen(false); }}
                         className={`flex items-center gap-2.5 w-full px-3.5 py-2 rounded-xl text-xs font-semibold transition-all duration-200 ${
                           variant === "visitor"
-                            ? "text-black/50 dark:text-[#94A3B8]/80 hover:bg-[#D5DEEF]/30 dark:hover:bg-[#1e293b]/50 hover:text-black dark:hover:text-[#D5DEEF]"
-                            : "text-[#638ECB]/70 dark:text-[#94A3B8]/70 hover:bg-[#F0F3FA]/80 dark:hover:bg-[#1e293b]/50 hover:text-[#395886] dark:hover:text-[#D5DEEF]"
+                            ? "text-black/50 dark:text-[#94A3B8]/80 hover:bg-[#D5E0E1]/30 dark:hover:bg-[#253235]/50 hover:text-black dark:hover:text-[#D5E0E1]"
+                            : "text-[#00849A]/70 dark:text-[#94A3B8]/70 hover:bg-[#F2F6F6]/80 dark:hover:bg-[#253235]/50 hover:text-[#2E3E41] dark:hover:text-[#D5E0E1]"
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />

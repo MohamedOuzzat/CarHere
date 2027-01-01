@@ -86,8 +86,8 @@ function DocThumb({ url, label, onOpen }: { url: string | null | undefined; labe
   if (!url) {
     return (
       <div className="flex flex-col items-center gap-1.5">
-        <div className="w-[76px] h-[54px] sm:w-[90px] sm:h-[64px] rounded-xl bg-[#F0F3FA] border border-dashed border-[#D5DEEF]" />
-        <span className="text-[10px] font-bold text-[#B0C4DE]">{label}</span>
+        <div className="w-[76px] h-[54px] sm:w-[90px] sm:h-[64px] rounded-xl bg-[#F2F6F6] border border-dashed border-[#D5E0E1]" />
+        <span className="text-[10px] font-bold text-[#5F7174] dark:text-[#9FB4B7]">{label}</span>
       </div>
     );
   }
@@ -96,7 +96,7 @@ function DocThumb({ url, label, onOpen }: { url: string | null | undefined; labe
       <button
         type="button"
         onClick={() => onOpen(url, label)}
-        className="block w-[76px] h-[54px] sm:w-[90px] sm:h-[64px] rounded-xl overflow-hidden border border-[#D5DEEF]/60 hover:border-[#638ECB]/50 hover:shadow-md transition-all group relative cursor-pointer"
+        className="block w-[76px] h-[54px] sm:w-[90px] sm:h-[64px] rounded-xl overflow-hidden border border-[#D5E0E1]/60 hover:border-[#00849A]/50 hover:shadow-md transition-all group relative cursor-pointer"
       >
         <img
           src={url}
@@ -109,7 +109,7 @@ function DocThumb({ url, label, onOpen }: { url: string | null | undefined; labe
           </svg>
         </div>
       </button>
-      <span className="text-[10px] font-bold text-[#638ECB]">{label}</span>
+      <span className="text-[10px] font-bold text-[#00849A]">{label}</span>
     </div>
   );
 }
@@ -193,18 +193,18 @@ function Spinner({ className = "w-3.5 h-3.5" }: { className?: string }) {
 
 function SkeletonRow() {
   return (
-    <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#D5DEEF]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-3 sm:gap-4 p-3 sm:p-4">
-      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#F0F3FA] shrink-0" />
+    <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#D5E0E1]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-3 sm:gap-4 p-3 sm:p-4">
+      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#F2F6F6] shrink-0" />
       <div className="flex-1 space-y-2">
-        <div className="h-5 bg-[#F0F3FA] rounded-md w-2/3 sm:w-1/4" />
-        <div className="h-4 bg-[#F0F3FA] rounded-md w-1/2 sm:w-1/3" />
+        <div className="h-5 bg-[#F2F6F6] rounded-md w-2/3 sm:w-1/4" />
+        <div className="h-4 bg-[#F2F6F6] rounded-md w-1/2 sm:w-1/3" />
       </div>
       <div className="hidden sm:flex gap-2 shrink-0">
-        <div className="h-9 w-24 rounded-xl bg-[#F0F3FA]" />
-        <div className="h-9 w-24 rounded-xl bg-[#F0F3FA]" />
-        <div className="h-9 w-24 rounded-xl bg-[#F0F3FA]" />
+        <div className="h-9 w-24 rounded-xl bg-[#F2F6F6]" />
+        <div className="h-9 w-24 rounded-xl bg-[#F2F6F6]" />
+        <div className="h-9 w-24 rounded-xl bg-[#F2F6F6]" />
       </div>
-      <div className="sm:hidden h-9 w-9 rounded-xl bg-[#F0F3FA] shrink-0" />
+      <div className="sm:hidden h-9 w-9 rounded-xl bg-[#F2F6F6] shrink-0" />
     </div>
   );
 }
@@ -246,13 +246,13 @@ function ActionsMenu({ items }: { items: ActionItem[] }) {
         onClick={() => setOpen((o) => !o)}
         aria-label="Actions"
         aria-expanded={open}
-        className="w-9 h-9 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] flex items-center justify-center transition-all active:scale-95 cursor-pointer"
+        className="w-9 h-9 rounded-xl bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] flex items-center justify-center transition-all active:scale-95 cursor-pointer"
       >
         <ThreeDotsIcon />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-1.5 w-52 rounded-2xl border border-[#D5DEEF]/70 bg-white shadow-xl z-30 overflow-hidden py-1.5">
+        <div className="absolute right-0 top-full mt-1.5 w-52 rounded-2xl border border-[#D5E0E1]/70 bg-white shadow-xl z-30 overflow-hidden py-1.5">
           {items.map((item) =>
             item.href ? (
               <a
@@ -261,7 +261,7 @@ function ActionsMenu({ items }: { items: ActionItem[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#395886] hover:bg-[#F0F3FA] transition-colors no-underline"
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#2E3E41] hover:bg-[#F2F6F6] transition-colors no-underline"
               >
                 {item.icon}
                 <span>{item.label}</span>
@@ -276,7 +276,7 @@ function ActionsMenu({ items }: { items: ActionItem[] }) {
                   setOpen(false);
                 }}
                 className={`w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer ${
-                  item.danger ? "text-rose-600 hover:bg-rose-50" : "text-[#395886] hover:bg-[#F0F3FA]"
+                  item.danger ? "text-rose-600 hover:bg-rose-50" : "text-[#2E3E41] hover:bg-[#F2F6F6]"
                 }`}
               >
                 {item.loading ? <Spinner /> : item.icon}
@@ -366,22 +366,22 @@ function DetailModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-[#D5DEEF]/80 shadow-2xl"
+        className="relative w-full sm:max-w-2xl max-h-[92vh] sm:max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-[#D5E0E1]/80 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 p-4 sm:p-5 pb-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden bg-[#F0F3FA] border border-[#D5DEEF]/40 shrink-0">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden bg-[#F2F6F6] border border-[#D5E0E1]/40 shrink-0">
               {vehiclePic ? (
                 <img src={vehiclePic} alt={vehicleName} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-[#B0C4DE] text-xs font-bold">—</div>
+                <div className="w-full h-full flex items-center justify-center text-[#5F7174] dark:text-[#9FB4B7] text-xs font-bold">—</div>
               )}
             </div>
             <div className="min-w-0">
-              <h3 className="font-extrabold text-[#395886] text-base sm:text-lg leading-tight truncate">{vehicleName}</h3>
-              <p className="text-xs font-bold text-[#638ECB] truncate">{userName}</p>
+              <h3 className="font-extrabold text-[#2E3E41] text-base sm:text-lg leading-tight truncate">{vehicleName}</h3>
+              <p className="text-xs font-bold text-[#00849A] truncate">{userName}</p>
             </div>
           </div>
           <span className={`shrink-0 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold border ${ss}`}>
@@ -393,79 +393,79 @@ function DetailModal({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] flex items-center justify-center transition-all cursor-pointer"
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] flex items-center justify-center transition-all cursor-pointer"
         >
           <XIcon />
         </button>
 
         <div className="p-4 sm:p-5 pt-4 space-y-4 sm:space-y-5">
           {/* Vehicle details */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F0F3FA]/40 border border-[#D5DEEF]/40 grid grid-cols-2 gap-3">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F2F6F6]/40 border border-[#D5E0E1]/40 grid grid-cols-2 gap-3">
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.vehicle")}</span>
-              <span className="text-sm font-bold text-[#395886]">{vehicleName}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.vehicle")}</span>
+              <span className="text-sm font-bold text-[#2E3E41]">{vehicleName}</span>
             </div>
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.price_per_day_label")}</span>
-              <span className="text-sm font-bold text-[#395886]">{reservation.vehicle?.pricePerDay ?? "—"} MAD</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.price_per_day_label")}</span>
+              <span className="text-sm font-bold text-[#2E3E41]">{reservation.vehicle?.pricePerDay ?? "—"} MAD</span>
             </div>
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.client")}</span>
-              <span className="text-sm font-bold text-[#395886]">{userName}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.client")}</span>
+              <span className="text-sm font-bold text-[#2E3E41]">{userName}</span>
             </div>
             <div className="min-w-0">
-              <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.email")}</span>
-              <span className="text-sm font-bold text-[#395886] truncate block">{userEmail || "—"}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.email")}</span>
+              <span className="text-sm font-bold text-[#2E3E41] truncate block">{userEmail || "—"}</span>
             </div>
           </div>
 
           {/* Dates & Location */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F0F3FA]/40 border border-[#D5DEEF]/40 grid grid-cols-2 gap-3">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F2F6F6]/40 border border-[#D5E0E1]/40 grid grid-cols-2 gap-3">
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.start")}</span>
-              <span className="text-sm font-bold text-[#395886]">{formatDateStr(reservation.start_date)}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.start")}</span>
+              <span className="text-sm font-bold text-[#2E3E41]">{formatDateStr(reservation.start_date)}</span>
             </div>
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.end")}</span>
-              <span className="text-sm font-bold text-[#395886]">{formatDateStr(reservation.end_date)}</span>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.end")}</span>
+              <span className="text-sm font-bold text-[#2E3E41]">{formatDateStr(reservation.end_date)}</span>
             </div>
             {reservation.date_heure_depart && (
               <div>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.departure_time")}</span>
-                <span className="text-sm font-bold text-[#395886]">{new Date(reservation.date_heure_depart).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.departure_time")}</span>
+                <span className="text-sm font-bold text-[#2E3E41]">{new Date(reservation.date_heure_depart).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
               </div>
             )}
             {reservation.date_heure_retour && (
               <div>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.return_time")}</span>
-                <span className="text-sm font-bold text-[#395886]">{new Date(reservation.date_heure_retour).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.return_time")}</span>
+                <span className="text-sm font-bold text-[#2E3E41]">{new Date(reservation.date_heure_retour).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
               </div>
             )}
             {reservation.depart_country && (
               <div>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.departure_location")}</span>
-                <span className="text-sm font-bold text-[#395886]">
+                <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.departure_location")}</span>
+                <span className="text-sm font-bold text-[#2E3E41]">
                   {reservation.depart_city?.name}{reservation.depart_city && reservation.depart_country ? ", " : ""}{reservation.depart_country?.name}
                 </span>
               </div>
             )}
             {reservation.return_country && (
               <div>
-                <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.return_location")}</span>
-                <span className="text-sm font-bold text-[#395886]">
+                <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.return_location")}</span>
+                <span className="text-sm font-bold text-[#2E3E41]">
                   {reservation.return_city?.name}{reservation.return_city && reservation.return_country ? ", " : ""}{reservation.return_country?.name}
                 </span>
               </div>
             )}
-            <div className="col-span-2 pt-2 border-t border-[#D5DEEF]/30">
-              <span className="text-[9px] font-bold uppercase tracking-wider text-[#638ECB]/80 block">{t("admin.total")}</span>
-              <span className="text-lg sm:text-xl font-black text-[#395886]">{reservation.TotalPrice} MAD</span>
+            <div className="col-span-2 pt-2 border-t border-[#D5E0E1]/30">
+              <span className="text-[9px] font-bold uppercase tracking-wider text-[#00849A]/80 block">{t("admin.total")}</span>
+              <span className="text-lg sm:text-xl font-black text-[#2E3E41]">{reservation.TotalPrice} MAD</span>
             </div>
           </div>
 
           {/* Documents */}
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#B0C4DE] block mb-3">
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#5F7174] dark:text-[#9FB4B7] block mb-3">
               {t("admin.client_documents")}
             </span>
             <div className="flex flex-wrap items-start gap-4 sm:gap-6">
@@ -473,14 +473,14 @@ function DetailModal({
                 <DocThumb url={cinRecto} label={t("admin.cin_front")} onOpen={onOpenLightbox} />
                 <DocThumb url={cinVerso} label={t("admin.cin_back")} onOpen={onOpenLightbox} />
               </div>
-              <div className="w-px h-[72px] bg-[#D5DEEF]/40 hidden sm:block self-center" />
+              <div className="w-px h-[72px] bg-[#D5E0E1]/40 hidden sm:block self-center" />
               <div className="flex items-start gap-3">
                 <DocThumb url={permiRecto} label={t("admin.license_front")} onOpen={onOpenLightbox} />
                 <DocThumb url={permiVerso} label={t("admin.license_back")} onOpen={onOpenLightbox} />
               </div>
             </div>
-            <div className="mt-4 pt-4 border-t border-[#D5DEEF]/30">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#B0C4DE] block mb-3">
+            <div className="mt-4 pt-4 border-t border-[#D5E0E1]/30">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#5F7174] dark:text-[#9FB4B7] block mb-3">
                 {t("admin.signed_contract")}
               </span>
               {reservation.contract_pdf ? (
@@ -488,14 +488,14 @@ function DetailModal({
                   href={`${getApiOrigin()}/storage/${reservation.contract_pdf}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 px-4 rounded-xl bg-[#395886] hover:bg-[#2c4570] text-white font-bold text-xs transition-all active:scale-95 items-center justify-center gap-2 cursor-pointer no-underline"
+                  className="inline-flex h-9 px-4 rounded-xl bg-[#2E3E41] hover:bg-[#2c4570] text-white font-bold text-xs transition-all active:scale-95 items-center justify-center gap-2 cursor-pointer no-underline"
                 >
                   <FileIcon />
                   <span>{t("admin.download_contract")}</span>
                 </a>
               ) : (
                 <div>
-                  <p className="text-xs font-semibold text-[#638ECB] mb-2">
+                  <p className="text-xs font-semibold text-[#00849A] mb-2">
                     {t("admin.scan_contract_hint")}
                   </p>
                   <input
@@ -510,7 +510,7 @@ function DetailModal({
                     type="button"
                     disabled={uploading}
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex h-9 px-4 rounded-xl bg-[#395886] hover:bg-[#2c4570] disabled:bg-[#B0C4DE] text-white font-bold text-xs transition-all active:scale-95 items-center justify-center gap-2 cursor-pointer"
+                    className="inline-flex h-9 px-4 rounded-xl bg-[#2E3E41] hover:bg-[#2c4570] disabled:bg-[#9FB4B7] text-white font-bold text-xs transition-all active:scale-95 items-center justify-center gap-2 cursor-pointer"
                   >
                     {uploading ? <Spinner className="w-3.5 h-3.5" /> : <UploadIcon />}
                     <span>{uploading ? t("admin.generating") : t("admin.add_scanned_contract")}</span>
@@ -603,14 +603,14 @@ function PicturesModal({
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm p-0 sm:p-4" onClick={onClose}>
       <div
-        className="relative w-full sm:max-w-3xl max-h-[92vh] sm:max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-[#D5DEEF]/80 shadow-2xl"
+        className="relative w-full sm:max-w-3xl max-h-[92vh] sm:max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-[#D5E0E1]/80 shadow-2xl"
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3 p-4 sm:p-5 pb-0 sticky top-0 bg-white z-10">
-          <h3 className="font-extrabold text-[#395886] text-base sm:text-lg truncate">
+          <h3 className="font-extrabold text-[#2E3E41] text-base sm:text-lg truncate">
             {t("admin.photos")} — {reservation.vehicle?.marque} {reservation.vehicle?.model}
           </h3>
-          <button type="button" onClick={onClose} className="w-8 h-8 rounded-full bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] flex items-center justify-center transition-all cursor-pointer shrink-0">
+          <button type="button" onClick={onClose} className="w-8 h-8 rounded-full bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] flex items-center justify-center transition-all cursor-pointer shrink-0">
             <XIcon />
           </button>
         </div>
@@ -618,14 +618,14 @@ function PicturesModal({
         <div className="p-4 sm:p-5">
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <Spinner className="w-6 h-6 text-[#638ECB]" />
+              <Spinner className="w-6 h-6 text-[#00849A]" />
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* Before */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#395886] flex items-center gap-1.5">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#2E3E41] flex items-center gap-1.5">
                     <svg className="w-3.5 h-3.5 text-[#0284C7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -645,11 +645,11 @@ function PicturesModal({
                   )}
                 </div>
                 {beforePics.length === 0 ? (
-                  <div className="text-[10px] font-semibold text-[#B0C4DE] italic">{t("admin.no_photos")}</div>
+                  <div className="text-[10px] font-semibold text-[#5F7174] dark:text-[#9FB4B7] italic">{t("admin.no_photos")}</div>
                 ) : (
                   <div className="grid grid-cols-3 gap-2">
                     {beforePics.map(pic => (
-                      <div key={pic.id} className="group/pic relative aspect-square rounded-xl overflow-hidden bg-[#F0F3FA] border border-[#D5DEEF]/40">
+                      <div key={pic.id} className="group/pic relative aspect-square rounded-xl overflow-hidden bg-[#F2F6F6] border border-[#D5E0E1]/40">
                         <img
                           src={vehicleImageUrl(pic.path)}
                           alt="Avant"
@@ -680,8 +680,8 @@ function PicturesModal({
               {/* After */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#395886] flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5 text-[#D97706]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#2E3E41] flex items-center gap-1.5">
+                    <svg className="w-3.5 h-3.5 text-[#8FCF45]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
@@ -690,7 +690,7 @@ function PicturesModal({
                    {canAddAfter() && (
                      <>
                        <input ref={afterRef} type="file" accept="image/*" className="hidden" onChange={e => handleUpload("after", e.target.files)} />
-                       <button type="button" disabled={uploading} onClick={() => afterRef.current?.click()} className="h-7 px-2.5 rounded-lg bg-[#D97706]/10 hover:bg-[#D97706]/20 text-[#D97706] font-bold text-[10px] transition-all active:scale-95 disabled:opacity-50 flex items-center gap-1 cursor-pointer">
+                       <button type="button" disabled={uploading} onClick={() => afterRef.current?.click()} className="h-7 px-2.5 rounded-lg bg-[#8FCF45]/10 hover:bg-[#8FCF45]/20 text-[#8FCF45] font-bold text-[10px] transition-all active:scale-95 disabled:opacity-50 flex items-center gap-1 cursor-pointer">
                          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                          </svg>
@@ -700,11 +700,11 @@ function PicturesModal({
                   )}
                 </div>
                 {afterPics.length === 0 ? (
-                  <div className="text-[10px] font-semibold text-[#B0C4DE] italic">{t("admin.no_photos")}</div>
+                  <div className="text-[10px] font-semibold text-[#5F7174] dark:text-[#9FB4B7] italic">{t("admin.no_photos")}</div>
                 ) : (
                   <div className="grid grid-cols-3 gap-2">
                     {afterPics.map(pic => (
-                      <div key={pic.id} className="group/pic relative aspect-square rounded-xl overflow-hidden bg-[#F0F3FA] border border-[#D5DEEF]/40">
+                      <div key={pic.id} className="group/pic relative aspect-square rounded-xl overflow-hidden bg-[#F2F6F6] border border-[#D5E0E1]/40">
                         <img
                           src={vehicleImageUrl(pic.path)}
                           alt="Après"
@@ -918,8 +918,8 @@ export default function AdminReservationsPage() {
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-5">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#395886]">{t("admin.reservations_title")}</h1>
-          <p className="text-xs sm:text-sm font-bold text-[#638ECB] mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2E3E41]">{t("admin.reservations_title")}</h1>
+          <p className="text-xs sm:text-sm font-bold text-[#00849A] mt-1">
             {t("admin.reservations_subtitle")}
           </p>
         </div>
@@ -927,7 +927,7 @@ export default function AdminReservationsPage() {
           type="button"
           onClick={() => void load()}
           disabled={loading}
-          className="h-10 px-4 rounded-xl bg-white border border-[#D5DEEF] text-[#395886] font-bold text-xs hover:bg-[#F0F3FA] transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm self-start sm:self-auto"
+          className="h-10 px-4 rounded-xl bg-white border border-[#D5E0E1] text-[#2E3E41] font-bold text-xs hover:bg-[#F2F6F6] transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm self-start sm:self-auto"
         >
           <RefreshIcon />
           <span>{loading ? t("admin.loading") : t("admin.refresh")}</span>
@@ -935,15 +935,15 @@ export default function AdminReservationsPage() {
       </div>
 
       {/* Filter bar */}
-      <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-white border border-[#D5DEEF]/60 shadow-sm">
+      <div className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-white border border-[#D5E0E1]/60 shadow-sm">
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-end">
           <div className="flex-1 min-w-0 w-full lg:w-auto">
-            <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#B0C4DE] block mb-1.5">
+            <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#5F7174] dark:text-[#9FB4B7] block mb-1.5">
               {t("admin.filter_vehicle")}
             </label>
             <div className="relative">
               <svg
-                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#B0C4DE] pointer-events-none"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5F7174] dark:text-[#9FB4B7] pointer-events-none"
                 fill="none" viewBox="0 0 24 24" stroke="currentColor"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -953,17 +953,17 @@ export default function AdminReservationsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t("admin.search_brand")}
-                className="w-full pl-10 pr-4 h-10 rounded-xl border border-[#D5DEEF]/60 bg-[#F0F3FA] text-sm text-[#395886] font-bold placeholder:text-[#B0C4DE] focus:outline-none focus:ring-2 focus:ring-[#638ECB]/30 focus:border-[#638ECB] transition-all"
+                className="w-full pl-10 pr-4 h-10 rounded-xl border border-[#D5E0E1]/60 bg-[#F2F6F6] text-sm text-[#2E3E41] font-bold placeholder:text-[#9FB4B7] focus:outline-none focus:ring-2 focus:ring-[#00849A]/30 focus:border-[#00849A] transition-all"
               />
             </div>
           </div>
 
           <div className="w-full lg:w-[180px]">
-            <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#B0C4DE] block mb-1.5">
+            <label className="text-[11px] font-extrabold uppercase tracking-wider text-[#5F7174] dark:text-[#9FB4B7] block mb-1.5">
               {t("admin.filter_status")}
             </label>
             <Select value={status} onValueChange={handleStatusChange}>
-              <SelectTrigger className="h-10 w-full rounded-xl border border-[#D5DEEF]/60 bg-[#F0F3FA] text-sm text-[#395886] font-bold">
+              <SelectTrigger className="h-10 w-full rounded-xl border border-[#D5E0E1]/60 bg-[#F2F6F6] text-sm text-[#2E3E41] font-bold">
                 <SelectValue placeholder={t("admin.all_statuses")} />
               </SelectTrigger>
               <SelectContent>
@@ -981,7 +981,7 @@ export default function AdminReservationsPage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="flex-1 lg:flex-none h-10 px-4 rounded-xl border border-[#D5DEEF]/60 bg-white text-[#395886] font-bold text-xs hover:bg-[#F0F3FA] transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-1 lg:flex-none h-10 px-4 rounded-xl border border-[#D5E0E1]/60 bg-white text-[#2E3E41] font-bold text-xs hover:bg-[#F2F6F6] transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <XIcon />
                 <span>{t("admin.clear")}</span>
@@ -1008,15 +1008,15 @@ export default function AdminReservationsPage() {
 
       {!loading && !error && reservations.length === 0 && (
         <div className="mt-12 flex flex-col items-center justify-center text-center px-4">
-          <div className="h-16 w-16 rounded-full bg-[#D5DEEF]/40 flex items-center justify-center mb-4">
-            <svg className="w-8 h-8 text-[#B0C4DE]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="h-16 w-16 rounded-full bg-[#D5E0E1]/40 flex items-center justify-center mb-4">
+            <svg className="w-8 h-8 text-[#5F7174] dark:text-[#9FB4B7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <h3 className="text-lg font-extrabold text-[#395886]">
+          <h3 className="text-lg font-extrabold text-[#2E3E41]">
             {hasFilters ? t("admin.no_reservations_filter") : t("admin.no_reservations_yet")}
           </h3>
-          <p className="text-sm font-bold text-[#638ECB] mt-1">
+          <p className="text-sm font-bold text-[#00849A] mt-1">
             {hasFilters
               ? t("admin.adjust_filters")
               : t("admin.reservations_appear")}
@@ -1097,12 +1097,12 @@ export default function AdminReservationsPage() {
             return (
               <div
                 key={r.id}
-                className="rounded-2xl sm:rounded-3xl border border-[#D5DEEF]/70 bg-white hover:border-[#638ECB]/50 hover:shadow-[0_4px_20px_rgba(99,142,203,0.10)] transition-all duration-300"
+                className="rounded-2xl sm:rounded-3xl border border-[#D5E0E1]/70 bg-white hover:border-[#00849A]/50 hover:shadow-[0_4px_20px_rgba(0,166,192,0.10)] transition-all duration-300"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-3.5 sm:p-4">
                   {/* Image + mobile title/status */}
                   <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#F0F3FA] border border-[#D5DEEF]/40 shrink-0">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[#F2F6F6] border border-[#D5E0E1]/40 shrink-0">
                       {vehiclePic ? (
                         <img
                           src={vehiclePic}
@@ -1110,7 +1110,7 @@ export default function AdminReservationsPage() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center font-bold text-[#638ECB]/50 text-[10px] text-center px-1">
+                        <div className="w-full h-full flex items-center justify-center font-bold text-[#00849A]/50 text-[10px] text-center px-1">
                           {t("admin.no_image")}
                         </div>
                       )}
@@ -1119,14 +1119,14 @@ export default function AdminReservationsPage() {
                     {/* Title/status/user — shown here only on mobile */}
                     <div className="flex-1 min-w-0 sm:hidden">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="font-extrabold text-[#395886] text-sm leading-tight truncate">
+                        <h4 className="font-extrabold text-[#2E3E41] text-sm leading-tight truncate">
                           {vehicleName}
                         </h4>
                         <span className={`shrink-0 px-2 py-0.5 rounded-full text-[9px] font-bold border ${ss}`}>
                           {statusLabel(r.status)}
                         </span>
                       </div>
-                      <p className="text-xs font-semibold text-[#638ECB] mt-0.5 truncate">{userName}</p>
+                      <p className="text-xs font-semibold text-[#00849A] mt-0.5 truncate">{userName}</p>
                     </div>
 
                     {/* "..." menu sits next to the image on mobile */}
@@ -1146,35 +1146,35 @@ export default function AdminReservationsPage() {
                   {/* Desktop title/status/dates block */}
                   <div className="hidden sm:block flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <h4 className="font-extrabold text-[#395886] text-base leading-tight truncate">
+                      <h4 className="font-extrabold text-[#2E3E41] text-base leading-tight truncate">
                         {vehicleName}
                       </h4>
                       <span className={`shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${ss}`}>
                         {statusLabel(r.status)}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 mt-1 text-xs font-semibold text-[#638ECB]">
+                    <div className="flex items-center gap-3 mt-1 text-xs font-semibold text-[#00849A]">
                       <span>{userName}</span>
-                      <span className="text-[#D5DEEF]">|</span>
+                      <span className="text-[#D5E0E1]">|</span>
                       <span>{formatDateStr(r.start_date)}</span>
-                      <svg className="w-3 h-3 text-[#B0C4DE]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className="w-3 h-3 text-[#5F7174] dark:text-[#9FB4B7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
                       <span>{formatDateStr(r.end_date)}</span>
-                      <span className="text-[#D5DEEF]">|</span>
-                      <span className="text-[#395886] font-bold">{r.TotalPrice} MAD</span>
+                      <span className="text-[#D5E0E1]">|</span>
+                      <span className="text-[#2E3E41] font-bold">{r.TotalPrice} MAD</span>
                     </div>
                   </div>
 
                   {/* Mobile dates/price row */}
-                  <div className="sm:hidden flex items-center flex-wrap gap-x-2 gap-y-1 text-[11px] font-semibold text-[#638ECB] pl-1">
+                  <div className="sm:hidden flex items-center flex-wrap gap-x-2 gap-y-1 text-[11px] font-semibold text-[#00849A] pl-1">
                     <span>{formatDateStr(r.start_date)}</span>
-                    <svg className="w-3 h-3 text-[#B0C4DE]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-3 h-3 text-[#5F7174] dark:text-[#9FB4B7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                     <span>{formatDateStr(r.end_date)}</span>
-                    <span className="text-[#D5DEEF]">|</span>
-                    <span className="text-[#395886] font-bold">{r.TotalPrice} MAD</span>
+                    <span className="text-[#D5E0E1]">|</span>
+                    <span className="text-[#2E3E41] font-bold">{r.TotalPrice} MAD</span>
                   </div>
 
                   {/* Desktop actions row */}
@@ -1182,7 +1182,7 @@ export default function AdminReservationsPage() {
                     <button
                       type="button"
                       onClick={() => setDetailReservation(r)}
-                      className="h-9 px-4 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="h-9 px-4 rounded-xl bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <EyeIcon />
                       <span>{t("admin.view_details")}</span>
@@ -1192,7 +1192,7 @@ export default function AdminReservationsPage() {
                         href={`${getApiOrigin()}/storage/${r.contract_pdf}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="h-9 px-4 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer no-underline"
+                        className="h-9 px-4 rounded-xl bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer no-underline"
                       >
                         <FileIcon />
                         <span>Contrat</span>
@@ -1202,7 +1202,7 @@ export default function AdminReservationsPage() {
                         type="button"
                         disabled={uploadingId === r.id}
                         onClick={() => fileInputRefs.current.get(r.id)?.click()}
-                        className="h-9 px-4 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] font-bold text-xs transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 px-4 rounded-xl bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] font-bold text-xs transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         {uploadingId === r.id ? <Spinner /> : <UploadIcon />}
                         <span>{t("admin.scan")}</span>
@@ -1212,7 +1212,7 @@ export default function AdminReservationsPage() {
                       <button
                         type="button"
                         onClick={() => setPicturesModalReservation(r)}
-                        className="h-9 px-4 rounded-xl bg-[#F0F3FA] hover:bg-[#D5DEEF] text-[#395886] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="h-9 px-4 rounded-xl bg-[#F2F6F6] hover:bg-[#D5E0E1] text-[#2E3E41] font-bold text-xs transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <CameraIcon />
                         <span>{t("admin.photos")}</span>

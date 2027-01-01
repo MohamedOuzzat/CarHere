@@ -8,7 +8,7 @@ class MarqueService
 {
     public function getAll()
     {
-        return Marque::all();
+        return \Illuminate\Support\Facades\Cache::remember('marques.all', 60, fn () => Marque::all());
     }
 
     public function findById($id)

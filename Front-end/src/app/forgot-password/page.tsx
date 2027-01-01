@@ -134,7 +134,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="relative min-h-screen w-full text-[#395886] overflow-hidden">
+    <div className="relative min-h-screen w-full text-[#2E3E41] overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
@@ -144,7 +144,7 @@ export default function ForgotPasswordPage() {
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#F0F3FA]/0 via-[#F0F3FA]/15 to-[#F0F3FA]/30"
+        className="absolute inset-0 bg-gradient-to-r from-[#F2F6F6]/0 via-[#F2F6F6]/15 to-[#F2F6F6]/30"
         aria-hidden="true"
       />
 
@@ -155,7 +155,7 @@ export default function ForgotPasswordPage() {
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="w-full max-w-[470px]"
         >
-          <div className="rounded-[16px] bg-white/50 backdrop-blur-xl border border-[#D5DEEF]/55 shadow-[0_10px_30px_rgba(57,88,134,0.18)] px-[28px] py-[24px] md:px-[40px] md:py-[28px] lg:px-[54px] lg:py-[40px]">
+          <div className="rounded-[16px] bg-white/50 backdrop-blur-xl border border-[#D5E0E1]/55 shadow-[0_10px_30px_rgba(46,62,65,0.18)] px-[28px] py-[24px] md:px-[40px] md:py-[28px] lg:px-[54px] lg:py-[40px]">
             {/* Steps indicator */}
             <div className="flex items-center justify-center gap-2 mb-8">
               {(["email", "code", "password"] as Step[]).map((s, i) => (
@@ -163,8 +163,8 @@ export default function ForgotPasswordPage() {
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold transition-all ${
                       step === s || (["code", "password", "done"].includes(step) && ["email", "code", "password"].indexOf(s) < ["email", "code", "password"].indexOf(step))
-                        ? "bg-[#395886] text-white"
-                        : "bg-[#D5DEEF] text-[#638ECB]"
+                        ? "bg-[#2E3E41] text-white"
+                        : "bg-[#D5E0E1] text-[#00849A]"
                     }`}
                   >
                     {step === "done" && ["email", "code", "password"].indexOf(s) < 3 ? "✓" : i + 1}
@@ -173,8 +173,8 @@ export default function ForgotPasswordPage() {
                     <div
                       className={`h-[2px] w-12 rounded transition-all ${
                         step === "done" || (["code", "password"].includes(step) && i < 1)
-                          ? "bg-[#395886]"
-                          : "bg-[#D5DEEF]"
+                          ? "bg-[#2E3E41]"
+                          : "bg-[#D5E0E1]"
                       }`}
                     />
                   )}
@@ -192,15 +192,15 @@ export default function ForgotPasswordPage() {
                   transition={{ duration: 0.25 }}
                   onSubmit={handleSendCode}
                 >
-                  <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#395886] text-center">
+                  <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#2E3E41] text-center">
                     {t("forgot.title")}
                   </h2>
-                  <p className="mt-2 text-[13px] md:text-[14px] text-[#395886] text-center">
+                  <p className="mt-2 text-[13px] md:text-[14px] text-[#2E3E41] text-center">
                     {t("forgot.subtitle")}
                   </p>
 
                   {error && (
-                    <div className="mt-4 rounded-[10px] border border-[#638ECB] bg-white/70 px-[14px] py-[10px] text-[13px] font-semibold text-[#395886]">
+                    <div className="mt-4 rounded-[10px] border border-[#00849A] bg-white/70 px-[14px] py-[10px] text-[13px] font-semibold text-[#2E3E41]">
                       {error}
                     </div>
                   )}
@@ -220,7 +220,7 @@ export default function ForgotPasswordPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-6 w-full h-[48px] rounded-[10px] bg-[#638ECB] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(99,142,203,0.28)] hover:opacity-95 disabled:opacity-60 transition-opacity"
+                    className="mt-6 w-full h-[48px] rounded-[10px] bg-[#00849A] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(0,166,192,0.28)] hover:opacity-95 disabled:opacity-60 transition-opacity"
                   >
                     {submitting ? t("forgot.sending") : t("forgot.send_code")}
                   </button>
@@ -228,7 +228,7 @@ export default function ForgotPasswordPage() {
                   <button
                     type="button"
                     onClick={() => router.push("/login")}
-                    className="mt-4 w-full flex items-center justify-center gap-2 text-[13px] font-semibold text-[#638ECB] hover:opacity-80 transition-opacity"
+                    className="mt-4 w-full flex items-center justify-center gap-2 text-[13px] font-semibold text-[#00849A] hover:opacity-80 transition-opacity"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     {t("forgot.back_to_login")}
@@ -245,15 +245,15 @@ export default function ForgotPasswordPage() {
                   transition={{ duration: 0.25 }}
                 >
                   <form onSubmit={handleVerifyCode}>
-                    <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#395886] text-center">
+                    <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#2E3E41] text-center">
                       {t("forgot.code_title")}
                     </h2>
-                    <p className="mt-2 text-[13px] md:text-[14px] text-[#395886] text-center">
+                    <p className="mt-2 text-[13px] md:text-[14px] text-[#2E3E41] text-center">
                       {t("forgot.code_sent")} <strong>{email}</strong>.
                     </p>
 
                     {error && (
-                      <div className="mt-4 rounded-[10px] border border-[#638ECB] bg-white/70 px-[14px] py-[10px] text-[13px] font-semibold text-[#395886]">
+                      <div className="mt-4 rounded-[10px] border border-[#00849A] bg-white/70 px-[14px] py-[10px] text-[13px] font-semibold text-[#2E3E41]">
                         {error}
                       </div>
                     )}
@@ -269,7 +269,7 @@ export default function ForgotPasswordPage() {
                           value={digit}
                           onChange={(e) => handleCodeChange(i, e.target.value)}
                           onKeyDown={(e) => handleCodeKeyDown(i, e)}
-                          className="w-11 h-14 text-center text-xl font-black border border-[#D5DEEF] rounded-[8px] bg-white/70 text-[#395886] focus:outline-none focus:ring-2 focus:ring-[#638ECB]/40 focus:border-[#638ECB] transition-colors"
+                          className="w-11 h-14 text-center text-xl font-black border border-[#D5E0E1] rounded-[8px] bg-white/70 text-[#2E3E41] focus:outline-none focus:ring-2 focus:ring-[#00849A]/40 focus:border-[#00849A] transition-colors"
                         />
                       ))}
                     </div>
@@ -277,7 +277,7 @@ export default function ForgotPasswordPage() {
                     <button
                       type="submit"
                       disabled={submitting || getCode().length !== CODE_DIGITS}
-                      className="mt-6 w-full h-[48px] rounded-[10px] bg-[#638ECB] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(99,142,203,0.28)] hover:opacity-95 disabled:opacity-60 transition-opacity"
+                      className="mt-6 w-full h-[48px] rounded-[10px] bg-[#00849A] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(0,166,192,0.28)] hover:opacity-95 disabled:opacity-60 transition-opacity"
                     >
                       {submitting ? t("forgot.verifying") : t("forgot.verify")}
                     </button>
@@ -286,7 +286,7 @@ export default function ForgotPasswordPage() {
                   <button
                     type="button"
                     onClick={() => setStep("email")}
-                    className="mt-4 w-full flex items-center justify-center gap-2 text-[13px] font-semibold text-[#638ECB] hover:opacity-80 transition-opacity"
+                    className="mt-4 w-full flex items-center justify-center gap-2 text-[13px] font-semibold text-[#00849A] hover:opacity-80 transition-opacity"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     {t("forgot.change_email")}
@@ -303,15 +303,15 @@ export default function ForgotPasswordPage() {
                   transition={{ duration: 0.25 }}
                   onSubmit={handleResetPassword}
                 >
-                  <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#395886] text-center">
+                  <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#2E3E41] text-center">
                     {t("forgot.new_password")}
                   </h2>
-                  <p className="mt-2 text-[13px] md:text-[14px] text-[#395886] text-center">
+                  <p className="mt-2 text-[13px] md:text-[14px] text-[#2E3E41] text-center">
                     {t("forgot.new_password")}
                   </p>
 
                   {error && (
-                    <div className="mt-4 rounded-[10px] border border-[#638ECB] bg-white/70 px-[14px] py-[10px] text-[13px] font-semibold text-[#395886]">
+                    <div className="mt-4 rounded-[10px] border border-[#00849A] bg-white/70 px-[14px] py-[10px] text-[13px] font-semibold text-[#2E3E41]">
                       {error}
                     </div>
                   )}
@@ -340,7 +340,7 @@ export default function ForgotPasswordPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="mt-6 w-full h-[48px] rounded-[10px] bg-[#638ECB] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(99,142,203,0.28)] hover:opacity-95 disabled:opacity-60 transition-opacity"
+                    className="mt-6 w-full h-[48px] rounded-[10px] bg-[#00849A] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(0,166,192,0.28)] hover:opacity-95 disabled:opacity-60 transition-opacity"
                   >
                     {submitting ? t("forgot.resetting") : t("forgot.reset")}
                   </button>
@@ -348,7 +348,7 @@ export default function ForgotPasswordPage() {
                   <button
                     type="button"
                     onClick={() => setStep("code")}
-                    className="mt-4 w-full flex items-center justify-center gap-2 text-[13px] font-semibold text-[#638ECB] hover:opacity-80 transition-opacity"
+                    className="mt-4 w-full flex items-center justify-center gap-2 text-[13px] font-semibold text-[#00849A] hover:opacity-80 transition-opacity"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     {t("back")}
@@ -369,15 +369,15 @@ export default function ForgotPasswordPage() {
                       <CheckCircle className="w-8 h-8 text-green-600" />
                     </div>
                   </div>
-                  <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#395886]">
+                  <h2 className="text-[22px] md:text-[26px] font-extrabold text-[#2E3E41]">
                     {t("forgot.done_title")}
                   </h2>
-                  <p className="mt-2 text-[13px] md:text-[14px] text-[#395886]">
+                  <p className="mt-2 text-[13px] md:text-[14px] text-[#2E3E41]">
                     {t("forgot.done_msg")}
                   </p>
                   <button
                     onClick={() => router.push("/login")}
-                    className="mt-8 w-full h-[48px] rounded-[10px] bg-[#638ECB] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(99,142,203,0.28)] hover:opacity-95 transition-opacity"
+                    className="mt-8 w-full h-[48px] rounded-[10px] bg-[#00849A] text-white font-extrabold text-[14px] shadow-[0_8px_18px_rgba(0,166,192,0.28)] hover:opacity-95 transition-opacity"
                   >
                     {t("forgot.sign_in")}
                   </button>

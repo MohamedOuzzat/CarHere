@@ -14,14 +14,14 @@ import { useI18n } from "@/lib/i18n/LanguageProvider";
 
 function SkeletonRow() {
   return (
-    <div className="bg-white rounded-3xl border border-[#D5DEEF]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-4 p-4">
-      <div className="w-12 h-12 rounded-xl bg-[#F0F3FA] shrink-0" />
+    <div className="bg-white rounded-3xl border border-[#D5E0E1]/60 overflow-hidden shadow-sm animate-pulse flex items-center gap-4 p-4">
+      <div className="w-12 h-12 rounded-xl bg-[#F2F6F6] shrink-0" />
       <div className="flex-1 space-y-2">
-        <div className="h-5 bg-[#F0F3FA] rounded-md w-1/3" />
+        <div className="h-5 bg-[#F2F6F6] rounded-md w-1/3" />
       </div>
       <div className="flex gap-2 shrink-0">
-        <div className="h-9 w-20 rounded-xl bg-[#F0F3FA]" />
-        <div className="h-9 w-20 rounded-xl bg-[#F0F3FA]" />
+        <div className="h-9 w-20 rounded-xl bg-[#F2F6F6]" />
+        <div className="h-9 w-20 rounded-xl bg-[#F2F6F6]" />
       </div>
     </div>
   );
@@ -124,17 +124,17 @@ export default function AdminDepartureConditionsPage() {
       >
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#395886] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#2E3E41] tracking-tight">
               Conditions de départ
             </h1>
-            <p className="text-xs font-semibold text-[#638ECB] mt-0.5">
+            <p className="text-xs font-semibold text-[#00849A] mt-0.5">
               Gérez les éléments d&apos;état du véhicule au départ
             </p>
           </div>
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:bg-[#2D4670] transition-all active:scale-95 shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:bg-[#3B5054] transition-all active:scale-95 shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Ajouter
@@ -143,18 +143,18 @@ export default function AdminDepartureConditionsPage() {
       </motion.div>
 
       <div className="flex items-center gap-3 flex-wrap">
-        <div className="flex items-center gap-2 text-xs font-bold text-[#638ECB] bg-white rounded-2xl border border-[#D5DEEF]/60 px-5 py-3 shadow-sm">
+        <div className="flex items-center gap-2 text-xs font-bold text-[#00849A] bg-white rounded-2xl border border-[#D5E0E1]/60 px-5 py-3 shadow-sm">
           <CheckCircle className="w-4 h-4 text-green-600" />
           {filteredConditions.length} condition(s) définie(s)
         </div>
         <div className="relative flex-1 min-w-[200px] max-w-xs ml-auto">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#638ECB]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#00849A]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Rechercher une condition..."
-            className="w-full h-10 pl-9 pr-4 rounded-xl border border-[#D5DEEF] bg-white text-sm font-bold text-[#395886] placeholder:text-[#B0C4DE] focus:outline-none focus:ring-2 focus:ring-[#638ECB]/30 focus:border-[#638ECB] transition-all"
+            className="w-full h-10 pl-9 pr-4 rounded-xl border border-[#D5E0E1] bg-white text-sm font-bold text-[#2E3E41] placeholder:text-[#9FB4B7] focus:outline-none focus:ring-2 focus:ring-[#00849A]/30 focus:border-[#00849A] transition-all"
           />
         </div>
       </div>
@@ -183,19 +183,19 @@ export default function AdminDepartureConditionsPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl border border-[#D5DEEF]/60 bg-white p-12 text-center shadow-sm"
+          className="relative overflow-hidden rounded-3xl border border-[#D5E0E1]/60 bg-white p-12 text-center shadow-sm"
         >
           <div className="relative flex flex-col items-center max-w-md mx-auto">
-            <h3 className="text-lg font-black text-[#395886] mb-2">
+            <h3 className="text-lg font-black text-[#2E3E41] mb-2">
               Aucune condition de départ
             </h3>
-            <p className="text-sm font-bold text-[#638ECB] mb-6 max-w-xs">
+            <p className="text-sm font-bold text-[#00849A] mb-6 max-w-xs">
               Créez des éléments pour l&apos;état du véhicule au départ (ex: Véhicule propre, Pneus en bon état...)
             </p>
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:bg-[#2D4670] transition-all active:scale-95 shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:bg-[#3B5054] transition-all active:scale-95 shadow-sm cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Créer une condition
@@ -206,13 +206,13 @@ export default function AdminDepartureConditionsPage() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative overflow-hidden rounded-3xl border border-[#D5DEEF]/60 bg-white p-12 text-center shadow-sm"
+          className="relative overflow-hidden rounded-3xl border border-[#D5E0E1]/60 bg-white p-12 text-center shadow-sm"
         >
           <div className="relative flex flex-col items-center max-w-md mx-auto">
-            <h3 className="text-lg font-black text-[#395886] mb-2">
+            <h3 className="text-lg font-black text-[#2E3E41] mb-2">
               Aucun résultat
             </h3>
-            <p className="text-sm font-bold text-[#638ECB] mb-6 max-w-xs">
+            <p className="text-sm font-bold text-[#00849A] mb-6 max-w-xs">
               Aucune condition ne correspond à votre recherche.
             </p>
           </div>
@@ -228,16 +228,16 @@ export default function AdminDepartureConditionsPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97, y: -8 }}
                 transition={{ duration: 0.35 }}
-                className="group flex items-center gap-4 rounded-3xl border border-[#D5DEEF]/70 bg-white hover:border-[#638ECB]/50 hover:shadow-[0_4px_20px_rgba(99,142,203,0.10)] transition-all duration-300 p-4"
+                className="group flex items-center gap-4 rounded-3xl border border-[#D5E0E1]/70 bg-white hover:border-[#00849A]/50 hover:shadow-[0_4px_20px_rgba(0,166,192,0.10)] transition-all duration-300 p-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#F0F3FA] flex items-center justify-center shrink-0">
-                  <CheckCircle className="w-5 h-5 text-[#638ECB]" />
+                <div className="w-12 h-12 rounded-xl bg-[#F2F6F6] flex items-center justify-center shrink-0">
+                  <CheckCircle className="w-5 h-5 text-[#00849A]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-extrabold text-[#395886] text-base leading-tight truncate">
+                  <h4 className="font-extrabold text-[#2E3E41] text-base leading-tight truncate">
                     {item.name}
                   </h4>
-                  <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F0F3FA] text-[#638ECB] border border-[#D5DEEF]/50">
+                  <span className="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F2F6F6] text-[#00849A] border border-[#D5E0E1]/50">
                     #{item.id}
                   </span>
                 </div>
@@ -246,7 +246,7 @@ export default function AdminDepartureConditionsPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(item)}
-                    className="h-9 px-4 rounded-xl border border-[#D5DEEF] text-[#395886] font-extrabold text-xs hover:bg-[#F0F3FA] hover:border-[#638ECB]/30 transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="h-9 px-4 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-extrabold text-xs hover:bg-[#F2F6F6] hover:border-[#00849A]/30 transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5" />
                     {t("admin.edit")}
@@ -267,21 +267,21 @@ export default function AdminDepartureConditionsPage() {
                   <button
                     type="button"
                     onClick={() => setOpenMenuId(openMenuId === item.id ? null : item.id)}
-                    className="h-9 w-9 rounded-xl border border-[#D5DEEF] text-[#395886] hover:bg-[#F0F3FA] transition-all flex items-center justify-center cursor-pointer"
+                    className="h-9 w-9 rounded-xl border border-[#D5E0E1] text-[#2E3E41] hover:bg-[#F2F6F6] transition-all flex items-center justify-center cursor-pointer"
                   >
                     <MoreHorizontal className="w-4 h-4" />
                   </button>
                   {openMenuId === item.id && (
                     <>
                       <div className="fixed inset-0 z-10" onClick={() => setOpenMenuId(null)} />
-                      <div className="absolute right-0 top-full mt-1 z-20 min-w-[160px] bg-white rounded-2xl border border-[#D5DEEF]/70 shadow-lg py-1.5 overflow-hidden">
+                      <div className="absolute right-0 top-full mt-1 z-20 min-w-[160px] bg-white rounded-2xl border border-[#D5E0E1]/70 shadow-lg py-1.5 overflow-hidden">
                         <button
                           type="button"
                           onClick={() => {
                             setOpenMenuId(null);
                             openEdit(item);
                           }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#395886] hover:bg-[#F0F3FA] transition-colors cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-bold text-[#2E3E41] hover:bg-[#F2F6F6] transition-colors cursor-pointer"
                         >
                           <Pencil className="w-4 h-4" />
                           {t("admin.edit")}
@@ -323,14 +323,14 @@ export default function AdminDepartureConditionsPage() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
               transition={{ duration: 0.3 }}
-              className="bg-white rounded-3xl border border-[#D5DEEF]/60 shadow-[0_20px_60px_rgba(57,88,134,0.12)] max-w-lg w-full p-6 sm:p-8"
+              className="bg-white rounded-3xl border border-[#D5E0E1]/60 shadow-[0_20px_60px_rgba(46,62,65,0.12)] max-w-lg w-full p-6 sm:p-8"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-black text-[#395886]">
+                <h2 className="text-xl font-black text-[#2E3E41]">
                   {editingItem ? "Modifier la condition" : "Nouvelle condition"}
                 </h2>
-                <button type="button" onClick={closeForm} className="w-8 h-8 rounded-xl flex items-center justify-center text-[#638ECB] hover:bg-[#F0F3FA] transition-colors cursor-pointer">
+                <button type="button" onClick={closeForm} className="w-8 h-8 rounded-xl flex items-center justify-center text-[#00849A] hover:bg-[#F2F6F6] transition-colors cursor-pointer">
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
               </div>
@@ -344,9 +344,9 @@ export default function AdminDepartureConditionsPage() {
                 )}
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-extrabold uppercase tracking-wider text-[#638ECB]">Nom</label>
+                  <label className="text-xs font-extrabold uppercase tracking-wider text-[#00849A]">Nom</label>
                   <input
-                    className="h-11 rounded-xl border border-[#D5DEEF] bg-white px-4 text-sm font-bold text-[#395886] placeholder:text-[#B0C4DE] focus:outline-none focus:ring-2 focus:ring-[#638ECB]/30 focus:border-[#638ECB] transition-all"
+                    className="h-11 rounded-xl border border-[#D5E0E1] bg-white px-4 text-sm font-bold text-[#2E3E41] placeholder:text-[#9FB4B7] focus:outline-none focus:ring-2 focus:ring-[#00849A]/30 focus:border-[#00849A] transition-all"
                     placeholder="Ex: Véhicule propre"
                     value={formName}
                     onChange={(e) => setFormName(e.target.value)}
@@ -358,14 +358,14 @@ export default function AdminDepartureConditionsPage() {
                   <button
                     type="submit"
                     disabled={submitting || !formName.trim()}
-                    className="flex-1 h-11 rounded-xl bg-[#395886] text-white font-extrabold text-sm hover:bg-[#2D4670] transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                    className="flex-1 h-11 rounded-xl bg-[#2E3E41] text-white font-extrabold text-sm hover:bg-[#3B5054] transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {submitting ? "Enregistrement..." : editingItem ? "Enregistrer" : "Créer"}
                   </button>
                   <button
                     type="button"
                     onClick={closeForm}
-                    className="h-11 px-6 rounded-xl border border-[#D5DEEF] text-[#395886] font-extrabold text-sm hover:bg-[#F0F3FA] transition-all active:scale-95 cursor-pointer"
+                    className="h-11 px-6 rounded-xl border border-[#D5E0E1] text-[#2E3E41] font-extrabold text-sm hover:bg-[#F2F6F6] transition-all active:scale-95 cursor-pointer"
                   >
                     Annuler
                   </button>

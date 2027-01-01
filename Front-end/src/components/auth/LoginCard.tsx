@@ -143,24 +143,24 @@ export function LoginCard({
       transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
       className="w-full max-w-[470px] mx-auto md:max-w-[560px] lg:max-w-[650px]"
     >
-      <div className="relative rounded-[20px] bg-white/[0.07] backdrop-blur-2xl border border-[#D5DEEF]/25 shadow-[0_8px_32px_rgba(57,88,134,0.10)] px-[28px] py-[24px] md:px-[40px] md:py-[28px] lg:px-[54px] lg:py-[40px] overflow-hidden">
-        <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-[#638ECB]/0 via-[#638ECB] to-[#F39C12]/0 rounded-full" />
-        <div className="absolute -top-32 -right-32 w-64 h-64 bg-[#638ECB]/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-[#F39C12]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative rounded-[20px] bg-white/[0.07] backdrop-blur-2xl border border-[#D5E0E1]/25 shadow-[0_8px_32px_rgba(46,62,65,0.10)] px-[28px] py-[24px] md:px-[40px] md:py-[28px] lg:px-[54px] lg:py-[40px] overflow-hidden">
+        <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-[#00849A]/0 via-[#00849A] to-[#A5E65A]/0 rounded-full" />
+        <div className="absolute -top-32 -right-32 w-64 h-64 bg-[#00849A]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 -left-32 w-64 h-64 bg-[#A5E65A]/5 rounded-full blur-3xl pointer-events-none" />
 
         <motion.h2
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-[28px] md:text-[32px] lg:text-[40px] font-extrabold text-[#395886] leading-[1.05] text-center tracking-tight"
+          className="text-[28px] md:text-[32px] lg:text-[40px] font-extrabold text-[#2E3E41] leading-[1.05] text-center tracking-tight"
         >
           {mode === "login" ? (
             <>
-              {t("auth.login_title")} <span className="text-[#F39C12]">{t("auth.login_title_highlight")}</span>
+              {t("auth.login_title")} <span className="text-[#A5E65A]">{t("auth.login_title_highlight")}</span>
             </>
           ) : (
             <>
-              {t("auth.signup_title")} <span className="text-[#F39C12]">{t("auth.signup_title_highlight")}</span>
+              {t("auth.signup_title")} <span className="text-[#A5E65A]">{t("auth.signup_title_highlight")}</span>
             </>
           )}
         </motion.h2>
@@ -169,7 +169,7 @@ export function LoginCard({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-[6px] text-[14px] md:text-[15px] lg:text-[17px] text-[#395886]/70 text-center font-medium"
+          className="mt-[6px] text-[14px] md:text-[15px] lg:text-[17px] text-[#2E3E41]/70 text-center font-medium"
         >
           {mode === "login" ? t("auth.login_subtitle") : t("auth.signup_subtitle")}
         </motion.p>
@@ -178,10 +178,10 @@ export function LoginCard({
           <motion.div
             initial={{ opacity: 0, y: -4, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="mt-[18px] rounded-[12px] border border-[#F39C12]/40 bg-[#F39C12]/8 px-[16px] py-[12px] text-[13px] font-semibold text-[#395886] backdrop-blur-md"
+            className="mt-[18px] rounded-[12px] border border-[#A5E65A]/40 bg-[#A5E65A]/8 px-[16px] py-[12px] text-[13px] font-semibold text-[#2E3E41] backdrop-blur-md"
           >
             <span className="inline-flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="shrink-0 text-[#F39C12]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="shrink-0 text-[#A5E65A]">
                 <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.8" />
                 <path d="M12 8v4M12 16v0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
@@ -213,7 +213,7 @@ export function LoginCard({
                 leftIcon={<div className="font-extrabold">@</div>}
               />
               {fieldErrors.name ? (
-                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-[6px] block text-[11px] font-extrabold text-[#F39C12]">
+                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-[6px] block text-[11px] font-extrabold text-[#A5E65A]">
                   {fieldErrors.name}
                 </motion.span>
               ) : null}
@@ -237,7 +237,7 @@ export function LoginCard({
               leftIcon={<MailIcon />}
             />
             {fieldErrors.email ? (
-              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-[6px] block text-[11px] font-extrabold text-[#F39C12]">
+              <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-[6px] block text-[11px] font-extrabold text-[#A5E65A]">
                 {fieldErrors.email}
               </motion.span>
             ) : null}
@@ -245,10 +245,10 @@ export function LoginCard({
 
           <div>
             <div className="flex items-end justify-between">
-              <div className="text-[13px] font-bold text-[#395886] dark:text-[#94A3B8] mb-1 tracking-tight">{t("auth.password")}</div>
+              <div className="text-[13px] font-bold text-[#2E3E41] dark:text-[#94A3B8] mb-1 tracking-tight">{t("auth.password")}</div>
 
               {mode === "login" ? (
-                <a href="/forgot-password" className="text-[12px] font-semibold text-[#638ECB] underline-offset-2 underline hover:text-[#395886] transition-colors duration-200">
+                <a href="/forgot-password" className="text-[12px] font-semibold text-[#00849A] underline-offset-2 underline hover:text-[#2E3E41] transition-colors duration-200">
                   {t("auth.forgot_password")}
                 </a>
               ) : (
@@ -258,7 +258,7 @@ export function LoginCard({
 
             <div className="mt-[2px]">
               <div className="relative group">
-                <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#638ECB]/60 dark:text-[#94A3B8]/60 group-focus-within:text-[#638ECB] transition-colors duration-300">
+                <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#00849A]/60 dark:text-[#94A3B8]/60 group-focus-within:text-[#00849A] transition-colors duration-300">
                   <LockIcon />
                 </div>
 
@@ -271,7 +271,7 @@ export function LoginCard({
                   }}
                   type={showPassword ? "text" : "password"}
                   autoComplete={mode === "login" ? "current-password" : "new-password"}
-                  className="w-full rounded-[12px] border border-[#D5DEEF]/60 dark:border-[#475569]/50 bg-white/[0.12] dark:bg-[#1e293b]/20 h-[46px] px-3 pl-[42px] pr-[42px] text-[14px] text-[#395886] dark:text-[#D5DEEF] placeholder:text-[#638ECB]/40 dark:placeholder:text-[#64748b]/50 focus:outline-none focus:ring-[3px] focus:ring-[#638ECB]/20 focus:border-[#638ECB] dark:focus:ring-[#638ECB]/15 dark:focus:border-[#638ECB] hover:border-[#638ECB]/30 dark:hover:border-[#638ECB]/30 transition-all duration-300 ease-out"
+                  className="w-full rounded-[12px] border border-[#D5E0E1]/60 dark:border-[#475569]/50 bg-white/[0.12] dark:bg-[#253235]/20 h-[46px] px-3 pl-[42px] pr-[42px] text-[14px] text-[#2E3E41] dark:text-[#D5E0E1] placeholder:text-[#00849A]/40 dark:placeholder:text-[#64748b]/50 focus:outline-none focus:ring-[3px] focus:ring-[#00849A]/20 focus:border-[#00849A] dark:focus:ring-[#00849A]/15 dark:focus:border-[#00849A] hover:border-[#00849A]/30 dark:hover:border-[#00849A]/30 transition-all duration-300 ease-out"
                   required
                   minLength={mode === "signup" ? 8 : undefined}
                 />
@@ -279,13 +279,13 @@ export function LoginCard({
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#638ECB]/60 hover:text-[#638ECB] transition-colors duration-200 cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#00849A]/60 hover:text-[#00849A] transition-colors duration-200 cursor-pointer"
                 >
                   {showPassword ? <EyeIcon /> : <EyeOffIcon />}
                 </button>
               </div>
               {fieldErrors.password ? (
-                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-[6px] block text-[11px] font-extrabold text-[#F39C12]">
+                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-[6px] block text-[11px] font-extrabold text-[#A5E65A]">
                   {fieldErrors.password}
                 </motion.span>
               ) : null}
@@ -299,10 +299,10 @@ export function LoginCard({
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="peer w-[16px] h-[16px] accent-[#638ECB] cursor-pointer rounded"
+                  className="peer w-[16px] h-[16px] accent-[#00849A] cursor-pointer rounded"
                 />
               </div>
-              <span className="text-[13px] text-[#395886] dark:text-[#94A3B8] font-medium group-hover:text-[#638ECB] transition-colors duration-200">{t("auth.remember")}</span>
+              <span className="text-[13px] text-[#2E3E41] dark:text-[#94A3B8] font-medium group-hover:text-[#00849A] transition-colors duration-200">{t("auth.remember")}</span>
             </label>
           ) : null}
 
@@ -311,7 +311,7 @@ export function LoginCard({
             disabled={isSubmitting}
             whileHover={!isSubmitting ? { scale: 1.015 } : {}}
             whileTap={!isSubmitting ? { scale: 0.985 } : {}}
-            className="mt-[6px] h-[50px] rounded-[12px] bg-gradient-to-r from-[#638ECB] to-[#4a7bb8] text-white font-extrabold text-[15px] shadow-[0_8px_24px_rgba(99,142,203,0.30)] hover:shadow-[0_12px_36px_rgba(99,142,203,0.45)] disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:shadow-[0_8px_24px_rgba(99,142,203,0.30)] transition-all duration-300 ease-out"
+            className="mt-[6px] h-[50px] rounded-[12px] bg-gradient-to-r from-[#00849A] to-[#32D9CB] text-[#1D2B2E] font-extrabold text-[15px] shadow-[0_8px_24px_rgba(0,166,192,0.30)] hover:shadow-[0_12px_36px_rgba(0,166,192,0.45)] disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:shadow-[0_8px_24px_rgba(0,166,192,0.30)] transition-all duration-300 ease-out"
           >
             {isSubmitting ? (
               <span className="inline-flex items-center gap-2.5">
@@ -327,9 +327,9 @@ export function LoginCard({
           </motion.button>
 
           <div className="flex items-center gap-[12px] mt-[4px]">
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D5DEEF] to-transparent dark:via-[#475569]" />
-            <span className="text-[10px] font-extrabold tracking-[0.2em] text-[#395886]/50 dark:text-[#94A3B8]/50">{t("auth.or_continue_with")}</span>
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D5DEEF] to-transparent dark:via-[#475569]" />
+            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D5E0E1] to-transparent dark:via-[#475569]" />
+            <span className="text-[10px] font-extrabold tracking-[0.2em] text-[#2E3E41]/50 dark:text-[#94A3B8]/50">{t("auth.or_continue_with")}</span>
+            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#D5E0E1] to-transparent dark:via-[#475569]" />
           </div>
 
           <SocialButton
@@ -348,31 +348,31 @@ export function LoginCard({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="mt-[10px] text-center text-[13px] text-[#395886] dark:text-[#94A3B8] font-medium"
+            className="mt-[10px] text-center text-[13px] text-[#2E3E41] dark:text-[#94A3B8] font-medium"
           >
             {mode === "login" ? (
               <>
                 {t("auth.no_account")}{" "}
-                <a href={`/register${currentSearch}`} className="text-[#638ECB] dark:text-[#94A3B8] font-extrabold underline-offset-2 underline hover:text-[#F39C12] dark:hover:text-[#F39C12] transition-colors duration-200">
+                <a href={`/register${currentSearch}`} className="text-[#00849A] dark:text-[#94A3B8] font-extrabold underline-offset-2 underline hover:text-[#A5E65A] dark:hover:text-[#A5E65A] transition-colors duration-200">
                   {t("auth.sign_up_link")}
                 </a>
               </>
             ) : (
               <>
                 {t("auth.has_account")}{" "}
-                <a href={`/login${currentSearch}`} className="text-[#638ECB] dark:text-[#94A3B8] font-extrabold underline-offset-2 underline hover:text-[#F39C12] dark:hover:text-[#F39C12] transition-colors duration-200">
+                <a href={`/login${currentSearch}`} className="text-[#00849A] dark:text-[#94A3B8] font-extrabold underline-offset-2 underline hover:text-[#A5E65A] dark:hover:text-[#A5E65A] transition-colors duration-200">
                   {t("auth.sign_in_link")}
                 </a>
               </>
             )}
           </motion.div>
 
-          <div className="mt-[16px] flex flex-wrap items-center justify-center gap-[12px] text-[11px] text-[#395886]/60 dark:text-[#94A3B8]/60">
-            <a href="/privacy" className="hover:text-[#395886] dark:hover:text-[#D5DEEF] underline-offset-2 underline transition-colors duration-200">
+          <div className="mt-[16px] flex flex-wrap items-center justify-center gap-[12px] text-[11px] text-[#2E3E41]/60 dark:text-[#94A3B8]/60">
+            <a href="/privacy" className="hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] underline-offset-2 underline transition-colors duration-200">
               {t("auth.privacy")}
             </a>
-            <span className="w-[3px] h-[3px] rounded-full bg-[#D5DEEF] dark:bg-[#475569]" />
-            <a href="/terms" className="hover:text-[#395886] dark:hover:text-[#D5DEEF] underline-offset-2 underline transition-colors duration-200">
+            <span className="w-[3px] h-[3px] rounded-full bg-[#D5E0E1] dark:bg-[#475569]" />
+            <a href="/terms" className="hover:text-[#2E3E41] dark:hover:text-[#D5E0E1] underline-offset-2 underline transition-colors duration-200">
               {t("auth.terms")}
             </a>
           </div>

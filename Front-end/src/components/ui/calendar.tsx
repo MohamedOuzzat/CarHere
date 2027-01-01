@@ -44,7 +44,7 @@ export function Calendar({
     <>
       <style>{`
 .rdp-root {
-  --rdp-accent-color: #16386b;
+  --rdp-accent-color: #34464A;
   --rdp-accent-background-color: #eef3fa;
   font-family: inherit;
 }
@@ -80,18 +80,18 @@ export function Calendar({
   transition: all 0.15s;
 }
 .rdp-nav button:hover {
-  background: #f0f3fa;
-  border-color: #16386b;
+  background: #F2F6F6;
+  border-color: #34464A;
 }
 .rdp-chevron {
   width: 16px;
   height: 16px;
-  color: #16386b;
+  color: #34464A;
 }
 .rdp-month_caption {
   font-size: 14px;
   font-weight: 700;
-  color: #16386b;
+  color: #34464A;
   text-align: center;
   padding: 0;
 }
@@ -116,7 +116,7 @@ export function Calendar({
 }
 .rdp-day:hover:not(.rdp-disabled) {
   background: #eef3fa;
-  color: #16386b;
+  color: #34464A;
 }
 .rdp-day_button {
   width: 100%;
@@ -132,18 +132,18 @@ export function Calendar({
   justify-content: center;
 }
 .rdp-day_button:focus-visible {
-  outline: 2px solid #16386b;
+  outline: 2px solid #34464A;
   outline-offset: 2px;
   border-radius: 8px;
 }
 .rdp-today .rdp-day_button {
   font-weight: 800;
-  color: #16386b;
+  color: #34464A;
   background: #eef3fa;
   border-radius: 8px;
 }
 .rdp-selected .rdp-day_button {
-  background: #16386b;
+  background: #34464A;
   color: white;
   font-weight: 700;
   border-radius: 8px;
@@ -176,7 +176,7 @@ export function Calendar({
   font-weight: 600;
 }
 .rdp-lg .rdp-selected .rdp-day_button {
-  background: linear-gradient(135deg, #16386b, #395886);
+  background: linear-gradient(135deg, #34464A, #2E3E41);
   box-shadow: 0 4px 12px rgba(57, 88, 134, 0.3);
   font-size: 17px;
 }

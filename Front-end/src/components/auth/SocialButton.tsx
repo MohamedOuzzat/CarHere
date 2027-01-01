@@ -19,16 +19,16 @@ export function SocialButton({ label, onClick, icon, disabled }: SocialButtonPro
       className={[
         "w-full h-[48px]",
         "rounded-[12px]",
-        "border border-[#D5DEEF]/50 dark:border-[#475569]/40",
-        "bg-white/70 dark:bg-[#1e293b]/60",
+        "border border-[#D5E0E1]/50 dark:border-[#475569]/40",
+        "bg-white/70 dark:bg-[#253235]/60",
         "backdrop-blur-md",
-        "shadow-[0_2px_8px_rgba(57,88,134,0.06)]",
-        "text-[#395886] dark:text-[#D5DEEF]",
+        "shadow-[0_2px_8px_rgba(46,62,65,0.06)]",
+        "text-[#2E3E41] dark:text-[#D5E0E1]",
         "font-semibold",
         "transition-all duration-300 ease-out",
-        "hover:translate-y-[-2px] hover:shadow-[0_8px_24px_rgba(57,88,134,0.12)] hover:bg-white/90 dark:hover:bg-[#1e293b]/80",
-        "active:translate-y-0 active:shadow-[0_2px_8px_rgba(57,88,134,0.06)]",
-        "disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-[0_2px_8px_rgba(57,88,134,0.06)]",
+        "hover:translate-y-[-2px] hover:shadow-[0_8px_24px_rgba(46,62,65,0.12)] hover:bg-white/90 dark:hover:bg-[#253235]/80",
+        "active:translate-y-0 active:shadow-[0_2px_8px_rgba(46,62,65,0.06)]",
+        "disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-[0_2px_8px_rgba(46,62,65,0.06)]",
       ].join(" ")}
     >
       <span className="inline-flex items-center justify-center gap-3">

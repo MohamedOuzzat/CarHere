@@ -57,14 +57,14 @@ function CallbackInner() {
           <p className="text-gray-800 font-semibold mb-4">{error}</p>
           <a
             href="/login"
-            className="inline-block bg-[#2B4C7E] text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-[#1d3560] transition-colors"
+            className="inline-block bg-[#3F5558] text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-[#2C3C3F] transition-colors"
           >
             Retour à la connexion
           </a>
         </div>
       ) : (
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-8 h-8 text-[#2B4C7E] animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#3F5558] animate-spin" />
           <p className="text-gray-500 text-sm font-medium">Connexion en cours...</p>
         </div>
       )}
@@ -77,7 +77,7 @@ export default function AuthCallbackPage() {
     <Suspense fallback={
       <div className="min-h-screen bg-[#F4F7FB] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-8 h-8 text-[#2B4C7E] animate-spin" />
+          <Loader2 className="w-8 h-8 text-[#3F5558] animate-spin" />
           <p className="text-gray-500 text-sm font-medium">Connexion en cours...</p>
         </div>
       </div>
