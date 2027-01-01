@@ -81,7 +81,12 @@ class UserController extends Controller
 
         $monthlyRegistrations = User::where('role_id', 2)
             ->where('created_at', '>=', now()->subMonths(12))
-            ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, COUNT(*) as count")
+            ->selectRaw(
+                (\DB::connection()->getDriverName() === 'pgsql'
+                    ? "TO_CHAR(created_at, 'YYYY-MM')"
+                    : "DATE_FORMAT(created_at, '%Y-%m')")
+                . ' as month, COUNT(*) as count'
+            )
             ->groupBy('month')
             ->orderBy('month')
             ->get();

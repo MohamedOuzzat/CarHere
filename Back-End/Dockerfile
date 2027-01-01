@@ -1,9 +1,9 @@
 FROM php:8.3-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      git unzip libzip-dev libpng-dev libjpeg-dev libfreetype6-dev libonig-dev libxml2-dev \
+      git unzip libzip-dev libpq-dev libpng-dev libjpeg-dev libfreetype6-dev libonig-dev libxml2-dev \
     && docker-php-ext-configure gd --with-jpeg --with-freetype \
-    && docker-php-ext-install pdo_mysql mbstring zip gd bcmath exif pcntl \
+    && docker-php-ext-install pdo_mysql pdo_pgsql mbstring zip gd bcmath exif pcntl \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

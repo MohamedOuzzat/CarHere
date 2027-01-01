@@ -1,22 +1,5 @@
 # Render Blueprint for CarHere / Location_Automobile (repo root)
 services:
-  # ---- MySQL (Render has no managed MySQL, so run it as a private service) ----
-  - type: pserv
-    name: carhere-mysql
-    runtime: image
-    image:
-      url: docker.io/library/mysql:8.0
-    plan: starter            # persistent disks are not available on the free plan
-    disk:
-      name: mysql-data
-      mountPath: /var/lib/mysql
-      sizeGB: 5
-    envVars:
-      - key: MYSQL_DATABASE
-        value: location_automobile
-      - key: MYSQL_ROOT_PASSWORD
-        generateValue: true
-
   # ---- Laravel API ----
   - type: web
     name: carhere-backend
@@ -41,23 +24,20 @@ services:
       - key: LOG_CHANNEL
         value: stderr
       - key: DB_CONNECTION
-        value: mysql
+        value: pgsql
+      # Neon (free Postgres) connection details
       - key: DB_HOST
-        fromService:
-          type: pserv
-          name: carhere-mysql
-          property: host
+        sync: false            # e.g. ep-xxx.eu-central-1.aws.neon.tech
       - key: DB_PORT
-        value: "3306"
+        value: "5432"
       - key: DB_DATABASE
-        value: location_automobile
+        sync: false
       - key: DB_USERNAME
-        value: root
+        sync: false
       - key: DB_PASSWORD
-        fromService:
-          type: pserv
-          name: carhere-mysql
-          envVarKey: MYSQL_ROOT_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: require
       - key: SESSION_DRIVER
         value: file
       - key: CACHE_STORE

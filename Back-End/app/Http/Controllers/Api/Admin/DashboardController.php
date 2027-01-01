@@ -29,7 +29,12 @@ class DashboardController extends Controller
             ];
 
             $monthlyRevenue = Reservation::whereIn('status', ['Confirmée', 'Terminée'])
-                ->selectRaw("DATE_FORMAT(start_date, '%Y-%m') as month, SUM(TotalPrice) as revenue")
+                ->selectRaw(
+                    (\DB::connection()->getDriverName() === 'pgsql'
+                        ? "TO_CHAR(start_date, 'YYYY-MM')"
+                        : "DATE_FORMAT(start_date, '%Y-%m')")
+                    . ' as month, SUM("TotalPrice") as revenue'
+                )
                 ->groupBy('month')
                 ->orderBy('month', 'desc')
                 ->limit(12)
