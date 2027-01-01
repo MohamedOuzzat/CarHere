@@ -32,7 +32,7 @@ return [
     */
 
     'allowed_origins' => [
-        env('FRONTEND_URL', 'http://localhost:3000'),
+        ...array_map('trim', explode(',', env('FRONTEND_URL', 'http://localhost:3000'))),
         'https://www.carforfar.com',
     ],
 
@@ -42,7 +42,7 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'allowed_origins_patterns' => [],
+    'allowed_origins_patterns' => ['#^https://[a-z0-9-]+\.vercel\.app$#'],
 
     /*
     |--------------------------------------------------------------------------

@@ -20,7 +20,7 @@ services:
       - key: APP_URL
         sync: false            # https://carhere-backend.onrender.com
       - key: FRONTEND_URL
-        sync: false            # https://carhere-frontend.onrender.com
+        sync: false            # Vercel URL(s), comma-separated, e.g. https://carhere.vercel.app
       - key: LOG_CHANNEL
         value: stderr
       - key: DB_CONNECTION
@@ -42,19 +42,3 @@ services:
         value: file
       - key: CACHE_STORE
         value: file
-
-  # ---- Next.js front-end ----
-  - type: web
-    name: carhere-frontend
-    runtime: node
-    rootDir: Front-end
-    plan: free
-    buildCommand: npm ci && npm run build
-    startCommand: npm start
-    envVars:
-      - key: NODE_VERSION
-        value: "22"
-      - key: NEXT_PUBLIC_API_BASE_URL
-        sync: false            # https://carhere-backend.onrender.com/api
-      - key: NEXT_PUBLIC_SITE_URL
-        sync: false            # https://carhere-frontend.onrender.com
